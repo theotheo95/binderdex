@@ -30,20 +30,30 @@ frontend/             React app
 
 ## Running locally
 
+### With Docker (everything)
+
+Prerequisite: Docker.
+
+```sh
+# 1. Build and start Postgres, the API and the web app
+docker compose up -d --build
+
+# 2. Import some sets, e.g. Surging Sparks and Stellar Crown (TCGdex set ids)
+docker compose run --rm api sync sv08 sv07
+```
+
+Then open **http://localhost:3000**. The `web` container serves the built React app with nginx and forwards `/api` to the Go service. Imported data is kept in the `pgdata` volume between restarts. Stop everything with `docker compose down`.
+
+### For development (hot reload)
+
 Prerequisites: Go 1.27+, Node 22+, Docker.
 
 ```sh
-# 1. Start Postgres and the API
-docker compose up -d --build
-
-# 2. Import a set (Surging Sparks)
-docker compose run --rm api sync sv08
-
-# 3. Start the frontend at http://localhost:5173
-cd frontend && npm install && npm run dev
+docker compose up -d db api        # Postgres + API only
+cd frontend && npm install && npm run dev   # http://localhost:5173
 ```
 
-To run the API without Docker, start Postgres only (`docker compose up -d db`) and then run `go run ./cmd/api` from `backend/`.
+To run the API outside Docker too, start only Postgres (`docker compose up -d db`), then run `go run ./cmd/api` from `backend/`.
 
 ## API
 
