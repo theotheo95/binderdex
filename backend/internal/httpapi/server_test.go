@@ -127,7 +127,11 @@ var testTokens, _ = auth.NewTokens([]byte(strings.Repeat("k", 32)), time.Hour)
 func newTestServer(q Querier) http.Handler {
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	ping := func(context.Context) error { return nil }
-	return New(q, testTokens, ping, logger).Routes([]string{"*"})
+	s := New(q, testTokens, ping, logger)
+	// Same 10-attempt budget, but refilling over an hour instead of a minute,
+	// so slow runs (bcrypt under -race) can't refill it mid-test.
+	s.authLimiter = newIPRateLimiter(10, time.Hour)
+	return s.Routes([]string{"*"})
 }
 
 // do sends a request and decodes a JSON response into out (if non-nil).
