@@ -3,3 +3,145 @@
 body {
   @apply bg-slate-950 text-slate-100 antialiased;
 }
+
+/* ---------- Binder ---------- */
+
+.binder {
+  /* Page width follows the viewport; height follows card proportions (63×88mm). */
+  --page-w: min(42vw, 30rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--page-w) 1.75rem var(--page-w);
+  padding: 1rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #7f1d1d, #450a0a);
+  box-shadow:
+    0 20px 40px rgb(0 0 0 / 0.5),
+    inset 0 0 0 2px rgb(255 255 255 / 0.06);
+  perspective: 2200px;
+}
+
+.binder-half {
+  position: relative;
+}
+
+.binder-spine {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  background: linear-gradient(90deg, #1e0505, #3f0b0b 50%, #1e0505);
+}
+
+.binder-ring {
+  width: 2.25rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e5e7eb, #6b7280);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.5);
+  z-index: 20;
+}
+
+.page {
+  position: relative;
+  height: 100%;
+  padding: 0.75rem 0.75rem 1.5rem;
+  background: linear-gradient(180deg, #1e293b, #0f172a);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+.page.left {
+  border-radius: 0.5rem 0 0 0.5rem;
+  background-image: linear-gradient(270deg, rgb(0 0 0 / 0.35), transparent 12%), linear-gradient(180deg, #1e293b, #0f172a);
+}
+.page.right {
+  border-radius: 0 0.5rem 0.5rem 0;
+  background-image: linear-gradient(90deg, rgb(0 0 0 / 0.35), transparent 12%), linear-gradient(180deg, #1e293b, #0f172a);
+}
+.page.cover {
+  background: repeating-linear-gradient(45deg, #3f0b0b 0 10px, #450a0a 10px 20px);
+}
+
+.pocket {
+  position: relative;
+  aspect-ratio: 63 / 88;
+  border-radius: 0.3rem;
+  /* A clear plastic sleeve: faint sheen and edge. */
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.01));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  overflow: hidden;
+}
+.pocket img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pocket img.missing {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+.pocket-label {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.65rem;
+  background: rgb(2 6 23 / 0.75);
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.page-number {
+  position: absolute;
+  bottom: 0.3rem;
+  font-size: 0.7rem;
+  color: #64748b;
+}
+.page.left .page-number { left: 0.75rem; }
+.page.right .page-number { right: 0.75rem; }
+
+/* ---------- Page turn ---------- */
+
+.binder-flipper {
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  width: var(--page-w);
+  transform-style: preserve-3d;
+  z-index: 10;
+  animation-duration: 650ms;
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1);
+  animation-fill-mode: forwards;
+}
+/* Next: the right page swings over to the left, hinged on the spine. */
+.binder-flipper.next {
+  left: calc(1rem + var(--page-w) + 1.75rem);
+  transform-origin: left center;
+  animation-name: flip-next;
+}
+/* Prev: the left page swings back to the right. */
+.binder-flipper.prev {
+  left: 1rem;
+  transform-origin: right center;
+  animation-name: flip-prev;
+}
+@keyframes flip-next {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
+}
+@keyframes flip-prev {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(180deg); }
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.flip-face.back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .binder-flipper { animation-duration: 1ms; }
+}
