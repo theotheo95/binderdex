@@ -1,24 +1,36 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { fetchLayout, fetchSets } from './api'
+import AuthDialog from './AuthDialog'
 import BinderView from './BinderView'
+import Checklist from './Checklist'
+import { useCollectionUpdate } from './collection'
+import { useSession } from './useSession'
 
 const POCKET_SIZES = [4, 9, 12] as const
+type View = 'binder' | 'checklist'
 
 export default function App() {
+  const { session, signIn, signOut } = useSession()
+  const [authOpen, setAuthOpen] = useState(false)
   const [setId, setSetId] = useState<string>('')
   const [pocket, setPocket] = useState<number>(9)
+  const [view, setView] = useState<View>('binder')
 
-  const sets = useQuery({ queryKey: ['sets'], queryFn: fetchSets })
+  const userKey = session?.user.id ?? 'anon'
+  const sets = useQuery({ queryKey: ['sets', userKey], queryFn: fetchSets })
+  const layoutKey = ['layout', userKey, setId, pocket] as const
   const layout = useQuery({
-    queryKey: ['layout', setId, pocket],
+    queryKey: layoutKey,
     queryFn: () => fetchLayout(setId, pocket),
     enabled: setId !== '',
   })
+  const update = useCollectionUpdate(layoutKey)
+  const currentSet = sets.data?.find((s) => s.id === setId)
 
   return (
     <div className="mx-auto max-w-7xl p-6">
-      <header className="mb-6 flex flex-wrap items-end gap-4">
+      <header className="no-print mb-6 flex flex-wrap items-end gap-4">
         <h1 className="mr-auto text-2xl font-bold">BinderDex</h1>
 
         <label className="flex flex-col text-sm">
@@ -32,6 +44,7 @@ export default function App() {
             {sets.data?.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name} ({s.series})
+                {session && s.totalVariants ? ` · ${Math.round((s.ownedVariants / s.totalVariants) * 100)}%` : ''}
               </option>
             ))}
           </select>
@@ -44,6 +57,7 @@ export default function App() {
               <button
                 key={n}
                 onClick={() => setPocket(n)}
+                aria-pressed={pocket === n}
                 className={`rounded px-3 py-2 ${pocket === n ? 'bg-amber-500 text-slate-950' : 'bg-slate-800'}`}
               >
                 {n}
@@ -51,6 +65,42 @@ export default function App() {
             ))}
           </div>
         </fieldset>
+
+        <fieldset className="flex flex-col text-sm">
+          <legend>View</legend>
+          <div className="mt-1 flex gap-1">
+            {(['binder', 'checklist'] as const).map((v) => (
+              <button
+                key={v}
+                onClick={() => setView(v)}
+                aria-pressed={view === v}
+                className={`rounded px-3 py-2 capitalize ${view === v ? 'bg-amber-500 text-slate-950' : 'bg-slate-800'}`}
+              >
+                {v}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <div className="flex items-center gap-2 self-end text-sm">
+          {session ? (
+            <>
+              <span className="max-w-48 truncate text-slate-400" title={session.user.email}>
+                {session.user.email}
+              </span>
+              <button onClick={signOut} className="rounded bg-slate-800 px-3 py-2 hover:bg-slate-700">
+                Sign out
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={() => setAuthOpen(true)}
+              className="rounded bg-amber-500 px-3 py-2 font-medium text-slate-950"
+            >
+              Sign in
+            </button>
+          )}
+        </div>
       </header>
 
       {sets.isError && <p className="text-red-400">Could not load sets: {sets.error.message}</p>}
@@ -59,10 +109,30 @@ export default function App() {
           No sets yet. Import one with <code>docker compose run --rm api sync sv08</code>.
         </p>
       )}
+      {!setId && sets.data?.length ? (
+        <p className="text-slate-400">Choose a set to open its binder.</p>
+      ) : null}
       {layout.isLoading && <p className="text-slate-400">Laying out binder…</p>}
       {layout.isError && <p className="text-red-400">{layout.error.message}</p>}
-      {/* Keyed so a new set or page size opens the binder at the front cover. */}
-      {layout.data && <BinderView key={`${setId}-${pocket}`} layout={layout.data} />}
+      {update.isError && (
+        <p role="alert" className="no-print mb-2 text-center text-sm text-red-400">
+          Couldn't save that change: {update.error.message}
+        </p>
+      )}
+
+      {layout.data && view === 'binder' && (
+        // Keyed so a new set or page size opens the binder at the front cover.
+        <BinderView
+          key={`${setId}-${pocket}`}
+          layout={layout.data}
+          signedIn={!!session}
+          onChange={(item, change) => update.mutate({ item, change })}
+          onRequireSignIn={() => setAuthOpen(true)}
+        />
+      )}
+      {layout.data && view === 'checklist' && currentSet && <Checklist layout={layout.data} set={currentSet} />}
+
+      {authOpen && <AuthDialog onClose={() => setAuthOpen(false)} onSignedIn={signIn} />}
     </div>
   )
 }

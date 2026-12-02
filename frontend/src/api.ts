@@ -8,6 +8,8 @@ export type CardSet = {
   printedTotal: number
   total: number
   logoUrl: string | null
+  totalVariants: number
+  ownedVariants: number
 }
 
 export type BinderItem = {
@@ -16,7 +18,11 @@ export type BinderItem = {
   localId: string
   name: string
   variant: string
+  rarity?: string
   imageUrl?: string
+  priceCents: number | null
+  quantity: number
+  wishlist: boolean
   owned: boolean
 }
 
@@ -24,21 +30,95 @@ export type BinderLayout = {
   pocketSize: 4 | 9 | 12
   total: number
   owned: number
+  wishlist: number
+  ownedValueCents: number
+  missingValueCents: number
   pages: { number: number; slots: { position: number; item: BinderItem | null }[] }[]
 }
 
-const API_URL = import.meta.env.VITE_API_URL ?? ''
+export type User = { id: string; email: string }
+export type Session = { token: string; expiresAt: string; user: User }
 
-async function get<T>(path: string): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`)
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}))
-    throw new Error(body.error ?? `Request failed (${res.status})`)
+const API_URL = import.meta.env.VITE_API_URL ?? ''
+const SESSION_KEY = 'binderdex.session'
+
+export class ApiError extends Error {
+  readonly status: number
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
   }
-  return res.json()
 }
 
-export const fetchSets = () => get<{ sets: CardSet[] }>('/api/v1/sets').then((r) => r.sets)
+export const VARIANT_LABELS: Record<string, string> = {
+  normal: '',
+  holo: 'Holo',
+  reverse: 'Reverse',
+  firstEdition: '1st Ed.',
+  pokeball: 'Poké Ball',
+  masterball: 'Master Ball',
+  promo: 'Promo',
+}
+
+export function loadSession(): Session | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(SESSION_KEY) ?? 'null') as Session | null
+    return s && new Date(s.expiresAt) > new Date() ? s : null
+  } catch {
+    return null
+  }
+}
+
+export function saveSession(s: Session | null) {
+  if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s))
+  else localStorage.removeItem(SESSION_KEY)
+}
+
+async function request(path: string, init: RequestInit = {}): Promise<Response> {
+  const token = loadSession()?.token
+  const headers = new Headers(init.headers)
+  if (token) headers.set('Authorization', `Bearer ${token}`)
+  if (init.body) headers.set('Content-Type', 'application/json')
+
+  const res = await fetch(`${API_URL}${path}`, { ...init, headers })
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}))
+    if (res.status === 401 && token) {
+      // Session expired or revoked: drop it so the app falls back to signed out.
+      saveSession(null)
+      window.dispatchEvent(new Event('binderdex:signed-out'))
+    }
+    throw new ApiError(body.error ?? `Request failed (${res.status})`, res.status)
+  }
+  return res
+}
+
+const getJSON = <T>(path: string) => request(path).then((r) => r.json() as Promise<T>)
+
+export const fetchSets = () => getJSON<{ sets: CardSet[] }>('/api/v1/sets').then((r) => r.sets)
 
 export const fetchLayout = (setId: string, pocket: number) =>
-  get<BinderLayout>(`/api/v1/sets/${encodeURIComponent(setId)}/layout?pocket=${pocket}`)
+  getJSON<BinderLayout>(`/api/v1/sets/${encodeURIComponent(setId)}/layout?pocket=${pocket}`)
+
+export const signIn = (mode: 'login' | 'register', email: string, password: string) =>
+  request(`/api/v1/auth/${mode}`, { method: 'POST', body: JSON.stringify({ email, password }) }).then(
+    (r) => r.json() as Promise<Session>,
+  )
+
+export const updateCollection = (variantId: number, quantity: number, wishlist: boolean) =>
+  request(`/api/v1/collection/${variantId}`, {
+    method: 'PUT',
+    body: JSON.stringify({ quantity, wishlist }),
+  }).then((r) => r.json() as Promise<{ variantId: number; quantity: number; wishlist: boolean }>)
+
+/** Downloads the missing-cards CSV (fetched with the session, then saved). */
+export async function downloadMissingCSV(setId: string) {
+  const res = await request(`/api/v1/sets/${encodeURIComponent(setId)}/missing.csv`)
+  const url = URL.createObjectURL(await res.blob())
+  const a = Object.assign(document.createElement('a'), { href: url, download: `${setId}-missing.csv` })
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+export const formatUSD = (cents: number) =>
+  (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' })

@@ -1,20 +1,12 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import type { BinderLayout } from './api'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { formatUSD, VARIANT_LABELS, type BinderItem, type BinderLayout } from './api'
+import type { CollectionChange } from './collection'
 
 type Page = BinderLayout['pages'][number]
 type Flip = { dir: 'next' | 'prev'; to: number } | null
+export type Filter = 'all' | 'missing' | 'wishlist'
 
 const GRID: Record<number, string> = { 4: 'grid-cols-2', 9: 'grid-cols-3', 12: 'grid-cols-4' }
-
-const VARIANT_LABELS: Record<string, string> = {
-  normal: '',
-  holo: 'Holo',
-  reverse: 'Reverse',
-  firstEdition: '1st Ed.',
-  pokeball: 'Poké Ball',
-  masterball: 'Master Ball',
-  promo: 'Promo',
-}
 
 /**
  * A binder opens like a book: the first page sits alone on the right
@@ -27,10 +19,22 @@ function spreadPages(pages: Page[], spread: number): [Page | null, Page | null] 
 }
 
 const spreadCount = (pageCount: number) => Math.floor(pageCount / 2) + 1
+const spreadOfPage = (pageNumber: number) => Math.floor(pageNumber / 2)
 
-export default function BinderView({ layout }: { layout: BinderLayout }) {
+type Props = {
+  layout: BinderLayout
+  signedIn: boolean
+  onChange: (item: BinderItem, change: CollectionChange) => void
+  onRequireSignIn: () => void
+}
+
+export default function BinderView({ layout, signedIn, onChange, onRequireSignIn }: Props) {
   const [spread, setSpread] = useState(0)
   const [flip, setFlip] = useState<Flip>(null)
+  const [filter, setFilter] = useState<Filter>('all')
+  const [query, setQuery] = useState('')
+  const [matchIndex, setMatchIndex] = useState(0)
+  const [flash, setFlash] = useState<number | null>(null)
   const total = spreadCount(layout.pages.length)
 
   const goTo = useCallback(
@@ -43,7 +47,8 @@ export default function BinderView({ layout }: { layout: BinderLayout }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return
+      const t = e.target
+      if (t instanceof HTMLSelectElement || t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement) return
       if (e.key === 'ArrowRight') goTo(spread + 1)
       if (e.key === 'ArrowLeft') goTo(spread - 1)
       if (e.key === 'Home') goTo(0)
@@ -53,26 +58,88 @@ export default function BinderView({ layout }: { layout: BinderLayout }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [goTo, spread, total])
 
+  // Card search: by name or number, e.g. "pikachu" or "#025".
+  const matches = useMemo(() => {
+    const q = query.trim().toLowerCase().replace(/^#/, '')
+    if (!q) return []
+    const out: { page: number; item: BinderItem }[] = []
+    for (const page of layout.pages) {
+      for (const { item } of page.slots) {
+        if (item && (item.name.toLowerCase().includes(q) || item.localId.toLowerCase() === q.padStart(3, '0') || item.localId.toLowerCase() === q)) {
+          out.push({ page: page.number, item })
+        }
+      }
+    }
+    return out
+  }, [query, layout.pages])
+
+  const showMatch = (i: number) => {
+    const m = matches[i]
+    if (!m) return
+    setMatchIndex(i)
+    const target = spreadOfPage(m.page)
+    if (target !== spread) goTo(target)
+    setFlash(m.item.variantId)
+    window.setTimeout(() => setFlash((v) => (v === m.item.variantId ? null : v)), 2000)
+  }
+
   const [curLeft, curRight] = spreadPages(layout.pages, spread)
   const [toLeft, toRight] = flip ? spreadPages(layout.pages, flip.to) : [null, null]
-
-  // While a page turns, the halves underneath already show the destination.
   const baseLeft = flip?.dir === 'prev' ? toLeft : curLeft
   const baseRight = flip?.dir === 'next' ? toRight : curRight
 
-  const pct = layout.total ? Math.round((layout.owned / layout.total) * 100) : 0
   const [l, r] = spreadPages(layout.pages, flip?.to ?? spread)
   const label = [l, r].filter(Boolean).map((p) => p!.number).join('–')
+  const pct = layout.total ? Math.round((layout.owned / layout.total) * 100) : 0
+
+  const pocketProps = { pocketSize: layout.pocketSize, filter, flash, signedIn, onChange, onRequireSignIn }
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <p className="text-sm text-slate-400">
-        {layout.owned} / {layout.total} printings collected ({pct}%) · {layout.pages.length} pages
-      </p>
+      <Stats layout={layout} pct={pct} signedIn={signedIn} />
+
+      <div className="flex w-full flex-wrap items-center justify-center gap-3 text-sm">
+        <form
+          className="flex items-center gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            showMatch(matches.length ? (matchIndex + 1) % matches.length : 0)
+          }}
+        >
+          <input
+            type="search"
+            placeholder="Find a card (name or #)"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setMatchIndex(-1)
+            }}
+            className="w-56 rounded bg-slate-800 px-3 py-1.5"
+            aria-label="Find a card"
+          />
+          {query && (
+            <span className="text-xs text-slate-400">
+              {matches.length ? `${Math.max(matchIndex + 1, 0)}/${matches.length} · Enter for next` : 'No match'}
+            </span>
+          )}
+        </form>
+        <div className="flex gap-1" role="group" aria-label="Highlight">
+          {(['all', 'missing', 'wishlist'] as const).map((f) => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              aria-pressed={filter === f}
+              className={`rounded px-3 py-1.5 capitalize ${filter === f ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 hover:bg-slate-700'}`}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className="binder">
         <div className="binder-half left">
-          <PageFace page={baseLeft} pocketSize={layout.pocketSize} side="left" />
+          <PageFace page={baseLeft} side="left" {...pocketProps} />
         </div>
         <div className="binder-spine" aria-hidden>
           {[0, 1, 2].map((i) => (
@@ -80,7 +147,7 @@ export default function BinderView({ layout }: { layout: BinderLayout }) {
           ))}
         </div>
         <div className="binder-half right">
-          <PageFace page={baseRight} pocketSize={layout.pocketSize} side="right" />
+          <PageFace page={baseRight} side="right" {...pocketProps} />
         </div>
 
         {flip && (
@@ -94,15 +161,17 @@ export default function BinderView({ layout }: { layout: BinderLayout }) {
             <div className="flip-face front">
               <PageFace
                 page={flip.dir === 'next' ? curRight : curLeft}
-                pocketSize={layout.pocketSize}
                 side={flip.dir === 'next' ? 'right' : 'left'}
+                {...pocketProps}
+                readOnly
               />
             </div>
             <div className="flip-face back">
               <PageFace
                 page={flip.dir === 'next' ? toLeft : toRight}
-                pocketSize={layout.pocketSize}
                 side={flip.dir === 'next' ? 'left' : 'right'}
+                {...pocketProps}
+                readOnly
               />
             </div>
           </div>
@@ -133,9 +202,35 @@ export default function BinderView({ layout }: { layout: BinderLayout }) {
         </NavButton>
       </nav>
       <p className="text-xs text-slate-500">
-        Page {label} of {layout.pages.length} · use ← → keys to turn pages
+        Page {label} of {layout.pages.length} · ← → to turn pages ·{' '}
+        {signedIn ? 'click a card to mark it owned, ♥ to wishlist' : 'sign in to track your cards'}
       </p>
     </div>
+  )
+}
+
+function Stats({ layout, pct, signedIn }: { layout: BinderLayout; pct: number; signedIn: boolean }) {
+  return (
+    <div className="flex w-full max-w-3xl flex-col gap-2">
+      <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
+        <Stat label="Collected" value={`${layout.owned} / ${layout.total} (${pct}%)`} />
+        {signedIn && <Stat label="Collection value" value={formatUSD(layout.ownedValueCents)} />}
+        <Stat label="Cost to complete" value={formatUSD(layout.missingValueCents)} />
+        {signedIn && <Stat label="Wishlist" value={String(layout.wishlist)} />}
+      </div>
+      <div className="h-1.5 overflow-hidden rounded bg-slate-800" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className="h-full bg-amber-500 transition-all" style={{ width: `${pct}%` }} />
+      </div>
+    </div>
+  )
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <span>
+      <span className="text-slate-500">{label}: </span>
+      <span className="font-medium">{value}</span>
+    </span>
   )
 }
 
@@ -152,7 +247,19 @@ function NavButton(props: { onClick: () => void; disabled: boolean; label: strin
   )
 }
 
-function PageFace({ page, pocketSize, side }: { page: Page | null; pocketSize: number; side: 'left' | 'right' }) {
+type PageFaceProps = {
+  page: Page | null
+  side: 'left' | 'right'
+  pocketSize: number
+  filter: Filter
+  flash: number | null
+  signedIn: boolean
+  readOnly?: boolean
+  onChange: (item: BinderItem, change: CollectionChange) => void
+  onRequireSignIn: () => void
+}
+
+function PageFace({ page, side, pocketSize, ...rest }: PageFaceProps) {
   if (!page) {
     // Inside of the front or back cover.
     return <div className={`page cover ${side}`} />
@@ -162,24 +269,97 @@ function PageFace({ page, pocketSize, side }: { page: Page | null; pocketSize: n
       <div className={`grid h-full gap-2 ${GRID[pocketSize]}`}>
         {page.slots.map((slot) => (
           <div key={slot.position} className="pocket">
-            {slot.item && (
-              <>
-                <img
-                  src={slot.item.imageUrl}
-                  alt={`${slot.item.name} #${slot.item.localId}`}
-                  loading="lazy"
-                  draggable={false}
-                  className={slot.item.owned ? '' : 'missing'}
-                />
-                <span className="pocket-label">
-                  #{slot.item.localId} {VARIANT_LABELS[slot.item.variant] ?? slot.item.variant}
-                </span>
-              </>
-            )}
+            {slot.item && <Pocket item={slot.item} {...rest} />}
           </div>
         ))}
       </div>
       <span className="page-number">{page.number}</span>
+    </div>
+  )
+}
+
+function Pocket({
+  item,
+  filter,
+  flash,
+  signedIn,
+  readOnly,
+  onChange,
+  onRequireSignIn,
+}: Omit<PageFaceProps, 'page' | 'side' | 'pocketSize'> & { item: BinderItem }) {
+  const dimmed = (filter === 'missing' && item.owned) || (filter === 'wishlist' && !item.wishlist)
+  const variant = VARIANT_LABELS[item.variant] ?? item.variant
+  const price = item.priceCents != null ? formatUSD(item.priceCents) : null
+
+  const toggleOwned = () => {
+    if (readOnly) return
+    if (!signedIn) return onRequireSignIn()
+    // Owning a card takes it off the wishlist.
+    onChange(item, item.owned ? { quantity: 0, wishlist: item.wishlist } : { quantity: 1, wishlist: false })
+  }
+  const toggleWishlist = () => {
+    if (!signedIn) return onRequireSignIn()
+    onChange(item, { quantity: item.quantity, wishlist: !item.wishlist })
+  }
+
+  return (
+    <div className={`pocket-card ${dimmed ? 'dimmed' : ''} ${flash === item.variantId ? 'flash' : ''}`}>
+      <button
+        type="button"
+        onClick={toggleOwned}
+        disabled={readOnly}
+        className="pocket-hit"
+        aria-pressed={item.owned}
+        aria-label={`${item.name} #${item.localId} ${variant}${item.owned ? ', owned' : ', missing'}${price ? `, ${price}` : ''}`}
+        title={`${item.name} #${item.localId} ${variant}${item.rarity ? ` · ${item.rarity}` : ''}${price ? ` · ${price}` : ''}`}
+      >
+        <img
+          src={item.imageUrl}
+          alt=""
+          loading="lazy"
+          draggable={false}
+          className={item.owned ? '' : 'missing'}
+        />
+      </button>
+      {!readOnly && (
+        <div className="pocket-actions">
+          <button
+            type="button"
+            onClick={toggleWishlist}
+            aria-pressed={item.wishlist}
+            aria-label={item.wishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+            className={`pocket-heart ${item.wishlist ? 'on' : ''}`}
+          >
+            ♥
+          </button>
+          {item.owned && (
+            <span className="pocket-qty">
+              <button
+                type="button"
+                aria-label="One fewer copy"
+                onClick={() => onChange(item, { quantity: item.quantity - 1, wishlist: item.wishlist })}
+              >
+                −
+              </button>
+              ×{item.quantity}
+              <button
+                type="button"
+                aria-label="One more copy"
+                onClick={() => onChange(item, { quantity: Math.min(item.quantity + 1, 999), wishlist: item.wishlist })}
+              >
+                +
+              </button>
+            </span>
+          )}
+        </div>
+      )}
+      {item.wishlist && <span className="pocket-wish-badge" aria-hidden>♥</span>}
+      <span className="pocket-label">
+        <span>
+          #{item.localId} {variant}
+        </span>
+        {price && <span className="text-amber-300/80">{price}</span>}
+      </span>
     </div>
   )
 }
