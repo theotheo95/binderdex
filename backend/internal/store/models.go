@@ -28,16 +28,20 @@ type Card struct {
 }
 
 type CardVariant struct {
-	ID        int64  `json:"id"`
-	CardID    string `json:"cardId"`
-	Variant   string `json:"variant"`
-	SortOrder int16  `json:"sortOrder"`
+	ID               int64              `json:"id"`
+	CardID           string             `json:"cardId"`
+	Variant          string             `json:"variant"`
+	SortOrder        int16              `json:"sortOrder"`
+	MarketPriceCents pgtype.Int4        `json:"marketPriceCents"`
+	PriceUpdatedAt   pgtype.Timestamptz `json:"priceUpdatedAt"`
 }
 
 type CollectionItem struct {
-	UserID    pgtype.UUID `json:"userId"`
-	VariantID int64       `json:"variantId"`
-	Quantity  int32       `json:"quantity"`
+	UserID    pgtype.UUID        `json:"userId"`
+	VariantID int64              `json:"variantId"`
+	Quantity  int32              `json:"quantity"`
+	Wishlist  bool               `json:"wishlist"`
+	UpdatedAt pgtype.Timestamptz `json:"updatedAt"`
 }
 
 type Set struct {

@@ -24,6 +24,11 @@ var variantOrder = map[string]int16{
 	"normal": 1, "holo": 2, "reverse": 3, "firstEdition": 4, "pokeball": 5, "masterball": 6, "promo": 7,
 }
 
+// TCGplayer's name for each printing's finish, used to look up its price.
+var tcgplayerFinish = map[string]string{
+	"normal": "normal", "holo": "holofoil", "reverse": "reverse-holofoil", "firstEdition": "1stEditionHolofoil",
+}
+
 type Syncer struct {
 	pool   *pgxpool.Pool
 	api    *tcgdex.Client
@@ -89,8 +94,12 @@ func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 				return fmt.Errorf("upsert card %s: %w", c.ID, err)
 			}
 			for _, v := range variantsOf(c) {
+				var price pgtype.Int4
+				if cents, ok := c.MarketPriceCents(tcgplayerFinish[v]); ok {
+					price = pgtype.Int4{Int32: cents, Valid: true}
+				}
 				if err := q.UpsertCardVariant(ctx, store.UpsertCardVariantParams{
-					CardID: c.ID, Variant: v, SortOrder: variantOrder[v],
+					CardID: c.ID, Variant: v, SortOrder: variantOrder[v], MarketPriceCents: price,
 				}); err != nil {
 					return fmt.Errorf("upsert variant %s/%s: %w", c.ID, v, err)
 				}
@@ -101,7 +110,23 @@ func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 	if err != nil {
 		return err
 	}
-	s.logger.Info("set synced", "set", set.ID, "cards", len(cards), "took", time.Since(start).Round(time.Millisecond))
+	s.logger.Info("set synced", "set", set.ID, "cards", len(cards), "took", time.Since(start).Round(time.Millisecond).String())
+	return nil
+}
+
+// SyncSeries imports every set in a series (e.g. "sv" for Scarlet & Violet),
+// one set at a time. It stops at the first failure.
+func (s *Syncer) SyncSeries(ctx context.Context, seriesID string) error {
+	series, err := s.api.GetSeries(ctx, seriesID)
+	if err != nil {
+		return err
+	}
+	s.logger.Info("syncing series", "series", series.Name, "sets", len(series.Sets))
+	for _, set := range series.Sets {
+		if err := s.SyncSet(ctx, set.ID); err != nil {
+			return fmt.Errorf("set %s: %w", set.ID, err)
+		}
+	}
 	return nil
 }
 

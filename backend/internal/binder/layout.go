@@ -18,13 +18,17 @@ var ErrInvalidPocketSize = errors.New("pocket size must be 4, 9 or 12")
 
 // Item is one printing that needs a pocket, already in set order.
 type Item struct {
-	VariantID int64  `json:"variantId"`
-	CardID    string `json:"cardId"`
-	LocalID   string `json:"localId"`
-	Name      string `json:"name"`
-	Variant   string `json:"variant"`
-	ImageURL  string `json:"imageUrl,omitempty"`
-	Owned     bool   `json:"owned"`
+	VariantID  int64  `json:"variantId"`
+	CardID     string `json:"cardId"`
+	LocalID    string `json:"localId"`
+	Name       string `json:"name"`
+	Variant    string `json:"variant"`
+	Rarity     string `json:"rarity,omitempty"`
+	ImageURL   string `json:"imageUrl,omitempty"`
+	PriceCents *int32 `json:"priceCents"` // market price; nil when unknown
+	Quantity   int32  `json:"quantity"`
+	Wishlist   bool   `json:"wishlist"`
+	Owned      bool   `json:"owned"`
 }
 
 // Slot is a single pocket. Item is nil for the trailing empty pockets on the
@@ -40,12 +44,17 @@ type Page struct {
 	Slots  []Slot `json:"slots"`
 }
 
-// Layout is the full binder plus completion stats.
+// Layout is the full binder plus completion and value stats.
 type Layout struct {
 	PocketSize int    `json:"pocketSize"`
 	Pages      []Page `json:"pages"`
 	Total      int    `json:"total"`
 	Owned      int    `json:"owned"`
+	Wishlist   int    `json:"wishlist"`
+	// Market value of the owned printings (one copy each), in cents.
+	OwnedValueCents int64 `json:"ownedValueCents"`
+	// What it would cost to buy every missing printing, in cents.
+	MissingValueCents int64 `json:"missingValueCents"`
 }
 
 // Build lays items out over pages of pocketSize pockets.
@@ -67,13 +76,28 @@ func Build(items []Item, pocketSize int) (Layout, error) {
 			page.Slots[s].Position = s + 1
 			if i := p*pocketSize + s; i < len(items) {
 				item := items[i]
+				item.Owned = item.Owned || item.Quantity > 0
 				page.Slots[s].Item = &item
-				if item.Owned {
-					layout.Owned++
-				}
+				layout.count(item)
 			}
 		}
 		layout.Pages = append(layout.Pages, page)
 	}
 	return layout, nil
+}
+
+func (l *Layout) count(item Item) {
+	var price int64
+	if item.PriceCents != nil {
+		price = int64(*item.PriceCents)
+	}
+	if item.Owned {
+		l.Owned++
+		l.OwnedValueCents += price
+	} else {
+		l.MissingValueCents += price
+	}
+	if item.Wishlist {
+		l.Wishlist++
+	}
 }

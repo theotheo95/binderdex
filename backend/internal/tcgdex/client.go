@@ -57,6 +57,42 @@ type Card struct {
 		FirstEdition bool `json:"firstEdition"`
 		WPromo       bool `json:"wPromo"`
 	} `json:"variants"`
+	Pricing struct {
+		// TCGplayer prices in USD, keyed by finish: "normal", "holofoil",
+		// "reverse-holofoil", "1stEditionHolofoil", ...
+		TCGPlayer map[string]json.RawMessage `json:"tcgplayer"`
+	} `json:"pricing"`
+}
+
+type tcgplayerPrice struct {
+	MarketPrice *float64 `json:"marketPrice"`
+}
+
+// MarketPriceCents returns the TCGplayer market price for a finish, in cents.
+func (c Card) MarketPriceCents(finish string) (int32, bool) {
+	raw, ok := c.Pricing.TCGPlayer[finish]
+	if !ok {
+		return 0, false
+	}
+	var p tcgplayerPrice
+	if err := json.Unmarshal(raw, &p); err != nil || p.MarketPrice == nil {
+		return 0, false
+	}
+	return int32(*p.MarketPrice*100 + 0.5), true
+}
+
+type Series struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+	Sets []struct {
+		ID string `json:"id"`
+	} `json:"sets"`
+}
+
+func (c *Client) GetSeries(ctx context.Context, id string) (Series, error) {
+	var s Series
+	err := c.get(ctx, "/series/"+url.PathEscape(id), &s)
+	return s, err
 }
 
 func (c *Client) GetSet(ctx context.Context, id string) (Set, error) {

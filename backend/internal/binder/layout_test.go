@@ -64,6 +64,30 @@ func TestBuildKeepsOrderAndPadsLastPage(t *testing.T) {
 	}
 }
 
+func TestBuildValueStats(t *testing.T) {
+	price := func(c int32) *int32 { return &c }
+	items := []Item{
+		{VariantID: 1, Quantity: 2, PriceCents: price(150)},  // owned (counted once)
+		{VariantID: 2, Quantity: 0, PriceCents: price(2000)}, // missing
+		{VariantID: 3, Quantity: 0, Wishlist: true},          // missing, no price
+		{VariantID: 4, Quantity: 1, PriceCents: nil},         // owned, no price
+		{VariantID: 5, Quantity: 0, PriceCents: price(25), Wishlist: true},
+	}
+	got, err := Build(items, 4)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Owned != 2 || got.Wishlist != 2 {
+		t.Errorf("owned/wishlist = %d/%d, want 2/2", got.Owned, got.Wishlist)
+	}
+	if got.OwnedValueCents != 150 || got.MissingValueCents != 2025 {
+		t.Errorf("owned/missing value = %d/%d, want 150/2025", got.OwnedValueCents, got.MissingValueCents)
+	}
+	if !got.Pages[0].Slots[0].Item.Owned {
+		t.Error("item with quantity 2 should be marked owned")
+	}
+}
+
 func TestBuildRejectsInvalidPocketSize(t *testing.T) {
 	if _, err := Build(makeItems(3), 6); !errors.Is(err, ErrInvalidPocketSize) {
 		t.Errorf("err = %v, want ErrInvalidPocketSize", err)

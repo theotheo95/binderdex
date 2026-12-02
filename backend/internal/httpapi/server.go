@@ -5,35 +5,52 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
-	"strconv"
 	"time"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/theotheo95/binderdex/internal/binder"
+	"github.com/theotheo95/binderdex/internal/auth"
 	"github.com/theotheo95/binderdex/internal/store"
 )
 
 // Querier is the subset of store.Queries the handlers need; tests can fake it.
 type Querier interface {
-	ListSets(ctx context.Context) ([]store.Set, error)
+	ListSets(ctx context.Context, userID pgtype.UUID) ([]store.ListSetsRow, error)
 	GetSet(ctx context.Context, id string) (store.Set, error)
-	ListSetVariants(ctx context.Context, setID string) ([]store.ListSetVariantsRow, error)
+	ListSetVariants(ctx context.Context, arg store.ListSetVariantsParams) ([]store.ListSetVariantsRow, error)
+
+	CreateUser(ctx context.Context, arg store.CreateUserParams) (store.CreateUserRow, error)
+	GetUserByEmail(ctx context.Context, email string) (store.User, error)
+	GetUserByID(ctx context.Context, id pgtype.UUID) (store.GetUserByIDRow, error)
+
+	UpsertCollectionItem(ctx context.Context, arg store.UpsertCollectionItemParams) (store.UpsertCollectionItemRow, error)
+	DeleteCollectionItem(ctx context.Context, arg store.DeleteCollectionItemParams) error
+	VariantExists(ctx context.Context, id int64) (bool, error)
 }
 
 type Server struct {
 	q      Querier
+	tokens *auth.Tokens
 	logger *slog.Logger
 	ping   func(context.Context) error
+	// Login and registration attempts per client IP.
+	authLimiter *ipRateLimiter
 }
 
-func New(q Querier, ping func(context.Context) error, logger *slog.Logger) *Server {
-	return &Server{q: q, ping: ping, logger: logger}
+func New(q Querier, tokens *auth.Tokens, ping func(context.Context) error, logger *slog.Logger) *Server {
+	return &Server{
+		q:           q,
+		tokens:      tokens,
+		ping:        ping,
+		logger:      logger,
+		authLimiter: newIPRateLimiter(10, time.Minute),
+	}
 }
 
 func (s *Server) Routes(allowedOrigins []string) http.Handler {
@@ -48,9 +65,26 @@ func (s *Server) Routes(allowedOrigins []string) http.Handler {
 
 	r.Get("/healthz", s.health)
 	r.Route("/api/v1", func(r chi.Router) {
-		r.Get("/sets", s.listSets)
-		r.Get("/sets/{setID}", s.getSet)
-		r.Get("/sets/{setID}/layout", s.setLayout)
+		r.Group(func(r chi.Router) {
+			r.Use(s.authLimiter.Middleware)
+			r.Post("/auth/register", s.register)
+			r.Post("/auth/login", s.login)
+		})
+
+		// Catalogue routes work signed out, and add collection data when signed in.
+		r.Group(func(r chi.Router) {
+			r.Use(s.optionalAuth)
+			r.Get("/sets", s.listSets)
+			r.Get("/sets/{setID}", s.getSet)
+			r.Get("/sets/{setID}/layout", s.setLayout)
+			r.Get("/sets/{setID}/missing.csv", s.missingCSV)
+		})
+
+		r.Group(func(r chi.Router) {
+			r.Use(s.requireAuth)
+			r.Get("/me", s.me)
+			r.Put("/collection/{variantID}", s.putCollectionItem)
+		})
 	})
 	return r
 }
@@ -63,75 +97,6 @@ func (s *Server) health(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 }
 
-func (s *Server) listSets(w http.ResponseWriter, r *http.Request) {
-	sets, err := s.q.ListSets(r.Context())
-	if err != nil {
-		s.serverError(w, r, err)
-		return
-	}
-	writeJSON(w, http.StatusOK, map[string]any{"sets": sets})
-}
-
-func (s *Server) getSet(w http.ResponseWriter, r *http.Request) {
-	set, err := s.q.GetSet(r.Context(), chi.URLParam(r, "setID"))
-	if errors.Is(err, pgx.ErrNoRows) {
-		writeError(w, http.StatusNotFound, "set not found")
-		return
-	}
-	if err != nil {
-		s.serverError(w, r, err)
-		return
-	}
-	writeJSON(w, http.StatusOK, set)
-}
-
-// setLayout returns the master set laid out over binder pages.
-// GET /api/v1/sets/{setID}/layout?pocket=9
-func (s *Server) setLayout(w http.ResponseWriter, r *http.Request) {
-	pocket := 9
-	if p := r.URL.Query().Get("pocket"); p != "" {
-		n, err := strconv.Atoi(p)
-		if err != nil {
-			writeError(w, http.StatusBadRequest, "pocket must be a number")
-			return
-		}
-		pocket = n
-	}
-
-	rows, err := s.q.ListSetVariants(r.Context(), chi.URLParam(r, "setID"))
-	if err != nil {
-		s.serverError(w, r, err)
-		return
-	}
-	if len(rows) == 0 {
-		writeError(w, http.StatusNotFound, "set not found or not synced yet")
-		return
-	}
-
-	items := make([]binder.Item, len(rows))
-	for i, row := range rows {
-		items[i] = binder.Item{
-			VariantID: row.VariantID,
-			CardID:    row.CardID,
-			LocalID:   row.LocalID,
-			Name:      row.Name,
-			Variant:   row.Variant,
-			ImageURL:  row.ImageUrl.String,
-		}
-	}
-
-	layout, err := binder.Build(items, pocket)
-	if errors.Is(err, binder.ErrInvalidPocketSize) {
-		writeError(w, http.StatusBadRequest, err.Error())
-		return
-	}
-	if err != nil {
-		s.serverError(w, r, err)
-		return
-	}
-	writeJSON(w, http.StatusOK, layout)
-}
-
 func (s *Server) logRequests(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ww := middleware.NewWrapResponseWriter(w, r.ProtoMajor)
@@ -139,7 +104,7 @@ func (s *Server) logRequests(next http.Handler) http.Handler {
 		next.ServeHTTP(ww, r)
 		s.logger.Info("request",
 			"method", r.Method, "path", r.URL.Path, "status", ww.Status(),
-			"took", time.Since(start).Round(time.Microsecond), "request_id", middleware.GetReqID(r.Context()))
+			"took", time.Since(start).Round(time.Microsecond).String(), "request_id", middleware.GetReqID(r.Context()))
 	})
 }
 
@@ -156,4 +121,19 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 
 func writeError(w http.ResponseWriter, status int, msg string) {
 	writeJSON(w, status, map[string]string{"error": msg})
+}
+
+// decodeJSON reads a small JSON body into dst, rejecting unknown fields.
+func decodeJSON(w http.ResponseWriter, r *http.Request, dst any) error {
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+	dec := json.NewDecoder(r.Body)
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(dst); err != nil {
+		var maxErr *http.MaxBytesError
+		if errors.As(err, &maxErr) {
+			return errors.New("request body too large")
+		}
+		return fmt.Errorf("invalid JSON body: %w", err)
+	}
+	return nil
 }

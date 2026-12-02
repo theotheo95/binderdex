@@ -34,32 +34,44 @@ func (q *Queries) GetSet(ctx context.Context, id string) (Set, error) {
 
 const listSetVariants = `-- name: ListSetVariants :many
 SELECT
-    v.id        AS variant_id,
+    v.id                            AS variant_id,
     v.variant,
-    c.id        AS card_id,
+    v.market_price_cents,
+    c.id                            AS card_id,
     c.local_id,
     c.name,
     c.rarity,
-    c.image_url
+    c.image_url,
+    coalesce(ci.quantity, 0)::int   AS quantity,
+    coalesce(ci.wishlist, false)    AS wishlist
 FROM card_variants v
 JOIN cards c ON c.id = v.card_id
-WHERE c.set_id = $1
+LEFT JOIN collection_items ci ON ci.variant_id = v.id AND ci.user_id = $1
+WHERE c.set_id = $2
 ORDER BY c.number_sort NULLS LAST, c.local_id, v.sort_order
 `
 
-type ListSetVariantsRow struct {
-	VariantID int64       `json:"variantId"`
-	Variant   string      `json:"variant"`
-	CardID    string      `json:"cardId"`
-	LocalID   string      `json:"localId"`
-	Name      string      `json:"name"`
-	Rarity    pgtype.Text `json:"rarity"`
-	ImageUrl  pgtype.Text `json:"imageUrl"`
+type ListSetVariantsParams struct {
+	UserID pgtype.UUID `json:"userId"`
+	SetID  string      `json:"setId"`
 }
 
-// Every printing in a set, in binder order: card number, then variant.
-func (q *Queries) ListSetVariants(ctx context.Context, setID string) ([]ListSetVariantsRow, error) {
-	rows, err := q.db.Query(ctx, listSetVariants, setID)
+type ListSetVariantsRow struct {
+	VariantID        int64       `json:"variantId"`
+	Variant          string      `json:"variant"`
+	MarketPriceCents pgtype.Int4 `json:"marketPriceCents"`
+	CardID           string      `json:"cardId"`
+	LocalID          string      `json:"localId"`
+	Name             string      `json:"name"`
+	Rarity           pgtype.Text `json:"rarity"`
+	ImageUrl         pgtype.Text `json:"imageUrl"`
+	Quantity         int32       `json:"quantity"`
+	Wishlist         bool        `json:"wishlist"`
+}
+
+// Every printing in a set, in binder order, with the user's collection state.
+func (q *Queries) ListSetVariants(ctx context.Context, arg ListSetVariantsParams) ([]ListSetVariantsRow, error) {
+	rows, err := q.db.Query(ctx, listSetVariants, arg.UserID, arg.SetID)
 	if err != nil {
 		return nil, err
 	}
@@ -70,11 +82,14 @@ func (q *Queries) ListSetVariants(ctx context.Context, setID string) ([]ListSetV
 		if err := rows.Scan(
 			&i.VariantID,
 			&i.Variant,
+			&i.MarketPriceCents,
 			&i.CardID,
 			&i.LocalID,
 			&i.Name,
 			&i.Rarity,
 			&i.ImageUrl,
+			&i.Quantity,
+			&i.Wishlist,
 		); err != nil {
 			return nil, err
 		}
@@ -87,19 +102,42 @@ func (q *Queries) ListSetVariants(ctx context.Context, setID string) ([]ListSetV
 }
 
 const listSets = `-- name: ListSets :many
-SELECT id, name, series, release_date, printed_total, total, logo_url, symbol_url, synced_at FROM sets
-ORDER BY release_date DESC NULLS LAST, id
+SELECT
+    s.id, s.name, s.series, s.release_date, s.printed_total, s.total, s.logo_url, s.symbol_url, s.synced_at,
+    count(v.id)::int                                            AS total_variants,
+    count(ci.variant_id) FILTER (WHERE ci.quantity > 0)::int    AS owned_variants
+FROM sets s
+LEFT JOIN cards c            ON c.set_id = s.id
+LEFT JOIN card_variants v    ON v.card_id = c.id
+LEFT JOIN collection_items ci ON ci.variant_id = v.id AND ci.user_id = $1
+GROUP BY s.id
+ORDER BY s.release_date DESC NULLS LAST, s.id
 `
 
-func (q *Queries) ListSets(ctx context.Context) ([]Set, error) {
-	rows, err := q.db.Query(ctx, listSets)
+type ListSetsRow struct {
+	ID            string             `json:"id"`
+	Name          string             `json:"name"`
+	Series        string             `json:"series"`
+	ReleaseDate   pgtype.Date        `json:"releaseDate"`
+	PrintedTotal  int32              `json:"printedTotal"`
+	Total         int32              `json:"total"`
+	LogoUrl       pgtype.Text        `json:"logoUrl"`
+	SymbolUrl     pgtype.Text        `json:"symbolUrl"`
+	SyncedAt      pgtype.Timestamptz `json:"syncedAt"`
+	TotalVariants int32              `json:"totalVariants"`
+	OwnedVariants int32              `json:"ownedVariants"`
+}
+
+// All sets with collection progress for a user (zero when user_id is null).
+func (q *Queries) ListSets(ctx context.Context, userID pgtype.UUID) ([]ListSetsRow, error) {
+	rows, err := q.db.Query(ctx, listSets, userID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var items []Set
+	var items []ListSetsRow
 	for rows.Next() {
-		var i Set
+		var i ListSetsRow
 		if err := rows.Scan(
 			&i.ID,
 			&i.Name,
@@ -110,6 +148,8 @@ func (q *Queries) ListSets(ctx context.Context) ([]Set, error) {
 			&i.LogoUrl,
 			&i.SymbolUrl,
 			&i.SyncedAt,
+			&i.TotalVariants,
+			&i.OwnedVariants,
 		); err != nil {
 			return nil, err
 		}
@@ -156,19 +196,28 @@ func (q *Queries) UpsertCard(ctx context.Context, arg UpsertCardParams) error {
 }
 
 const upsertCardVariant = `-- name: UpsertCardVariant :exec
-INSERT INTO card_variants (card_id, variant, sort_order)
-VALUES ($1, $2, $3)
-ON CONFLICT (card_id, variant) DO UPDATE SET sort_order = EXCLUDED.sort_order
+INSERT INTO card_variants (card_id, variant, sort_order, market_price_cents, price_updated_at)
+VALUES ($1, $2, $3, $4, CASE WHEN $4::int IS NULL THEN NULL ELSE now() END)
+ON CONFLICT (card_id, variant) DO UPDATE SET
+    sort_order         = EXCLUDED.sort_order,
+    market_price_cents = EXCLUDED.market_price_cents,
+    price_updated_at   = EXCLUDED.price_updated_at
 `
 
 type UpsertCardVariantParams struct {
-	CardID    string `json:"cardId"`
-	Variant   string `json:"variant"`
-	SortOrder int16  `json:"sortOrder"`
+	CardID           string      `json:"cardId"`
+	Variant          string      `json:"variant"`
+	SortOrder        int16       `json:"sortOrder"`
+	MarketPriceCents pgtype.Int4 `json:"marketPriceCents"`
 }
 
 func (q *Queries) UpsertCardVariant(ctx context.Context, arg UpsertCardVariantParams) error {
-	_, err := q.db.Exec(ctx, upsertCardVariant, arg.CardID, arg.Variant, arg.SortOrder)
+	_, err := q.db.Exec(ctx, upsertCardVariant,
+		arg.CardID,
+		arg.Variant,
+		arg.SortOrder,
+		arg.MarketPriceCents,
+	)
 	return err
 }
 

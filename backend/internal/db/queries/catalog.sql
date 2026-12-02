@@ -1,6 +1,15 @@
 -- name: ListSets :many
-SELECT * FROM sets
-ORDER BY release_date DESC NULLS LAST, id;
+-- All sets with collection progress for a user (zero when user_id is null).
+SELECT
+    s.*,
+    count(v.id)::int                                            AS total_variants,
+    count(ci.variant_id) FILTER (WHERE ci.quantity > 0)::int    AS owned_variants
+FROM sets s
+LEFT JOIN cards c            ON c.set_id = s.id
+LEFT JOIN card_variants v    ON v.card_id = c.id
+LEFT JOIN collection_items ci ON ci.variant_id = v.id AND ci.user_id = sqlc.narg(user_id)
+GROUP BY s.id
+ORDER BY s.release_date DESC NULLS LAST, s.id;
 
 -- name: GetSet :one
 SELECT * FROM sets WHERE id = $1;
@@ -29,21 +38,28 @@ ON CONFLICT (id) DO UPDATE SET
     image_url   = EXCLUDED.image_url;
 
 -- name: UpsertCardVariant :exec
-INSERT INTO card_variants (card_id, variant, sort_order)
-VALUES ($1, $2, $3)
-ON CONFLICT (card_id, variant) DO UPDATE SET sort_order = EXCLUDED.sort_order;
+INSERT INTO card_variants (card_id, variant, sort_order, market_price_cents, price_updated_at)
+VALUES ($1, $2, $3, $4, CASE WHEN $4::int IS NULL THEN NULL ELSE now() END)
+ON CONFLICT (card_id, variant) DO UPDATE SET
+    sort_order         = EXCLUDED.sort_order,
+    market_price_cents = EXCLUDED.market_price_cents,
+    price_updated_at   = EXCLUDED.price_updated_at;
 
 -- name: ListSetVariants :many
--- Every printing in a set, in binder order: card number, then variant.
+-- Every printing in a set, in binder order, with the user's collection state.
 SELECT
-    v.id        AS variant_id,
+    v.id                            AS variant_id,
     v.variant,
-    c.id        AS card_id,
+    v.market_price_cents,
+    c.id                            AS card_id,
     c.local_id,
     c.name,
     c.rarity,
-    c.image_url
+    c.image_url,
+    coalesce(ci.quantity, 0)::int   AS quantity,
+    coalesce(ci.wishlist, false)    AS wishlist
 FROM card_variants v
 JOIN cards c ON c.id = v.card_id
-WHERE c.set_id = $1
+LEFT JOIN collection_items ci ON ci.variant_id = v.id AND ci.user_id = sqlc.narg(user_id)
+WHERE c.set_id = sqlc.arg(set_id)
 ORDER BY c.number_sort NULLS LAST, c.local_id, v.sort_order;

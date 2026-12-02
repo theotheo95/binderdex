@@ -47,7 +47,8 @@ func TestSyncSetIntegration(t *testing.T) {
 		case strings.HasPrefix(r.URL.Path, "/cards/"):
 			id := strings.TrimPrefix(r.URL.Path, "/cards/")
 			card := map[string]any{"id": id, "localId": strings.TrimPrefix(id, "tst1-"), "name": id,
-				"variants": map[string]bool{"normal": true, "reverse": id == "tst1-002"}}
+				"variants": map[string]bool{"normal": true, "reverse": id == "tst1-002"},
+				"pricing":  map[string]any{"tcgplayer": map[string]any{"normal": map[string]float64{"marketPrice": 1.25}}}}
 			_ = json.NewEncoder(w).Encode(card)
 		default:
 			http.NotFound(w, r)
@@ -64,7 +65,7 @@ func TestSyncSetIntegration(t *testing.T) {
 		}
 	}
 
-	rows, err := store.New(pool).ListSetVariants(ctx, "tst1")
+	rows, err := store.New(pool).ListSetVariants(ctx, store.ListSetVariantsParams{SetID: "tst1"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -75,5 +76,12 @@ func TestSyncSetIntegration(t *testing.T) {
 	want := "001/normal 002/normal 002/reverse TG01/normal"
 	if strings.Join(got, " ") != want {
 		t.Errorf("binder order = %v, want %s", got, want)
+	}
+	// Normal printings have a TCGplayer price in the fake; reverse holos don't.
+	if p := rows[0].MarketPriceCents; !p.Valid || p.Int32 != 125 {
+		t.Errorf("001/normal price = %+v, want 125 cents", p)
+	}
+	if p := rows[2].MarketPriceCents; p.Valid {
+		t.Errorf("002/reverse price = %+v, want none", p)
 	}
 }

@@ -20,6 +20,9 @@ services:
     build: ./backend
     environment:
       DATABASE_URL: postgres://binderdex:binderdex@db:5432/binderdex?sslmode=disable
+      # Signs login tokens. Local development value only: set your own secret
+      # (e.g. `openssl rand -base64 48`) anywhere else.
+      JWT_SECRET: ${JWT_SECRET:-local-dev-only-secret-change-me-0123456789}
       # Only needed for the Vite dev server; the web service proxies /api itself.
       CORS_ORIGINS: http://localhost:5173
     ports:
