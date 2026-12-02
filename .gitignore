@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+!.env.example
+backend/api
+backend/*.exe
+coverage.out
+.DS_Store
+.vscode/
+.idea/
