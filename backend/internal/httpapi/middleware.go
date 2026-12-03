@@ -12,6 +12,8 @@ import (
 	"golang.org/x/time/rate"
 )
 
+const msgSignInRequired = "Please sign in to do that."
+
 type ctxKey int
 
 const userIDKey ctxKey = iota
@@ -58,7 +60,7 @@ func (s *Server) optionalAuth(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		id, sent, err := s.authenticate(r)
 		if sent && err != nil {
-			writeError(w, http.StatusUnauthorized, "invalid or expired session")
+			writeError(w, http.StatusUnauthorized, "Your session has expired. Please sign in again.")
 			return
 		}
 		if sent {
@@ -73,7 +75,7 @@ func (s *Server) requireAuth(next http.Handler) http.Handler {
 		id, sent, err := s.authenticate(r)
 		if !sent || err != nil {
 			w.Header().Set("WWW-Authenticate", `Bearer realm="binderdex"`)
-			writeError(w, http.StatusUnauthorized, "sign in required")
+			writeError(w, http.StatusUnauthorized, msgSignInRequired)
 			return
 		}
 		next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), userIDKey, id)))
@@ -131,7 +133,7 @@ func (l *ipRateLimiter) Middleware(next http.Handler) http.Handler {
 		}
 		if !l.allow(ip) {
 			w.Header().Set("Retry-After", "60")
-			writeError(w, http.StatusTooManyRequests, "too many attempts, try again in a minute")
+			writeError(w, http.StatusTooManyRequests, "Too many attempts. Please wait a minute and try again.")
 			return
 		}
 		next.ServeHTTP(w, r)

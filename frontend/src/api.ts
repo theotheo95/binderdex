@@ -26,7 +26,17 @@ export type BinderItem = {
   owned: boolean
 }
 
+export type Currency = 'USD' | 'EUR'
+
+/** Where prices come from: TCGplayer for the US, Cardmarket for Europe. */
+export const PRICE_SOURCES: Record<Currency, { market: string; region: string; measure: string }> = {
+  USD: { market: 'TCGplayer', region: 'US', measure: 'market price' },
+  EUR: { market: 'Cardmarket', region: 'Europe', measure: '30-day average' },
+}
+
 export type BinderLayout = {
+  currency: Currency
+  priceSource: string
   pocketSize: 4 | 9 | 12
   total: number
   owned: number
@@ -80,7 +90,12 @@ async function request(path: string, init: RequestInit = {}): Promise<Response> 
   if (token) headers.set('Authorization', `Bearer ${token}`)
   if (init.body) headers.set('Content-Type', 'application/json')
 
-  const res = await fetch(`${API_URL}${path}`, { ...init, headers })
+  let res: Response
+  try {
+    res = await fetch(`${API_URL}${path}`, { ...init, headers })
+  } catch {
+    throw new ApiError("Can't reach the BinderDex server. Check that it's running and try again.", 0)
+  }
   if (!res.ok) {
     const body = await res.json().catch(() => ({}))
     if (res.status === 401 && token) {
@@ -88,7 +103,7 @@ async function request(path: string, init: RequestInit = {}): Promise<Response> 
       saveSession(null)
       window.dispatchEvent(new Event('binderdex:signed-out'))
     }
-    throw new ApiError(body.error ?? `Request failed (${res.status})`, res.status)
+    throw new ApiError(body.error ?? `Something went wrong (error ${res.status}). Please try again.`, res.status)
   }
   return res
 }
@@ -97,8 +112,10 @@ const getJSON = <T>(path: string) => request(path).then((r) => r.json() as Promi
 
 export const fetchSets = () => getJSON<{ sets: CardSet[] }>('/api/v1/sets').then((r) => r.sets)
 
-export const fetchLayout = (setId: string, pocket: number) =>
-  getJSON<BinderLayout>(`/api/v1/sets/${encodeURIComponent(setId)}/layout?pocket=${pocket}`)
+export const fetchLayout = (setId: string, pocket: number, currency: Currency) =>
+  getJSON<BinderLayout>(
+    `/api/v1/sets/${encodeURIComponent(setId)}/layout?pocket=${pocket}&currency=${currency.toLowerCase()}`,
+  )
 
 export const signIn = (mode: 'login' | 'register', email: string, password: string) =>
   request(`/api/v1/auth/${mode}`, { method: 'POST', body: JSON.stringify({ email, password }) }).then(
@@ -112,13 +129,40 @@ export const updateCollection = (variantId: number, quantity: number, wishlist: 
   }).then((r) => r.json() as Promise<{ variantId: number; quantity: number; wishlist: boolean }>)
 
 /** Downloads the missing-cards CSV (fetched with the session, then saved). */
-export async function downloadMissingCSV(setId: string) {
-  const res = await request(`/api/v1/sets/${encodeURIComponent(setId)}/missing.csv`)
+export async function downloadMissingCSV(setId: string, currency: Currency) {
+  const res = await request(
+    `/api/v1/sets/${encodeURIComponent(setId)}/missing.csv?currency=${currency.toLowerCase()}`,
+  )
   const url = URL.createObjectURL(await res.blob())
   const a = Object.assign(document.createElement('a'), { href: url, download: `${setId}-missing.csv` })
   a.click()
   URL.revokeObjectURL(url)
 }
 
-export const formatUSD = (cents: number) =>
-  (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+/** "Exeggcute #001 Reverse" — the normal printing has no suffix. */
+export const describeCard = (item: Pick<BinderItem, 'name' | 'localId' | 'variant'>) =>
+  [item.name, `#${item.localId}`, VARIANT_LABELS[item.variant] ?? item.variant].filter(Boolean).join(' ')
+
+/** Completion as a percentage that never rounds 2/422 down to 0% or 421/422 up to 100%. */
+export function formatPercent(part: number, total: number) {
+  if (!total) return '0%'
+  const pct = (part / total) * 100
+  if (part > 0 && pct < 1) return '<1%'
+  if (part < total && pct > 99) return '>99%'
+  return `${Math.round(pct)}%`
+}
+
+/** "$1,020.87" or "€1.020,87"-style amounts, in the browser's own number format. */
+export const formatPrice = (cents: number, currency: Currency) =>
+  (cents / 100).toLocaleString(undefined, { style: 'currency', currency })
+
+const CURRENCY_KEY = 'binderdex.currency'
+
+/** The price source picked last time; Europe-based browsers default to Cardmarket. */
+export function loadCurrency(): Currency {
+  const saved = localStorage.getItem(CURRENCY_KEY)
+  if (saved === 'USD' || saved === 'EUR') return saved
+  return Intl.DateTimeFormat().resolvedOptions().timeZone.startsWith('Europe/') ? 'EUR' : 'USD'
+}
+
+export const saveCurrency = (c: Currency) => localStorage.setItem(CURRENCY_KEY, c)

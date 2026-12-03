@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
 	"net/mail"
 	"strings"
@@ -14,6 +15,8 @@ import (
 	"github.com/theotheo95/binderdex/internal/auth"
 	"github.com/theotheo95/binderdex/internal/store"
 )
+
+const msgWrongCredentials = "Incorrect email or password."
 
 type credentials struct {
 	Email    string `json:"email"`
@@ -49,12 +52,12 @@ func (s *Server) register(w http.ResponseWriter, r *http.Request) {
 	}
 	email, ok := normalizeEmail(in.Email)
 	if !ok {
-		writeError(w, http.StatusBadRequest, "enter a valid email address")
+		writeError(w, http.StatusBadRequest, "Enter a valid email address.")
 		return
 	}
 	hash, err := auth.HashPassword(in.Password)
 	if errors.Is(err, auth.ErrWeakPassword) {
-		writeError(w, http.StatusBadRequest, err.Error())
+		writeError(w, http.StatusBadRequest, fmt.Sprintf("Password must be %d–%d characters.", auth.MinPasswordLength, auth.MaxPasswordLength))
 		return
 	}
 	if err != nil {
@@ -65,7 +68,7 @@ func (s *Server) register(w http.ResponseWriter, r *http.Request) {
 	user, err := s.q.CreateUser(r.Context(), store.CreateUserParams{Email: email, PasswordHash: hash})
 	var pgErr *pgconn.PgError
 	if errors.As(err, &pgErr) && pgErr.Code == "23505" { // unique_violation
-		writeError(w, http.StatusConflict, "an account with this email already exists")
+		writeError(w, http.StatusConflict, "An account with this email already exists. Try signing in instead.")
 		return
 	}
 	if err != nil {
@@ -85,7 +88,7 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 	user, err := s.q.GetUserByEmail(r.Context(), email)
 	if errors.Is(err, pgx.ErrNoRows) {
 		auth.SpendCheckTime(in.Password)
-		writeError(w, http.StatusUnauthorized, auth.ErrInvalidPassword.Error())
+		writeError(w, http.StatusUnauthorized, msgWrongCredentials)
 		return
 	}
 	if err != nil {
@@ -93,7 +96,7 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := auth.CheckPassword(user.PasswordHash, in.Password); err != nil {
-		writeError(w, http.StatusUnauthorized, err.Error())
+		writeError(w, http.StatusUnauthorized, msgWrongCredentials)
 		return
 	}
 	s.writeSession(w, r, http.StatusOK, user.ID, user.Email)
@@ -114,7 +117,7 @@ func (s *Server) me(w http.ResponseWriter, r *http.Request) {
 	user, err := s.q.GetUserByID(r.Context(), userID(r.Context()))
 	if errors.Is(err, pgx.ErrNoRows) {
 		// Token for an account that no longer exists.
-		writeError(w, http.StatusUnauthorized, "sign in required")
+		writeError(w, http.StatusUnauthorized, msgSignInRequired)
 		return
 	}
 	if err != nil {

@@ -61,7 +61,24 @@ type Card struct {
 		// TCGplayer prices in USD, keyed by finish: "normal", "holofoil",
 		// "reverse-holofoil", "1stEditionHolofoil", ...
 		TCGPlayer map[string]json.RawMessage `json:"tcgplayer"`
+		// Cardmarket prices in EUR: "trend", "avg30", ... for the card, and
+		// the same with a "-holo" suffix for its reverse holo.
+		Cardmarket map[string]json.RawMessage `json:"cardmarket"`
 	} `json:"pricing"`
+}
+
+// CardmarketPriceCents returns a Cardmarket price field (e.g. "trend" or
+// "trend-holo") in euro cents. Zero means "no price" on Cardmarket.
+func (c Card) CardmarketPriceCents(field string) (int32, bool) {
+	raw, ok := c.Pricing.Cardmarket[field]
+	if !ok {
+		return 0, false
+	}
+	var price *float64
+	if err := json.Unmarshal(raw, &price); err != nil || price == nil || *price <= 0 {
+		return 0, false
+	}
+	return int32(*price*100 + 0.5), true
 }
 
 type tcgplayerPrice struct {

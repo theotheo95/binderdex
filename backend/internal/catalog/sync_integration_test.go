@@ -48,7 +48,10 @@ func TestSyncSetIntegration(t *testing.T) {
 			id := strings.TrimPrefix(r.URL.Path, "/cards/")
 			card := map[string]any{"id": id, "localId": strings.TrimPrefix(id, "tst1-"), "name": id,
 				"variants": map[string]bool{"normal": true, "reverse": id == "tst1-002"},
-				"pricing":  map[string]any{"tcgplayer": map[string]any{"normal": map[string]float64{"marketPrice": 1.25}}}}
+				"pricing": map[string]any{
+					"tcgplayer":  map[string]any{"normal": map[string]float64{"marketPrice": 1.25}},
+					"cardmarket": map[string]any{"unit": "EUR", "trend": 0.5, "trend-holo": 0.9},
+				}}
 			_ = json.NewEncoder(w).Encode(card)
 		default:
 			http.NotFound(w, r)
@@ -83,5 +86,12 @@ func TestSyncSetIntegration(t *testing.T) {
 	}
 	if p := rows[2].MarketPriceCents; p.Valid {
 		t.Errorf("002/reverse price = %+v, want none", p)
+	}
+	// Cardmarket: normal printings use "trend", reverse holos "trend-holo".
+	if p := rows[0].CardmarketPriceCents; !p.Valid || p.Int32 != 50 {
+		t.Errorf("001/normal Cardmarket price = %+v, want 50 cents", p)
+	}
+	if p := rows[2].CardmarketPriceCents; !p.Valid || p.Int32 != 90 {
+		t.Errorf("002/reverse Cardmarket price = %+v, want 90 cents", p)
 	}
 }

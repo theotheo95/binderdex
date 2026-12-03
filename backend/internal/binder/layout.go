@@ -55,6 +55,10 @@ type Layout struct {
 	OwnedValueCents int64 `json:"ownedValueCents"`
 	// What it would cost to buy every missing printing, in cents.
 	MissingValueCents int64 `json:"missingValueCents"`
+	// Currency and marketplace of every price in the layout, e.g. "EUR" and
+	// "Cardmarket". Set by the caller that chose the prices.
+	Currency    string `json:"currency,omitempty"`
+	PriceSource string `json:"priceSource,omitempty"`
 }
 
 // Build lays items out over pages of pocketSize pockets.

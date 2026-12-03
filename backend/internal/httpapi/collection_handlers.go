@@ -23,7 +23,7 @@ const maxQuantity = 999
 func (s *Server) putCollectionItem(w http.ResponseWriter, r *http.Request) {
 	variantID, err := strconv.ParseInt(chi.URLParam(r, "variantID"), 10, 64)
 	if err != nil || variantID <= 0 {
-		writeError(w, http.StatusBadRequest, "invalid variant id")
+		writeError(w, http.StatusBadRequest, "Invalid card ID.")
 		return
 	}
 	var in struct {
@@ -35,11 +35,11 @@ func (s *Server) putCollectionItem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if in.Quantity == nil || in.Wishlist == nil {
-		writeError(w, http.StatusBadRequest, "quantity and wishlist are required")
+		writeError(w, http.StatusBadRequest, "Send both quantity and wishlist.")
 		return
 	}
 	if *in.Quantity < 0 || *in.Quantity > maxQuantity {
-		writeError(w, http.StatusBadRequest, "quantity must be between 0 and 999")
+		writeError(w, http.StatusBadRequest, "Quantity must be between 0 and 999.")
 		return
 	}
 
@@ -50,7 +50,7 @@ func (s *Server) putCollectionItem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !exists {
-		writeError(w, http.StatusNotFound, "card not found")
+		writeError(w, http.StatusNotFound, "Card not found.")
 		return
 	}
 

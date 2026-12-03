@@ -42,6 +42,8 @@ func newFakeStore(n int) *fakeStore {
 			Name:             fmt.Sprintf("Card %d", i+1),
 			Variant:          "normal",
 			MarketPriceCents: pgtype.Int4{Int32: 100 * int32(i+1), Valid: true},
+			// Cardmarket (EUR) has prices for every card except the first.
+			CardmarketPriceCents: pgtype.Int4{Int32: 90 * int32(i+1), Valid: i > 0},
 		})
 	}
 	return f
@@ -181,6 +183,41 @@ func TestSetLayoutSignedOut(t *testing.T) {
 	}
 }
 
+func TestSetLayoutPriceSources(t *testing.T) {
+	h := newTestServer(newFakeStore(3))
+	tests := []struct {
+		query              string
+		currency, source   string
+		missing, firstCard int64
+	}{
+		{"", "USD", "TCGplayer", 600, 100},
+		{"?currency=usd", "USD", "TCGplayer", 600, 100},
+		{"?currency=EUR", "EUR", "Cardmarket", 450, -1}, // card 1 has no EUR price
+	}
+	for _, tt := range tests {
+		t.Run(tt.currency+tt.query, func(t *testing.T) {
+			var got binder.Layout
+			if rec := do(t, h, "GET", "/api/v1/sets/sv08/layout"+tt.query, "", nil, &got); rec.Code != http.StatusOK {
+				t.Fatalf("status %d", rec.Code)
+			}
+			if got.Currency != tt.currency || got.PriceSource != tt.source || got.MissingValueCents != tt.missing {
+				t.Errorf("got %s/%s missing %d, want %s/%s missing %d",
+					got.Currency, got.PriceSource, got.MissingValueCents, tt.currency, tt.source, tt.missing)
+			}
+			first := got.Pages[0].Slots[0].Item.PriceCents
+			if (tt.firstCard < 0) != (first == nil) || (first != nil && int64(*first) != tt.firstCard) {
+				t.Errorf("first card price = %v, want %d (-1 = none)", first, tt.firstCard)
+			}
+		})
+	}
+
+	rec := do(t, h, "GET", "/api/v1/sets/sv08/missing.csv?currency=eur", "", nil, nil)
+	header, _ := csv.NewReader(rec.Body).Read()
+	if got := header[len(header)-1]; got != "Cardmarket price (EUR)" {
+		t.Errorf("csv price column = %q, want Cardmarket price (EUR)", got)
+	}
+}
+
 func TestSetLayoutErrors(t *testing.T) {
 	h := newTestServer(newFakeStore(1))
 	tests := []struct {
@@ -189,6 +226,8 @@ func TestSetLayoutErrors(t *testing.T) {
 	}{
 		{"bad pocket size", "/api/v1/sets/sv08/layout?pocket=6", http.StatusBadRequest},
 		{"non-numeric pocket", "/api/v1/sets/sv08/layout?pocket=abc", http.StatusBadRequest},
+		{"unknown currency", "/api/v1/sets/sv08/layout?currency=gbp", http.StatusBadRequest},
+		{"unknown currency csv", "/api/v1/sets/sv08/missing.csv?currency=jpy", http.StatusBadRequest},
 		{"unknown set", "/api/v1/sets/nope/layout", http.StatusNotFound},
 		{"get unknown set", "/api/v1/sets/nope", http.StatusNotFound},
 	}
@@ -272,6 +311,31 @@ func TestCollectionValidation(t *testing.T) {
 				t.Errorf("status = %d, want %d (body %s)", rec.Code, tt.want, rec.Body)
 			}
 		})
+	}
+}
+
+func TestBadRequestMessages(t *testing.T) {
+	h := newTestServer(newFakeStore(1))
+	token := register(t, h, "erika@example.com")
+	send := func(body string) string {
+		req := httptest.NewRequest("PUT", "/api/v1/collection/1", strings.NewReader(body))
+		req.Header.Set("Authorization", "Bearer "+token)
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		var out map[string]string
+		_ = json.NewDecoder(rec.Body).Decode(&out)
+		return out["error"]
+	}
+	tests := map[string]string{
+		`{"quantity": 1, "wishlist": false, "admin": true}`: `Unknown field "admin".`,
+		`{"quantity": "one", "wishlist": false}`:            `"quantity" has the wrong type.`,
+		`{not json`:                                         `The request body isn't valid JSON.`,
+		`{"quantity": 1}`:                                   `Send both quantity and wishlist.`,
+	}
+	for body, want := range tests {
+		if got := send(body); got != want {
+			t.Errorf("body %s: error = %q, want %q", body, got, want)
+		}
 	}
 }
 

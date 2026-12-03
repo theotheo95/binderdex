@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5"
@@ -26,7 +27,7 @@ func (s *Server) listSets(w http.ResponseWriter, r *http.Request) {
 func (s *Server) getSet(w http.ResponseWriter, r *http.Request) {
 	set, err := s.q.GetSet(r.Context(), chi.URLParam(r, "setID"))
 	if errors.Is(err, pgx.ErrNoRows) {
-		writeError(w, http.StatusNotFound, "set not found")
+		writeError(w, http.StatusNotFound, "Set not found.")
 		return
 	}
 	if err != nil {
@@ -36,9 +37,36 @@ func (s *Server) getSet(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, set)
 }
 
+// priceSource is where prices come from: TCGplayer in US dollars, or
+// Cardmarket (the main European marketplace) in euros.
+type priceSource struct {
+	Currency string // ISO 4217, as sent to clients
+	Market   string
+}
+
+var (
+	usdTCGplayer  = priceSource{Currency: "USD", Market: "TCGplayer"}
+	eurCardmarket = priceSource{Currency: "EUR", Market: "Cardmarket"}
+)
+
+// priceSourceParam reads ?currency=usd|eur (default usd). It writes a 400 and
+// returns ok=false for anything else.
+func priceSourceParam(w http.ResponseWriter, r *http.Request) (priceSource, bool) {
+	switch strings.ToLower(r.URL.Query().Get("currency")) {
+	case "", "usd":
+		return usdTCGplayer, true
+	case "eur":
+		return eurCardmarket, true
+	default:
+		writeError(w, http.StatusBadRequest, "Currency must be usd (TCGplayer) or eur (Cardmarket).")
+		return priceSource{}, false
+	}
+}
+
 // setItems loads a set's printings in binder order with the user's collection
-// state. It writes the error response itself and returns ok=false on failure.
-func (s *Server) setItems(w http.ResponseWriter, r *http.Request) ([]binder.Item, bool) {
+// state and prices from src. It writes the error response itself and returns
+// ok=false on failure.
+func (s *Server) setItems(w http.ResponseWriter, r *http.Request, src priceSource) ([]binder.Item, bool) {
 	rows, err := s.q.ListSetVariants(r.Context(), store.ListSetVariantsParams{
 		UserID: userID(r.Context()),
 		SetID:  chi.URLParam(r, "setID"),
@@ -48,7 +76,7 @@ func (s *Server) setItems(w http.ResponseWriter, r *http.Request) ([]binder.Item
 		return nil, false
 	}
 	if len(rows) == 0 {
-		writeError(w, http.StatusNotFound, "set not found or not synced yet")
+		writeError(w, http.StatusNotFound, "This set hasn't been imported yet.")
 		return nil, false
 	}
 	items := make([]binder.Item, len(rows))
@@ -64,9 +92,12 @@ func (s *Server) setItems(w http.ResponseWriter, r *http.Request) ([]binder.Item
 			Quantity:  row.Quantity,
 			Wishlist:  row.Wishlist,
 		}
-		if row.MarketPriceCents.Valid {
-			price := row.MarketPriceCents.Int32
-			items[i].PriceCents = &price
+		price := row.MarketPriceCents
+		if src == eurCardmarket {
+			price = row.CardmarketPriceCents
+		}
+		if price.Valid {
+			items[i].PriceCents = &price.Int32
 		}
 	}
 	return items, true
@@ -79,32 +110,41 @@ func (s *Server) setLayout(w http.ResponseWriter, r *http.Request) {
 	if p := r.URL.Query().Get("pocket"); p != "" {
 		n, err := strconv.Atoi(p)
 		if err != nil {
-			writeError(w, http.StatusBadRequest, "pocket must be a number")
+			writeError(w, http.StatusBadRequest, "Pockets per page must be 4, 9 or 12.")
 			return
 		}
 		pocket = n
 	}
 
-	items, ok := s.setItems(w, r)
+	src, ok := priceSourceParam(w, r)
+	if !ok {
+		return
+	}
+	items, ok := s.setItems(w, r, src)
 	if !ok {
 		return
 	}
 	layout, err := binder.Build(items, pocket)
 	if errors.Is(err, binder.ErrInvalidPocketSize) {
-		writeError(w, http.StatusBadRequest, err.Error())
+		writeError(w, http.StatusBadRequest, "Pockets per page must be 4, 9 or 12.")
 		return
 	}
 	if err != nil {
 		s.serverError(w, r, err)
 		return
 	}
+	layout.Currency, layout.PriceSource = src.Currency, src.Market
 	writeJSON(w, http.StatusOK, layout)
 }
 
 // missingCSV exports the printings the user still needs, as a shopping list.
-// GET /api/v1/sets/{setID}/missing.csv
+// GET /api/v1/sets/{setID}/missing.csv?currency=eur
 func (s *Server) missingCSV(w http.ResponseWriter, r *http.Request) {
-	items, ok := s.setItems(w, r)
+	src, ok := priceSourceParam(w, r)
+	if !ok {
+		return
+	}
+	items, ok := s.setItems(w, r, src)
 	if !ok {
 		return
 	}
@@ -113,7 +153,8 @@ func (s *Server) missingCSV(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="%s-missing.csv"`, setID))
 
 	out := csv.NewWriter(w)
-	_ = out.Write([]string{"Number", "Name", "Variant", "Rarity", "Wishlist", "Market price (USD)"})
+	_ = out.Write([]string{"Number", "Name", "Variant", "Rarity", "Wishlist",
+		fmt.Sprintf("%s price (%s)", src.Market, src.Currency)})
 	for _, it := range items {
 		if it.Quantity > 0 {
 			continue

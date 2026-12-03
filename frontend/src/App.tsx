@@ -1,6 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { fetchLayout, fetchSets } from './api'
+import {
+  fetchLayout,
+  fetchSets,
+  formatPercent,
+  loadCurrency,
+  PRICE_SOURCES,
+  saveCurrency,
+  type Currency,
+} from './api'
 import AuthDialog from './AuthDialog'
 import BinderView from './BinderView'
 import Checklist from './Checklist'
@@ -16,13 +24,14 @@ export default function App() {
   const [setId, setSetId] = useState<string>('')
   const [pocket, setPocket] = useState<number>(9)
   const [view, setView] = useState<View>('binder')
+  const [currency, setCurrency] = useState<Currency>(loadCurrency)
 
   const userKey = session?.user.id ?? 'anon'
   const sets = useQuery({ queryKey: ['sets', userKey], queryFn: fetchSets })
-  const layoutKey = ['layout', userKey, setId, pocket] as const
+  const layoutKey = ['layout', userKey, setId, pocket, currency] as const
   const layout = useQuery({
     queryKey: layoutKey,
-    queryFn: () => fetchLayout(setId, pocket),
+    queryFn: () => fetchLayout(setId, pocket, currency),
     enabled: setId !== '',
   })
   const update = useCollectionUpdate(layoutKey)
@@ -44,7 +53,7 @@ export default function App() {
             {sets.data?.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name} ({s.series})
-                {session && s.totalVariants ? ` · ${Math.round((s.ownedVariants / s.totalVariants) * 100)}%` : ''}
+                {session && s.ownedVariants ? ` · ${formatPercent(s.ownedVariants, s.totalVariants)} collected` : ''}
               </option>
             ))}
           </select>
@@ -65,6 +74,25 @@ export default function App() {
             ))}
           </div>
         </fieldset>
+
+        <label className="flex flex-col text-sm">
+          Prices
+          <select
+            className="mt-1 rounded bg-slate-800 px-3 py-2"
+            value={currency}
+            onChange={(e) => {
+              const c = e.target.value as Currency
+              setCurrency(c)
+              saveCurrency(c)
+            }}
+          >
+            {(Object.keys(PRICE_SOURCES) as Currency[]).map((c) => (
+              <option key={c} value={c}>
+                {PRICE_SOURCES[c].market} ({PRICE_SOURCES[c].region}, {c === 'USD' ? '$' : '€'})
+              </option>
+            ))}
+          </select>
+        </label>
 
         <fieldset className="flex flex-col text-sm">
           <legend>View</legend>
@@ -103,20 +131,20 @@ export default function App() {
         </div>
       </header>
 
-      {sets.isError && <p className="text-red-400">Could not load sets: {sets.error.message}</p>}
+      {sets.isError && <p className="text-red-400">Couldn't load the list of sets. {sets.error.message}</p>}
       {sets.data?.length === 0 && (
         <p className="text-slate-400">
-          No sets yet. Import one with <code>docker compose run --rm api sync sv08</code>.
+          No sets have been imported yet. Import one with <code>docker compose run --rm api sync sv08</code>.
         </p>
       )}
       {!setId && sets.data?.length ? (
-        <p className="text-slate-400">Choose a set to open its binder.</p>
+        <p className="text-slate-400">Choose a set above to open its binder.</p>
       ) : null}
-      {layout.isLoading && <p className="text-slate-400">Laying out binder…</p>}
+      {layout.isLoading && <p className="text-slate-400">Loading binder…</p>}
       {layout.isError && <p className="text-red-400">{layout.error.message}</p>}
       {update.isError && (
         <p role="alert" className="no-print mb-2 text-center text-sm text-red-400">
-          Couldn't save that change: {update.error.message}
+          Couldn't save that change. {update.error.message}
         </p>
       )}
 

@@ -5,6 +5,33 @@ import (
 	"testing"
 )
 
+func TestCardmarketPriceCents(t *testing.T) {
+	var c Card
+	err := json.Unmarshal([]byte(`{"pricing":{"cardmarket":{
+		"unit":"EUR","trend":221.81,"trend-holo":0,"avg30-holo":null,"avg30":0.035}}}`), &c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tests := []struct {
+		field string
+		want  int32
+		ok    bool
+	}{
+		{"trend", 22181, true},
+		{"avg30", 4, true},       // rounds half up
+		{"trend-holo", 0, false}, // 0 means no price
+		{"avg30-holo", 0, false}, // null
+		{"unit", 0, false},       // not a number
+		{"low", 0, false},        // absent
+	}
+	for _, tt := range tests {
+		got, ok := c.CardmarketPriceCents(tt.field)
+		if got != tt.want || ok != tt.ok {
+			t.Errorf("CardmarketPriceCents(%q) = %d, %v; want %d, %v", tt.field, got, ok, tt.want, tt.ok)
+		}
+	}
+}
+
 func TestMarketPriceCents(t *testing.T) {
 	var c Card
 	err := json.Unmarshal([]byte(`{"pricing":{"tcgplayer":{

@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { formatUSD, VARIANT_LABELS, type BinderItem, type BinderLayout } from './api'
+import {
+  describeCard,
+  formatPercent,
+  formatPrice,
+  PRICE_SOURCES,
+  VARIANT_LABELS,
+  type BinderItem,
+  type BinderLayout,
+  type Currency,
+} from './api'
 import type { CollectionChange } from './collection'
 
 type Page = BinderLayout['pages'][number]
@@ -89,14 +98,22 @@ export default function BinderView({ layout, signedIn, onChange, onRequireSignIn
   const baseRight = flip?.dir === 'next' ? toRight : curRight
 
   const [l, r] = spreadPages(layout.pages, flip?.to ?? spread)
-  const label = [l, r].filter(Boolean).map((p) => p!.number).join('–')
-  const pct = layout.total ? Math.round((layout.owned / layout.total) * 100) : 0
+  const shown = [l, r].filter(Boolean).map((p) => p!.number)
+  const pageLabel = `${shown.length > 1 ? 'Pages' : 'Page'} ${shown.join('–')} of ${layout.pages.length}`
 
-  const pocketProps = { pocketSize: layout.pocketSize, filter, flash, signedIn, onChange, onRequireSignIn }
+  const pocketProps = {
+    pocketSize: layout.pocketSize,
+    currency: layout.currency,
+    filter,
+    flash,
+    signedIn,
+    onChange,
+    onRequireSignIn,
+  }
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <Stats layout={layout} pct={pct} signedIn={signedIn} />
+      <Stats layout={layout} signedIn={signedIn} />
 
       <div className="flex w-full flex-wrap items-center justify-center gap-3 text-sm">
         <form
@@ -108,22 +125,27 @@ export default function BinderView({ layout, signedIn, onChange, onRequireSignIn
         >
           <input
             type="search"
-            placeholder="Find a card (name or #)"
+            placeholder="Find a card by name or number"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value)
               setMatchIndex(-1)
             }}
-            className="w-56 rounded bg-slate-800 px-3 py-1.5"
+            className="w-64 rounded bg-slate-800 px-3 py-1.5"
             aria-label="Find a card"
           />
           {query && (
             <span className="text-xs text-slate-400">
-              {matches.length ? `${Math.max(matchIndex + 1, 0)}/${matches.length} · Enter for next` : 'No match'}
+              {matches.length === 0
+                ? 'No cards found'
+                : matchIndex < 0
+                  ? `${matches.length} found · press Enter to go to ${matches.length === 1 ? 'it' : 'the first'}`
+                  : `${matchIndex + 1} of ${matches.length} · Enter for next`}
             </span>
           )}
         </form>
-        <div className="flex gap-1" role="group" aria-label="Highlight">
+        <div className="flex items-center gap-1" role="group" aria-label="Highlight">
+          <span className="mr-1 text-slate-400">Highlight:</span>
           {(['all', 'missing', 'wishlist'] as const).map((f) => (
             <button
               key={f}
@@ -202,23 +224,47 @@ export default function BinderView({ layout, signedIn, onChange, onRequireSignIn
         </NavButton>
       </nav>
       <p className="text-xs text-slate-500">
-        Page {label} of {layout.pages.length} · ← → to turn pages ·{' '}
-        {signedIn ? 'click a card to mark it owned, ♥ to wishlist' : 'sign in to track your cards'}
+        {pageLabel} · Use ← → to turn pages ·{' '}
+        {signedIn
+          ? 'Click a card to mark it as owned. Hover over it to add it to your wishlist (♥).'
+          : 'Sign in to track which cards you own.'}
       </p>
     </div>
   )
 }
 
-function Stats({ layout, pct, signedIn }: { layout: BinderLayout; pct: number; signedIn: boolean }) {
+function Stats({ layout, signedIn }: { layout: BinderLayout; signedIn: boolean }) {
+  const pct = layout.total ? (layout.owned / layout.total) * 100 : 0
+  const money = (cents: number) => formatPrice(cents, layout.currency)
+  const source = (
+    <span className="text-xs text-slate-500">Prices: {PRICE_SOURCES[layout.currency].market} {PRICE_SOURCES[layout.currency].measure}</span>
+  )
+  if (!signedIn) {
+    return (
+      <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
+        <Stat label="Cards in master set" value={String(layout.total)} />
+        <Stat label="Cost of the full set" value={money(layout.missingValueCents)} />
+        {source}
+      </div>
+    )
+  }
   return (
     <div className="flex w-full max-w-3xl flex-col gap-2">
       <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
-        <Stat label="Collected" value={`${layout.owned} / ${layout.total} (${pct}%)`} />
-        {signedIn && <Stat label="Collection value" value={formatUSD(layout.ownedValueCents)} />}
-        <Stat label="Cost to complete" value={formatUSD(layout.missingValueCents)} />
-        {signedIn && <Stat label="Wishlist" value={String(layout.wishlist)} />}
+        <Stat label="Collected" value={`${layout.owned} of ${layout.total} (${formatPercent(layout.owned, layout.total)})`} />
+        <Stat label="Collection value" value={money(layout.ownedValueCents)} />
+        <Stat label="Cost to complete" value={money(layout.missingValueCents)} />
+        <Stat label="On wishlist" value={String(layout.wishlist)} />
+        {source}
       </div>
-      <div className="h-1.5 overflow-hidden rounded bg-slate-800" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+      <div
+        className="h-1.5 overflow-hidden rounded bg-slate-800"
+        role="progressbar"
+        aria-label="Set completion"
+        aria-valuenow={Math.round(pct)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
         <div className="h-full bg-amber-500 transition-all" style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -251,6 +297,7 @@ type PageFaceProps = {
   page: Page | null
   side: 'left' | 'right'
   pocketSize: number
+  currency: Currency
   filter: Filter
   flash: number | null
   signedIn: boolean
@@ -280,6 +327,7 @@ function PageFace({ page, side, pocketSize, ...rest }: PageFaceProps) {
 
 function Pocket({
   item,
+  currency,
   filter,
   flash,
   signedIn,
@@ -289,7 +337,8 @@ function Pocket({
 }: Omit<PageFaceProps, 'page' | 'side' | 'pocketSize'> & { item: BinderItem }) {
   const dimmed = (filter === 'missing' && item.owned) || (filter === 'wishlist' && !item.wishlist)
   const variant = VARIANT_LABELS[item.variant] ?? item.variant
-  const price = item.priceCents != null ? formatUSD(item.priceCents) : null
+  const price = item.priceCents != null ? formatPrice(item.priceCents, currency) : null
+  const card = describeCard(item)
 
   const toggleOwned = () => {
     if (readOnly) return
@@ -310,8 +359,8 @@ function Pocket({
         disabled={readOnly}
         className="pocket-hit"
         aria-pressed={item.owned}
-        aria-label={`${item.name} #${item.localId} ${variant}${item.owned ? ', owned' : ', missing'}${price ? `, ${price}` : ''}`}
-        title={`${item.name} #${item.localId} ${variant}${item.rarity ? ` · ${item.rarity}` : ''}${price ? ` · ${price}` : ''}`}
+        aria-label={[card, item.owned ? 'owned' : 'missing', price].filter(Boolean).join(', ')}
+        title={[card, item.rarity, price ?? 'No price yet'].filter(Boolean).join(' · ')}
       >
         <img
           src={item.imageUrl}
@@ -327,7 +376,8 @@ function Pocket({
             type="button"
             onClick={toggleWishlist}
             aria-pressed={item.wishlist}
-            aria-label={item.wishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+            aria-label={`${item.wishlist ? 'Remove' : 'Add'} ${card} ${item.wishlist ? 'from' : 'to'} wishlist`}
+            title={item.wishlist ? 'Remove from wishlist' : 'Add to wishlist'}
             className={`pocket-heart ${item.wishlist ? 'on' : ''}`}
           >
             ♥
@@ -336,7 +386,7 @@ function Pocket({
             <span className="pocket-qty">
               <button
                 type="button"
-                aria-label="One fewer copy"
+                aria-label={item.quantity === 1 ? `Remove ${card} from collection` : `One fewer copy of ${card}`}
                 onClick={() => onChange(item, { quantity: item.quantity - 1, wishlist: item.wishlist })}
               >
                 −
@@ -344,7 +394,7 @@ function Pocket({
               ×{item.quantity}
               <button
                 type="button"
-                aria-label="One more copy"
+                aria-label={`One more copy of ${card}`}
                 onClick={() => onChange(item, { quantity: Math.min(item.quantity + 1, 999), wishlist: item.wishlist })}
               >
                 +

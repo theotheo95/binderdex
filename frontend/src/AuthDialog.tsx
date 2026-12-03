@@ -36,7 +36,11 @@ export default function AuthDialog({ onClose, onSignedIn }: Props) {
         className="flex flex-col gap-4"
       >
         <h2 className="text-lg font-semibold">{mode === 'login' ? 'Sign in' : 'Create an account'}</h2>
-        <p className="text-sm text-slate-400">Sign in to mark the cards you own and track your master sets.</p>
+        <p className="text-sm text-slate-400">
+          {mode === 'login'
+            ? 'Welcome back. Sign in to see your collection.'
+            : 'Create a free account to track the cards you own and what each set will cost to finish.'}
+        </p>
 
         <label className="flex flex-col gap-1 text-sm">
           Email
@@ -61,17 +65,21 @@ export default function AuthDialog({ onClose, onSignedIn }: Props) {
             onChange={(e) => setPassword(e.target.value)}
             className="rounded bg-slate-800 px-3 py-2"
           />
-          {mode === 'register' && <span className="text-xs text-slate-500">At least 8 characters.</span>}
+          {mode === 'register' && <span className="text-xs text-slate-500">8 to 72 characters.</span>}
         </label>
 
-        {mutation.isError && <p className="text-sm text-red-400">{mutation.error.message}</p>}
+        {mutation.isError && (
+          <p role="alert" className="text-sm text-red-400">
+            {mutation.error.message}
+          </p>
+        )}
 
         <button
           type="submit"
           disabled={mutation.isPending}
           className="rounded bg-amber-500 px-4 py-2 font-medium text-slate-950 disabled:opacity-50"
         >
-          {mutation.isPending ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}
+          {mutation.isPending ? (mode === 'login' ? 'Signing in…' : 'Creating account…') : mode === 'login' ? 'Sign in' : 'Create account'}
         </button>
         <div className="flex justify-between text-sm">
           <button
@@ -82,7 +90,7 @@ export default function AuthDialog({ onClose, onSignedIn }: Props) {
               mutation.reset()
             }}
           >
-            {mode === 'login' ? 'New here? Create an account' : 'Have an account? Sign in'}
+            {mode === 'login' ? 'New here? Create an account' : 'Already have an account? Sign in'}
           </button>
           <button type="button" className="text-slate-400 hover:underline" onClick={onClose}>
             Cancel

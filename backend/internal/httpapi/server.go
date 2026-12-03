@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -91,7 +92,7 @@ func (s *Server) Routes(allowedOrigins []string) http.Handler {
 
 func (s *Server) health(w http.ResponseWriter, r *http.Request) {
 	if err := s.ping(r.Context()); err != nil {
-		writeError(w, http.StatusServiceUnavailable, "database unavailable")
+		writeError(w, http.StatusServiceUnavailable, "The database is unavailable.")
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
@@ -110,7 +111,7 @@ func (s *Server) logRequests(next http.Handler) http.Handler {
 
 func (s *Server) serverError(w http.ResponseWriter, r *http.Request, err error) {
 	s.logger.Error("request failed", "path", r.URL.Path, "err", err, "request_id", middleware.GetReqID(r.Context()))
-	writeError(w, http.StatusInternalServerError, "internal server error")
+	writeError(w, http.StatusInternalServerError, "Something went wrong on our side. Please try again.")
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
@@ -123,17 +124,32 @@ func writeError(w http.ResponseWriter, status int, msg string) {
 	writeJSON(w, status, map[string]string{"error": msg})
 }
 
+// requestError is a client mistake whose message is safe and readable to
+// show as-is.
+type requestError string
+
+func (e requestError) Error() string { return string(e) }
+
 // decodeJSON reads a small JSON body into dst, rejecting unknown fields.
+// Errors are requestErrors worded for the person using the app.
 func decodeJSON(w http.ResponseWriter, r *http.Request, dst any) error {
 	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	dec := json.NewDecoder(r.Body)
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(dst); err != nil {
 		var maxErr *http.MaxBytesError
-		if errors.As(err, &maxErr) {
-			return errors.New("request body too large")
+		var typeErr *json.UnmarshalTypeError
+		switch {
+		case errors.As(err, &maxErr):
+			return requestError("The request is too large.")
+		case errors.As(err, &typeErr):
+			return requestError(fmt.Sprintf("%q has the wrong type.", typeErr.Field))
+		case strings.HasPrefix(err.Error(), "json: unknown field "):
+			field := strings.TrimPrefix(err.Error(), "json: unknown field ")
+			return requestError(fmt.Sprintf("Unknown field %s.", field))
+		default:
+			return requestError("The request body isn't valid JSON.")
 		}
-		return fmt.Errorf("invalid JSON body: %w", err)
 	}
 	return nil
 }

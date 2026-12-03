@@ -37,6 +37,7 @@ SELECT
     v.id                            AS variant_id,
     v.variant,
     v.market_price_cents,
+    v.cardmarket_price_cents,
     c.id                            AS card_id,
     c.local_id,
     c.name,
@@ -57,16 +58,17 @@ type ListSetVariantsParams struct {
 }
 
 type ListSetVariantsRow struct {
-	VariantID        int64       `json:"variantId"`
-	Variant          string      `json:"variant"`
-	MarketPriceCents pgtype.Int4 `json:"marketPriceCents"`
-	CardID           string      `json:"cardId"`
-	LocalID          string      `json:"localId"`
-	Name             string      `json:"name"`
-	Rarity           pgtype.Text `json:"rarity"`
-	ImageUrl         pgtype.Text `json:"imageUrl"`
-	Quantity         int32       `json:"quantity"`
-	Wishlist         bool        `json:"wishlist"`
+	VariantID            int64       `json:"variantId"`
+	Variant              string      `json:"variant"`
+	MarketPriceCents     pgtype.Int4 `json:"marketPriceCents"`
+	CardmarketPriceCents pgtype.Int4 `json:"cardmarketPriceCents"`
+	CardID               string      `json:"cardId"`
+	LocalID              string      `json:"localId"`
+	Name                 string      `json:"name"`
+	Rarity               pgtype.Text `json:"rarity"`
+	ImageUrl             pgtype.Text `json:"imageUrl"`
+	Quantity             int32       `json:"quantity"`
+	Wishlist             bool        `json:"wishlist"`
 }
 
 // Every printing in a set, in binder order, with the user's collection state.
@@ -83,6 +85,7 @@ func (q *Queries) ListSetVariants(ctx context.Context, arg ListSetVariantsParams
 			&i.VariantID,
 			&i.Variant,
 			&i.MarketPriceCents,
+			&i.CardmarketPriceCents,
 			&i.CardID,
 			&i.LocalID,
 			&i.Name,
@@ -196,27 +199,31 @@ func (q *Queries) UpsertCard(ctx context.Context, arg UpsertCardParams) error {
 }
 
 const upsertCardVariant = `-- name: UpsertCardVariant :exec
-INSERT INTO card_variants (card_id, variant, sort_order, market_price_cents, price_updated_at)
-VALUES ($1, $2, $3, $4, CASE WHEN $4::int IS NULL THEN NULL ELSE now() END)
+INSERT INTO card_variants (card_id, variant, sort_order, market_price_cents, cardmarket_price_cents, price_updated_at)
+VALUES ($1, $2, $3, $4, $5, CASE WHEN $4::int IS NULL AND $5::int IS NULL THEN NULL ELSE now() END)
 ON CONFLICT (card_id, variant) DO UPDATE SET
-    sort_order         = EXCLUDED.sort_order,
-    market_price_cents = EXCLUDED.market_price_cents,
-    price_updated_at   = EXCLUDED.price_updated_at
+    sort_order             = EXCLUDED.sort_order,
+    market_price_cents     = EXCLUDED.market_price_cents,
+    cardmarket_price_cents = EXCLUDED.cardmarket_price_cents,
+    price_updated_at       = EXCLUDED.price_updated_at
 `
 
 type UpsertCardVariantParams struct {
-	CardID           string      `json:"cardId"`
-	Variant          string      `json:"variant"`
-	SortOrder        int16       `json:"sortOrder"`
-	MarketPriceCents pgtype.Int4 `json:"marketPriceCents"`
+	CardID               string      `json:"cardId"`
+	Variant              string      `json:"variant"`
+	SortOrder            int16       `json:"sortOrder"`
+	MarketPriceCents     pgtype.Int4 `json:"marketPriceCents"`
+	CardmarketPriceCents pgtype.Int4 `json:"cardmarketPriceCents"`
 }
 
+// market_price_cents: TCGplayer, US cents. cardmarket_price_cents: Cardmarket, euro cents.
 func (q *Queries) UpsertCardVariant(ctx context.Context, arg UpsertCardVariantParams) error {
 	_, err := q.db.Exec(ctx, upsertCardVariant,
 		arg.CardID,
 		arg.Variant,
 		arg.SortOrder,
 		arg.MarketPriceCents,
+		arg.CardmarketPriceCents,
 	)
 	return err
 }

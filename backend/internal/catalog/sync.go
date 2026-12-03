@@ -24,11 +24,6 @@ var variantOrder = map[string]int16{
 	"normal": 1, "holo": 2, "reverse": 3, "firstEdition": 4, "pokeball": 5, "masterball": 6, "promo": 7,
 }
 
-// TCGplayer's name for each printing's finish, used to look up its price.
-var tcgplayerFinish = map[string]string{
-	"normal": "normal", "holo": "holofoil", "reverse": "reverse-holofoil", "firstEdition": "1stEditionHolofoil",
-}
-
 type Syncer struct {
 	pool   *pgxpool.Pool
 	api    *tcgdex.Client
@@ -67,7 +62,9 @@ func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 		return err
 	}
 
+	var rejected []string // printings whose Cardmarket price failed the cross-check
 	err = pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
+		rejected = nil
 		q := store.New(tx)
 		if err := q.UpsertSet(ctx, store.UpsertSetParams{
 			ID:           set.ID,
@@ -93,13 +90,15 @@ func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 			}); err != nil {
 				return fmt.Errorf("upsert card %s: %w", c.ID, err)
 			}
-			for _, v := range variantsOf(c) {
-				var price pgtype.Int4
-				if cents, ok := c.MarketPriceCents(tcgplayerFinish[v]); ok {
-					price = pgtype.Int4{Int32: cents, Valid: true}
+			printings := variantsOf(c)
+			for _, v := range printings {
+				usd, eur, dropped := pricesFor(c, v, printings)
+				if dropped {
+					rejected = append(rejected, c.ID+"/"+v)
 				}
 				if err := q.UpsertCardVariant(ctx, store.UpsertCardVariantParams{
-					CardID: c.ID, Variant: v, SortOrder: variantOrder[v], MarketPriceCents: price,
+					CardID: c.ID, Variant: v, SortOrder: variantOrder[v],
+					MarketPriceCents: usd, CardmarketPriceCents: eur,
 				}); err != nil {
 					return fmt.Errorf("upsert variant %s/%s: %w", c.ID, v, err)
 				}
@@ -109,6 +108,10 @@ func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 	})
 	if err != nil {
 		return err
+	}
+	if len(rejected) > 0 {
+		s.logger.Warn("dropped Cardmarket prices that disagree with TCGplayer by more than 5x",
+			"set", set.ID, "count", len(rejected), "printings", rejected)
 	}
 	s.logger.Info("set synced", "set", set.ID, "cards", len(cards), "took", time.Since(start).Round(time.Millisecond).String())
 	return nil

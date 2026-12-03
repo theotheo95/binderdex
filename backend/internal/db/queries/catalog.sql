@@ -38,12 +38,14 @@ ON CONFLICT (id) DO UPDATE SET
     image_url   = EXCLUDED.image_url;
 
 -- name: UpsertCardVariant :exec
-INSERT INTO card_variants (card_id, variant, sort_order, market_price_cents, price_updated_at)
-VALUES ($1, $2, $3, $4, CASE WHEN $4::int IS NULL THEN NULL ELSE now() END)
+-- market_price_cents: TCGplayer, US cents. cardmarket_price_cents: Cardmarket, euro cents.
+INSERT INTO card_variants (card_id, variant, sort_order, market_price_cents, cardmarket_price_cents, price_updated_at)
+VALUES ($1, $2, $3, $4, $5, CASE WHEN $4::int IS NULL AND $5::int IS NULL THEN NULL ELSE now() END)
 ON CONFLICT (card_id, variant) DO UPDATE SET
-    sort_order         = EXCLUDED.sort_order,
-    market_price_cents = EXCLUDED.market_price_cents,
-    price_updated_at   = EXCLUDED.price_updated_at;
+    sort_order             = EXCLUDED.sort_order,
+    market_price_cents     = EXCLUDED.market_price_cents,
+    cardmarket_price_cents = EXCLUDED.cardmarket_price_cents,
+    price_updated_at       = EXCLUDED.price_updated_at;
 
 -- name: ListSetVariants :many
 -- Every printing in a set, in binder order, with the user's collection state.
@@ -51,6 +53,7 @@ SELECT
     v.id                            AS variant_id,
     v.variant,
     v.market_price_cents,
+    v.cardmarket_price_cents,
     c.id                            AS card_id,
     c.local_id,
     c.name,
