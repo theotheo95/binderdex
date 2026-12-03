@@ -2,6 +2,8 @@
 
 Research notes on where to run BinderDex for real: cheap (free to a few dollars a month), low-maintenance and worth showing on a CV. Prices and free-tier limits were checked on **2 December 2026** against the providers' pages (links at the end). Free tiers change often, so re-check before signing up. Where sources disagreed, it's flagged.
 
+**Domain:** `binderdex.dev` (see section 3, step 5).
+
 **Recommendation in one line:** run the existing two containers on **Fly.io** (the `web` nginx container public, the `api` container private on Fly's network), use **Neon** free Postgres, and refresh prices with a **scheduled GitHub Actions job**. Expected cost: **about $0–5 a month** plus a domain. The README roadmap already lists "Deploy (Fly.io + Neon)", and this research supports it.
 
 ---
@@ -83,6 +85,30 @@ What changes when the frontend moves to a static host (Cloud Run, Koyeb and Rend
 
 **Bottom line:** if it must be $0, use **Cloud Run + Cloudflare Pages + Neon** with a GCP budget alert. Paying the ~$1–2/mo for Fly (section 3) buys keeping the app exactly as it is (same origin, nginx in front, private API) and less setup.
 
+### 2.6 Paid options: what a few dollars a month buys
+
+Paying mostly buys **no cold starts** and **less setup**. Hobby traffic needs very little capacity. Estimates assume one small API instance, the nginx frontend (or a static host) and the Neon free tier unless the stack says otherwise.
+
+| Stack | ≈ Monthly | What you get | Watch out for |
+|---|---|---|---|
+| **Fly.io web + api (autostop) + Neon Free** | **$0.50–2** | App unchanged: same origin, private API, nginx in front | About 1 s wake on the first request. A card is needed after the trial. |
+| Fly.io web + api (always on) + Neon Free | **~$4.40** (2 × $2.19) | No app-side cold start (Neon still wakes in ~0.5 s) | The Neon health-check trap (checklist item 3) |
+| Railway Hobby (api + web + Railway Postgres + cron) | **$5, likely $5–10** (my estimate; usage-billed above the included $5) | Everything in one dashboard, built-in cron, always on | Usage billing is less predictable. Less infrastructure to talk about. |
+| Render: Starter api ($7) + static site (free) + Neon Free | **~$7** | Always on, simple Git deploys | Cross-origin (CORS, `VITE_API_URL`). Running the nginx container as a second service instead is ~$14. Render Postgres Basic-256mb ($6, 0.1 CPU) instead of Neon brings it to ~$13. |
+| VPS: DigitalOcean 1 GB ($6, +20% for backups) or Hetzner CAX11 (~€6.49 + €0.50 IPv4) running Compose + Caddy | **~$7–8** | Cheapest always-on with Postgres included. Full control, no cold starts at all. | You own patching, firewall, Postgres backups and uptime. 1 GB RAM is the practical minimum. |
+| Cloud Run with min-instances=1 | Well above the free tier (an always-warm instance is billed all month; see the GCP calculator) | No cold start on GCP | Poor value at this scale. Use the free scale-to-zero setup instead. |
+| Neon Launch (paid DB, if the free tier is outgrown) | **~$1–5** at hobby use (compute $0.106/CU-h, storage $0.35/GB-month, no minimum). Always on at 0.25 CU would be ~$19. | Higher limits, longer restore window | Only needed if the 100 CU-h or 1 GB free limits are hit. |
+| Managed Postgres elsewhere | DigitalOcean from **$15**, Fly MPG **$38** | High availability and backups taken care of | Overkill for a portfolio app. |
+| Koyeb Pro | **$29** + compute | Higher limits | Too expensive for this. |
+
+**Paid ranking for BinderDex:**
+1. **Fly.io + Neon, $1–5.** Cheapest paid option that keeps the architecture as it is. Recommended (section 3).
+2. **Railway, ~$5–10.** If you want the least setup and don't mind less to talk about.
+3. **VPS + Compose, ~$7–8.** If you want to show Linux/ops skills and accept the upkeep.
+4. **Render, $7–14.** Fine, but it costs more than Fly for the same result.
+
+There's no reason to pay for managed Postgres until Neon Free runs out.
+
 ---
 
 ## 3. Recommended setup: Fly.io + Neon + GitHub Actions
@@ -113,13 +139,25 @@ Nothing below has been done. It's the plan.
    - `fly launch --no-deploy` in `backend/` (app `binderdex-api`).
    - **Remove** the `[http_service]` block so there's no public port. Instead, use a `[[services]]` block on internal port 8080 and give it only a private Flycast address: `fly ips allocate-v6 --private`. Release any public IPs `fly launch` allocated.
    - `auto_stop_machines = "stop"`, `auto_start_machines = true`, `min_machines_running = 0`.
-   - `fly secrets set DATABASE_URL=… JWT_SECRET=$(openssl rand -base64 48) CORS_ORIGINS=https://<your-domain>`.
+   - `fly secrets set DATABASE_URL=… JWT_SECRET=$(openssl rand -base64 48) CORS_ORIGINS=https://binderdex.dev`.
    - Keep one machine (`fly scale count 1`): the rate limiter is in memory.
 4. **Fly web app** (`frontend/fly.toml`)
    - App `binderdex-web`, `[http_service]` on internal port 80, `force_https = true`, autostop as above.
    - Env `API_UPSTREAM=http://binderdex-api.flycast:8080`. It's `.flycast`, not `.internal`, because only Flycast traffic goes through the proxy and wakes a stopped API machine.
-5. **Domain**
-   - `fly certs add binderdex.<your-domain>` on the web app, then add the CNAME (or A/AAAA) records it prints. HTTPS is automatic.
+5. **Domain: `binderdex.dev`** (decided 3 Dec 2026; unregistered when checked via RDAP that day)
+   - Register it at Cloudflare Registrar (at cost: about $8–9 the first year, then about $12–13/yr) or Porkbun (similar). Turn on auto-renew.
+   - `.dev` is HSTS-preloaded, so it only works over HTTPS. That's fine: Fly issues the certificate.
+   - Certificates: `fly certs add binderdex.dev -a binderdex-web` and `fly certs add www.binderdex.dev -a binderdex-web`.
+   - DNS records:
+     - Apex `binderdex.dev`: the **A + AAAA** records that `fly certs add` prints (`fly ips list -a binderdex-web`).
+     - `www`: a **CNAME** to `binderdex-web.fly.dev`.
+   - Redirect `www` to the apex in nginx (a `server_name www.binderdex.dev` block returning `301 https://binderdex.dev$request_uri`), so there's one canonical URL.
+   - If DNS is at Cloudflare, keep both records **DNS-only (grey cloud)** so Fly can issue and renew the certificates.
+   - Check with `fly certs show binderdex.dev -a binderdex-web`, then open https://binderdex.dev.
+   - Rejected alternatives:
+     - `binderdex.com`: taken.
+     - `.io`: about $50–75/yr.
+     - `.ai`: 2-year minimum of about $160+, and misleading for an app with no AI.
 6. **First data load**
    - `fly machine run <api-image> sync --series sv --rm -a binderdex-api`, or run the Actions job from step 8 by hand.
 7. **Deploy from CI**: add a `deploy` job to `.github/workflows/ci.yml`:
@@ -163,7 +201,7 @@ Items found by reading the code. Items 1–6 should be done before the URL goes 
 3. **Health check must not wake the database.** `/healthz` pings Postgres. A Fly check every 15 s keeps Neon awake around the clock: 0.25 CU × 720 h = 180 CU-h, more than the **100 CU-h free allowance**, so the database would stop mid-month. Add a DB-free `/livez` (or make `/healthz?db=0` cheap) for platform checks, and keep the DB ping for manual or deploy checks only. Also check that machine checks don't keep autostop from stopping the machines.
 4. **Database connection string.** Use Neon's **direct** host. `db.Migrate` takes a *session* advisory lock, which is not supported on Neon's PgBouncer (`-pooler`, transaction mode) endpoint. The pgx statement cache is another reason. Use `sslmode=require` or stricter (the Compose default is `sslmode=disable`). The in-code fallback DSN points at localhost, which is harmless but means a missing secret fails at connect time. Consider failing fast with a clear message instead.
 5. **nginx upstream is hard-coded** (`proxy_pass http://api:8080`). Move `nginx.conf` to `/etc/nginx/templates/default.conf.template` (the official nginx image runs `envsubst` on it at start) with `proxy_pass ${API_UPSTREAM};`. Set `API_UPSTREAM=http://api:8080` in `docker-compose.yml` and `http://binderdex-api.flycast:8080` on Fly.
-6. **CORS origins.** With the same-origin setup, set `CORS_ORIGINS` to the public site origin (or leave it unused). Don't ship the `http://localhost:5173` default to production. If you ever split the frontend onto a static host, list exactly `https://<domain>`, never `*`. Bearer tokens don't need `AllowCredentials`.
+6. **CORS origins.** With the same-origin setup, set `CORS_ORIGINS` to the public site origin (or leave it unused). Don't ship the `http://localhost:5173` default to production. If you ever split the frontend onto a static host, list exactly `https://binderdex.dev`, never `*`. Bearer tokens don't need `AllowCredentials`.
 7. **Security headers in nginx.** Add `server_tokens off;` and `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, and a **Content-Security-Policy** allowing TCGdex image hosts. The session token lives in `localStorage` (`frontend/src/api.ts`), so XSS would leak it, and a CSP is the cheap mitigation. Add HSTS once the domain works over HTTPS.
 8. **One API instance.** The rate limiter is in memory. Keep `count = 1`, or move the limit to Postgres/Redis before scaling out. Note it in the README as a known limitation; it's a good interview talking point.
 9. **Server timeouts.** `http.Server` sets only `ReadHeaderTimeout`. Add `ReadTimeout`, `WriteTimeout` (≥ the 30 s middleware timeout) and `IdleTimeout`.
@@ -183,7 +221,9 @@ Items found by reading the code. Items 1–6 should be done before the URL goes 
 - Neon plans and limits: <https://neon.com/pricing>, <https://neon.com/faqs/free-plan-limits-and-quotas>, <https://neon.com/docs/introduction/limits>
 - Neon connection pooling (session advisory locks unsupported on pooled connections): <https://neon.com/docs/connect/connection-pooling>
 - Supabase pricing and pausing: <https://supabase.com/pricing>, <https://supabase.com/docs/guides/platform/free-project-pausing>
-- Render free tier: <https://render.com/docs/free>, pricing <https://render.com/pricing>
+- Render free tier: <https://render.com/docs/free>, pricing <https://render.com/pricing>. Starter $7 per <https://pricingsaas.com/companies/render>
+- Neon paid usage rates: <https://neon.com/pricing>, <https://neon.com/blog/new-usage-based-pricing>
+- DigitalOcean managed databases and App Platform: <https://www.digitalocean.com/pricing/managed-databases>, <https://docs.digitalocean.com/products/app-platform/details/pricing/>
 - Railway plans: <https://docs.railway.com/reference/pricing/plans>
 - Google Cloud Run pricing and free tier: <https://cloud.google.com/run/pricing>
 - Koyeb pricing and scale-to-zero: <https://www.koyeb.com/pricing>, <https://www.koyeb.com/docs/run-and-scale/scale-to-zero>
