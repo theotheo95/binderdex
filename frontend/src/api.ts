@@ -17,7 +17,10 @@ export type BinderItem = {
   cardId: string
   localId: string
   name: string
+  /** Printing key, e.g. "reverse-pokeball". */
   variant: string
+  /** Printing name for people, e.g. "Poké Ball Reverse Holo". */
+  variantLabel: string
   rarity?: string
   imageUrl?: string
   priceCents: number | null
@@ -58,16 +61,6 @@ export class ApiError extends Error {
     super(message)
     this.status = status
   }
-}
-
-export const VARIANT_LABELS: Record<string, string> = {
-  normal: '',
-  holo: 'Holo',
-  reverse: 'Reverse',
-  firstEdition: '1st Ed.',
-  pokeball: 'Poké Ball',
-  masterball: 'Master Ball',
-  promo: 'Promo',
 }
 
 export function loadSession(): Session | null {
@@ -143,9 +136,13 @@ export async function downloadMissingCSV(setId: string, currency: Currency) {
   URL.revokeObjectURL(url)
 }
 
-/** "Exeggcute #001 Reverse" — the normal printing has no suffix. */
-export const describeCard = (item: Pick<BinderItem, 'name' | 'localId' | 'variant'>) =>
-  [item.name, `#${item.localId}`, VARIANT_LABELS[item.variant] ?? item.variant].filter(Boolean).join(' ')
+/** The printing's name, left out for the plain "Normal" one. */
+export const printingSuffix = (item: Pick<BinderItem, 'variant' | 'variantLabel'>) =>
+  item.variant === 'normal' ? '' : item.variantLabel
+
+/** "Exeggcute #001 Poké Ball Reverse Holo" — the normal printing has no suffix. */
+export const describeCard = (item: Pick<BinderItem, 'name' | 'localId' | 'variant' | 'variantLabel'>) =>
+  [item.name, `#${item.localId}`, printingSuffix(item)].filter(Boolean).join(' ')
 
 /** Completion as a percentage that never rounds 2/422 down to 0% or 421/422 up to 100%. */
 export function formatPercent(part: number, total: number) {

@@ -4,7 +4,7 @@ import {
   formatPercent,
   formatPrice,
   PRICE_SOURCES,
-  VARIANT_LABELS,
+  printingSuffix,
   type BinderItem,
   type BinderLayout,
   type Currency,
@@ -336,7 +336,9 @@ function Pocket({
   onRequireSignIn,
 }: Omit<PageFaceProps, 'page' | 'side' | 'pocketSize'> & { item: BinderItem }) {
   const dimmed = (filter === 'missing' && item.owned) || (filter === 'wishlist' && !item.wishlist)
-  const variant = VARIANT_LABELS[item.variant] ?? item.variant
+  // Pockets are narrow: "Poké Ball Reverse Holo" shows as "Poké Ball" (the
+  // full name is in the tooltip and the accessible label).
+  const variant = printingSuffix(item).replace(/^Reverse Holo/, 'Reverse').replace(/ Reverse Holo/, '')
   const price = item.priceCents != null ? formatPrice(item.priceCents, currency) : null
   const card = describeCard(item)
 

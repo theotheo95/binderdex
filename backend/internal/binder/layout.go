@@ -18,17 +18,18 @@ var ErrInvalidPocketSize = errors.New("pocket size must be 4, 9 or 12")
 
 // Item is one printing that needs a pocket, already in set order.
 type Item struct {
-	VariantID  int64  `json:"variantId"`
-	CardID     string `json:"cardId"`
-	LocalID    string `json:"localId"`
-	Name       string `json:"name"`
-	Variant    string `json:"variant"`
-	Rarity     string `json:"rarity,omitempty"`
-	ImageURL   string `json:"imageUrl,omitempty"`
-	PriceCents *int32 `json:"priceCents"` // market price; nil when unknown
-	Quantity   int32  `json:"quantity"`
-	Wishlist   bool   `json:"wishlist"`
-	Owned      bool   `json:"owned"`
+	VariantID    int64  `json:"variantId"`
+	CardID       string `json:"cardId"`
+	LocalID      string `json:"localId"`
+	Name         string `json:"name"`
+	Variant      string `json:"variant"`      // key, e.g. "reverse-pokeball"
+	VariantLabel string `json:"variantLabel"` // e.g. "Poké Ball Reverse Holo"
+	Rarity       string `json:"rarity,omitempty"`
+	ImageURL     string `json:"imageUrl,omitempty"`
+	PriceCents   *int32 `json:"priceCents"` // market price; nil when unknown
+	Quantity     int32  `json:"quantity"`
+	Wishlist     bool   `json:"wishlist"`
+	Owned        bool   `json:"owned"`
 }
 
 // Slot is a single pocket. Item is nil for the trailing empty pockets on the

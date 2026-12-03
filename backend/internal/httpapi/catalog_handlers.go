@@ -82,15 +82,16 @@ func (s *Server) setItems(w http.ResponseWriter, r *http.Request, src priceSourc
 	items := make([]binder.Item, len(rows))
 	for i, row := range rows {
 		items[i] = binder.Item{
-			VariantID: row.VariantID,
-			CardID:    row.CardID,
-			LocalID:   row.LocalID,
-			Name:      row.Name,
-			Variant:   row.Variant,
-			Rarity:    row.Rarity.String,
-			ImageURL:  row.ImageUrl.String,
-			Quantity:  row.Quantity,
-			Wishlist:  row.Wishlist,
+			VariantID:    row.VariantID,
+			CardID:       row.CardID,
+			LocalID:      row.LocalID,
+			Name:         row.Name,
+			Variant:      row.Variant,
+			VariantLabel: binder.VariantLabel(row.Variant),
+			Rarity:       row.Rarity.String,
+			ImageURL:     row.ImageUrl.String,
+			Quantity:     row.Quantity,
+			Wishlist:     row.Wishlist,
 		}
 		price := row.MarketPriceCents
 		if src == eurCardmarket {
@@ -164,7 +165,7 @@ func (s *Server) missingCSV(w http.ResponseWriter, r *http.Request) {
 			price = fmt.Sprintf("%.2f", float64(*it.PriceCents)/100)
 		}
 		_ = out.Write([]string{
-			it.LocalID, csvSafe(it.Name), it.Variant, csvSafe(it.Rarity), strconv.FormatBool(it.Wishlist), price,
+			it.LocalID, csvSafe(it.Name), it.VariantLabel, csvSafe(it.Rarity), strconv.FormatBool(it.Wishlist), price,
 		})
 	}
 	out.Flush()

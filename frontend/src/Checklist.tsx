@@ -5,7 +5,6 @@ import {
   downloadMissingCSV,
   formatPrice,
   PRICE_SOURCES,
-  VARIANT_LABELS,
   type BinderItem,
   type BinderLayout,
   type CardSet,
@@ -87,7 +86,7 @@ export default function Checklist({ layout, set }: { layout: BinderLayout; set: 
                     </span>
                   )}
                 </td>
-                <td className="py-1.5 pr-2">{VARIANT_LABELS[item.variant] || 'Normal'}</td>
+                <td className="py-1.5 pr-2">{item.variantLabel}</td>
                 <td className="py-1.5 pr-2 text-slate-400">{item.rarity}</td>
                 <td className="py-1.5 pr-2 tabular-nums">
                   Page {page}, pocket {pocket}
