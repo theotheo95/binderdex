@@ -59,7 +59,7 @@ docker compose run --rm api sync --series sv
 
 Then open **http://localhost:3000** and sign in with any email address: there are no passwords. The sign-in code lands in Mailpit at **http://localhost:8025**, which catches every email locally. The `web` container serves the built React app with nginx and forwards `/api` to the Go service. Imported data and accounts are kept in the `pgdata` volume between restarts. Stop everything with `docker compose down`.
 
-Re-running `sync` is safe and refreshes prices. Login tokens and sign-in codes are keyed with `JWT_SECRET`; Compose sets a development value, so set your own anywhere else. To send real email, set `SMTP_HOST`, `SMTP_PORT` (587, STARTTLS), `SMTP_USERNAME`, `SMTP_PASSWORD` and `MAIL_FROM`. When the API runs without `SMTP_HOST`, codes are written to its log instead.
+Re-running `sync` is safe and refreshes prices. Login tokens and sign-in codes are keyed with `JWT_SECRET`; Compose sets a development value, so set your own anywhere else. Mailpit never delivers to real inboxes. To send real email, copy `.env.example` to `.env` and fill in an SMTP server (Gmail with an app password works for trying it out), then run `docker compose up -d api`. When the API runs without `SMTP_HOST`, codes are written to its log instead.
 
 ### For development (hot reload)
 
