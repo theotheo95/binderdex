@@ -12,7 +12,8 @@ func TestNumberSort(t *testing.T) {
 		{"191", 191, true},
 		{"TG05", 10005, true},
 		{"SWSH001", 10001, true},
-		{"SVP", 0, false},
+		{"R", noNumberSort, true}, // 30th Celebration's RGB Mews: after the numbered cards
+		{"Museum", noNumberSort, true},
 	}
 	for _, tt := range tests {
 		got := numberSort(tt.in)

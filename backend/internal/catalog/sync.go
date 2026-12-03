@@ -24,6 +24,28 @@ var variantOrder = map[string]int16{
 	"normal": 1, "holo": 2, "reverse": 3, "firstEdition": 4, "pokeball": 5, "masterball": 6, "promo": 7,
 }
 
+// subset is a TCGdex set that was printed as part of another set, like a
+// "Classic Collection" inside a celebration set. Its cards go in the
+// parent's binder, after the main set, numbered with prefix (e.g. "CC01")
+// so they don't clash with the parent's own 001, 002...
+type subset struct {
+	parent string
+	prefix string
+	rarity string // TCGdex gives these cards no rarity; show this instead
+}
+
+var subsets = map[string]subset{
+	"30th-c": {parent: "30th", prefix: "CC", rarity: "Classic Collection"},
+}
+
+// Binder order: numbered cards, then letter-prefixed extras (TG05 at
+// 10005), then cards with no number at all (30th Celebration's B, G and R
+// Mews), then merged subsets.
+const (
+	noNumberSort     = 19999
+	subsetSortOffset = 20000
+)
+
 type Syncer struct {
 	pool   *pgxpool.Pool
 	api    *tcgdex.Client
@@ -36,12 +58,20 @@ func NewSyncer(pool *pgxpool.Pool, api *tcgdex.Client, logger *slog.Logger) *Syn
 	return &Syncer{pool: pool, api: api, logger: logger, Concurrency: 8}
 }
 
-// SyncSet fetches one set and all its cards, then writes them in a single transaction.
+// SyncSet fetches one set and all its cards, then writes them in a single
+// transaction. A subset's cards are written into its parent set.
 func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 	start := time.Now()
 	set, err := s.api.GetSet(ctx, setID)
 	if err != nil {
 		return err
+	}
+	sub, isSubset := subsets[set.ID]
+	target := set // the set whose row and binder the cards belong to
+	if isSubset {
+		if target, err = s.api.GetSet(ctx, sub.parent); err != nil {
+			return fmt.Errorf("parent set %s: %w", sub.parent, err)
+		}
 	}
 
 	// Card details (rarity, variants) need one request per card.
@@ -67,27 +97,34 @@ func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 		rejected = nil
 		q := store.New(tx)
 		if err := q.UpsertSet(ctx, store.UpsertSetParams{
-			ID:           set.ID,
-			Name:         set.Name,
-			Series:       set.Serie.Name,
-			ReleaseDate:  parseDate(set.ReleaseDate),
-			PrintedTotal: int32(set.CardCount.Official),
-			Total:        int32(set.CardCount.Total),
-			LogoUrl:      optText(set.Logo),
-			SymbolUrl:    optText(set.Symbol),
+			ID:           target.ID,
+			Name:         target.Name,
+			Series:       target.Serie.Name,
+			ReleaseDate:  parseDate(target.ReleaseDate),
+			PrintedTotal: int32(target.CardCount.Official),
+			Total:        int32(target.CardCount.Total),
+			LogoUrl:      optText(target.Logo),
+			SymbolUrl:    optText(target.Symbol),
 		}); err != nil {
 			return fmt.Errorf("upsert set: %w", err)
 		}
 		for _, c := range cards {
-			if err := q.UpsertCard(ctx, store.UpsertCardParams{
+			card := store.UpsertCardParams{
 				ID:         c.ID,
-				SetID:      set.ID,
+				SetID:      target.ID,
 				LocalID:    c.LocalID,
 				NumberSort: numberSort(c.LocalID),
 				Name:       c.Name,
-				Rarity:     optText(c.Rarity),
+				Rarity:     optText(rarity(c.Rarity)),
 				ImageUrl:   optText(imageURL(c.Image)),
-			}); err != nil {
+			}
+			if isSubset {
+				card.LocalID, card.NumberSort = sub.number(c.LocalID)
+				if !card.Rarity.Valid {
+					card.Rarity = optText(sub.rarity)
+				}
+			}
+			if err := q.UpsertCard(ctx, card); err != nil {
 				return fmt.Errorf("upsert card %s: %w", c.ID, err)
 			}
 			printings := variantsOf(c)
@@ -104,6 +141,11 @@ func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 				}
 			}
 		}
+		if isSubset { // cards imported before subsets were merged have now moved
+			if err := q.DeleteEmptySet(ctx, set.ID); err != nil {
+				return fmt.Errorf("remove merged set %s: %w", set.ID, err)
+			}
+		}
 		return nil
 	})
 	if err != nil {
@@ -113,7 +155,7 @@ func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 		s.logger.Warn("dropped Cardmarket prices that disagree with TCGplayer by more than 5x",
 			"set", set.ID, "count", len(rejected), "printings", rejected)
 	}
-	s.logger.Info("set synced", "set", set.ID, "cards", len(cards), "took", time.Since(start).Round(time.Millisecond).String())
+	s.logger.Info("set synced", "set", set.ID, "into", target.ID, "cards", len(cards), "took", time.Since(start).Round(time.Millisecond).String())
 	return nil
 }
 
@@ -131,6 +173,15 @@ func (s *Syncer) SyncSeries(ctx context.Context, seriesID string) error {
 		}
 	}
 	return nil
+}
+
+// number turns a subset card's "007" into "CC07", sorted after the main set.
+func (sub subset) number(localID string) (string, pgtype.Int4) {
+	n, err := strconv.Atoi(localID)
+	if err != nil {
+		return sub.prefix + localID, pgtype.Int4{Int32: subsetSortOffset, Valid: true}
+	}
+	return fmt.Sprintf("%s%02d", sub.prefix, n), pgtype.Int4{Int32: int32(subsetSortOffset + n), Valid: true}
 }
 
 func variantsOf(c tcgdex.Card) []string {
@@ -156,19 +207,27 @@ func variantsOf(c tcgdex.Card) []string {
 	return out
 }
 
-// numberSort extracts the numeric part of a card number ("025" -> 25, "TG05" -> 5).
-// Letter-prefixed subsets sort after the main set via an offset per prefix length.
+// numberSort extracts the numeric part of a card number ("025" -> 25,
+// "TG05" -> 10005); see noNumberSort for the full order.
 func numberSort(localID string) pgtype.Int4 {
 	digits := strings.TrimLeftFunc(localID, func(r rune) bool { return !unicode.IsDigit(r) })
 	digits = strings.TrimRightFunc(digits, func(r rune) bool { return !unicode.IsDigit(r) })
 	n, err := strconv.Atoi(digits)
 	if err != nil {
-		return pgtype.Int4{}
+		return pgtype.Int4{Int32: noNumberSort, Valid: true}
 	}
 	if prefix := len(localID) - len(strings.TrimLeftFunc(localID, func(r rune) bool { return !unicode.IsDigit(r) })); prefix > 0 {
 		n += 10000
 	}
 	return pgtype.Int4{Int32: int32(n), Valid: true}
+}
+
+// rarity drops TCGdex's "None" placeholder, so it shows as no rarity.
+func rarity(r string) string {
+	if r == "None" {
+		return ""
+	}
+	return r
 }
 
 func imageURL(base string) string {

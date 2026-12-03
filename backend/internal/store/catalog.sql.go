@@ -11,6 +11,17 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const deleteEmptySet = `-- name: DeleteEmptySet :exec
+DELETE FROM sets s
+WHERE s.id = $1 AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.set_id = s.id)
+`
+
+// Removes a set row once its cards have moved elsewhere (see catalog.subsets).
+func (q *Queries) DeleteEmptySet(ctx context.Context, id string) error {
+	_, err := q.db.Exec(ctx, deleteEmptySet, id)
+	return err
+}
+
 const getSet = `-- name: GetSet :one
 SELECT id, name, series, release_date, printed_total, total, logo_url, symbol_url, synced_at FROM sets WHERE id = $1
 `
@@ -168,6 +179,7 @@ const upsertCard = `-- name: UpsertCard :exec
 INSERT INTO cards (id, set_id, local_id, number_sort, name, rarity, image_url)
 VALUES ($1, $2, $3, $4, $5, $6, $7)
 ON CONFLICT (id) DO UPDATE SET
+    set_id      = EXCLUDED.set_id,
     local_id    = EXCLUDED.local_id,
     number_sort = EXCLUDED.number_sort,
     name        = EXCLUDED.name,

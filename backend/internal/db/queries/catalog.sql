@@ -31,11 +31,17 @@ ON CONFLICT (id) DO UPDATE SET
 INSERT INTO cards (id, set_id, local_id, number_sort, name, rarity, image_url)
 VALUES ($1, $2, $3, $4, $5, $6, $7)
 ON CONFLICT (id) DO UPDATE SET
+    set_id      = EXCLUDED.set_id,
     local_id    = EXCLUDED.local_id,
     number_sort = EXCLUDED.number_sort,
     name        = EXCLUDED.name,
     rarity      = EXCLUDED.rarity,
     image_url   = EXCLUDED.image_url;
+
+-- name: DeleteEmptySet :exec
+-- Removes a set row once its cards have moved elsewhere (see catalog.subsets).
+DELETE FROM sets s
+WHERE s.id = $1 AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.set_id = s.id);
 
 -- name: UpsertCardVariant :exec
 -- market_price_cents: TCGplayer, US cents. cardmarket_price_cents: Cardmarket, euro cents.
