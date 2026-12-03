@@ -11,59 +11,82 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
-const createUser = `-- name: CreateUser :one
-INSERT INTO users (email, password_hash)
-VALUES ($1, $2)
-RETURNING id, email, created_at
+const deleteLoginCode = `-- name: DeleteLoginCode :exec
+DELETE FROM login_codes WHERE email = $1
 `
 
-type CreateUserParams struct {
-	Email        string `json:"email"`
-	PasswordHash string `json:"passwordHash"`
-}
-
-type CreateUserRow struct {
-	ID        pgtype.UUID        `json:"id"`
-	Email     string             `json:"email"`
-	CreatedAt pgtype.Timestamptz `json:"createdAt"`
-}
-
-func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (CreateUserRow, error) {
-	row := q.db.QueryRow(ctx, createUser, arg.Email, arg.PasswordHash)
-	var i CreateUserRow
-	err := row.Scan(&i.ID, &i.Email, &i.CreatedAt)
-	return i, err
-}
-
-const getUserByEmail = `-- name: GetUserByEmail :one
-SELECT id, email, password_hash, created_at FROM users WHERE email = $1
-`
-
-func (q *Queries) GetUserByEmail(ctx context.Context, email string) (User, error) {
-	row := q.db.QueryRow(ctx, getUserByEmail, email)
-	var i User
-	err := row.Scan(
-		&i.ID,
-		&i.Email,
-		&i.PasswordHash,
-		&i.CreatedAt,
-	)
-	return i, err
+func (q *Queries) DeleteLoginCode(ctx context.Context, email string) error {
+	_, err := q.db.Exec(ctx, deleteLoginCode, email)
+	return err
 }
 
 const getUserByID = `-- name: GetUserByID :one
 SELECT id, email, created_at FROM users WHERE id = $1
 `
 
-type GetUserByIDRow struct {
-	ID        pgtype.UUID        `json:"id"`
-	Email     string             `json:"email"`
-	CreatedAt pgtype.Timestamptz `json:"createdAt"`
-}
-
-func (q *Queries) GetUserByID(ctx context.Context, id pgtype.UUID) (GetUserByIDRow, error) {
+func (q *Queries) GetUserByID(ctx context.Context, id pgtype.UUID) (User, error) {
 	row := q.db.QueryRow(ctx, getUserByID, id)
-	var i GetUserByIDRow
+	var i User
 	err := row.Scan(&i.ID, &i.Email, &i.CreatedAt)
 	return i, err
+}
+
+const saveLoginCode = `-- name: SaveLoginCode :one
+INSERT INTO login_codes (email, code_hash, expires_at)
+VALUES ($1, $2, $3)
+ON CONFLICT (email) DO UPDATE
+SET code_hash = EXCLUDED.code_hash, attempts = 0,
+    expires_at = EXCLUDED.expires_at, created_at = now()
+WHERE login_codes.created_at < now() - interval '1 minute'
+RETURNING email
+`
+
+type SaveLoginCodeParams struct {
+	Email     string             `json:"email"`
+	CodeHash  []byte             `json:"codeHash"`
+	ExpiresAt pgtype.Timestamptz `json:"expiresAt"`
+}
+
+// Stores a new code unless one was sent in the last minute (then no row).
+func (q *Queries) SaveLoginCode(ctx context.Context, arg SaveLoginCodeParams) (string, error) {
+	row := q.db.QueryRow(ctx, saveLoginCode, arg.Email, arg.CodeHash, arg.ExpiresAt)
+	var email string
+	err := row.Scan(&email)
+	return email, err
+}
+
+const upsertUser = `-- name: UpsertUser :one
+INSERT INTO users (email)
+VALUES ($1)
+ON CONFLICT (email) DO UPDATE SET email = users.email
+RETURNING id, email, created_at
+`
+
+// Signing in with a code creates the account the first time.
+func (q *Queries) UpsertUser(ctx context.Context, email string) (User, error) {
+	row := q.db.QueryRow(ctx, upsertUser, email)
+	var i User
+	err := row.Scan(&i.ID, &i.Email, &i.CreatedAt)
+	return i, err
+}
+
+const useLoginCodeAttempt = `-- name: UseLoginCodeAttempt :one
+UPDATE login_codes
+SET attempts = attempts + 1
+WHERE email = $1 AND expires_at > now() AND attempts < $2::smallint
+RETURNING code_hash
+`
+
+type UseLoginCodeAttemptParams struct {
+	Email       string `json:"email"`
+	MaxAttempts int16  `json:"maxAttempts"`
+}
+
+// Counts a guess against the live code and returns its hash; no row when
+// there is no code, it has expired, or its guesses are used up.
+func (q *Queries) UseLoginCodeAttempt(ctx context.Context, arg UseLoginCodeAttemptParams) ([]byte, error) {
+	row := q.db.QueryRow(ctx, useLoginCodeAttempt, arg.Email, arg.MaxAttempts)
+	var code_hash []byte
+	err := row.Scan(&code_hash)
+	return code_hash, err
 }

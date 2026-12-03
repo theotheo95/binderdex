@@ -19,7 +19,7 @@ Pick a set and a page format (4, 9 or 12 pockets), and BinderDex lays out every 
 | Layer | Tech |
 |---|---|
 | API | Go, [chi](https://github.com/go-chi/chi), structured logging (`log/slog`), graceful shutdown |
-| Auth | bcrypt password hashing, HS256 JWT access tokens, per-IP rate limiting on login and registration |
+| Auth | Passwordless: one-time email codes (HMAC-hashed, expiring, attempt-limited), HS256 JWT access tokens, per-IP rate limiting; SMTP email with [Mailpit](https://mailpit.axllent.org) locally |
 | Database | PostgreSQL, [pgx](https://github.com/jackc/pgx), [sqlc](https://sqlc.dev) for type-safe queries, [goose](https://github.com/pressly/goose) migrations (embedded, run at startup) |
 | Card data | [TCGdex](https://tcgdex.dev) API, synced into Postgres with concurrent, idempotent, transactional imports |
 | Frontend | React, TypeScript, Vite, TanStack Query, Tailwind CSS |
@@ -30,7 +30,8 @@ Pick a set and a page format (4, 9 or 12 pockets), and BinderDex lays out every 
 ```
 backend/
   cmd/api/            entrypoint: HTTP server and `sync` command
-  internal/auth/      password hashing and access tokens
+  internal/auth/      sign-in codes and access tokens
+  internal/mail/      SMTP email (or the log, when unconfigured)
   internal/binder/    binder layout and value stats (pure, unit tested)
   internal/catalog/   TCGdex → Postgres import
   internal/db/        migrations
@@ -47,7 +48,7 @@ frontend/             React app
 Prerequisite: Docker.
 
 ```sh
-# 1. Build and start Postgres, the API and the web app
+# 1. Build and start Postgres, the API, the web app and Mailpit
 docker compose up -d --build
 
 # 2. Import some sets, e.g. Surging Sparks and Stellar Crown (TCGdex set ids)...
@@ -56,9 +57,9 @@ docker compose run --rm api sync sv08 sv07
 docker compose run --rm api sync --series sv
 ```
 
-Then open **http://localhost:3000** and create an account to start tracking cards. The `web` container serves the built React app with nginx and forwards `/api` to the Go service. Imported data and accounts are kept in the `pgdata` volume between restarts. Stop everything with `docker compose down`.
+Then open **http://localhost:3000** and sign in with any email address: there are no passwords. The sign-in code lands in Mailpit at **http://localhost:8025**, which catches every email locally. The `web` container serves the built React app with nginx and forwards `/api` to the Go service. Imported data and accounts are kept in the `pgdata` volume between restarts. Stop everything with `docker compose down`.
 
-Re-running `sync` is safe and refreshes prices. Login tokens are signed with `JWT_SECRET`; Compose sets a development value, so set your own anywhere else.
+Re-running `sync` is safe and refreshes prices. Login tokens and sign-in codes are keyed with `JWT_SECRET`; Compose sets a development value, so set your own anywhere else. To send real email, set `SMTP_HOST`, `SMTP_PORT` (587, STARTTLS), `SMTP_USERNAME`, `SMTP_PASSWORD` and `MAIL_FROM`. When the API runs without `SMTP_HOST`, codes are written to its log instead.
 
 ### For development (hot reload)
 
@@ -73,13 +74,13 @@ To run the API outside Docker too, start only Postgres (`docker compose up -d db
 
 ## API
 
-Send `Authorization: Bearer <token>` (from register or login) to include your collection. Catalogue routes also work signed out.
+Send `Authorization: Bearer <token>` (from `/auth/verify`) to include your collection. Catalogue routes also work signed out.
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | GET | `/healthz` | | Liveness and database check |
-| POST | `/api/v1/auth/register` | | Create an account: `{"email", "password"}` → token |
-| POST | `/api/v1/auth/login` | | Sign in → token (rate limited per IP) |
+| POST | `/api/v1/auth/code` | | Email a 6-digit sign-in code: `{"email"}` (one per minute per address) |
+| POST | `/api/v1/auth/verify` | | `{"email", "code"}` → token; creates the account on first sign-in. Codes last 10 minutes and allow 5 guesses |
 | GET | `/api/v1/me` | required | The signed-in user |
 | GET | `/api/v1/sets` | optional | All imported sets, with your progress |
 | GET | `/api/v1/sets/{setID}` | optional | One set |
@@ -98,7 +99,7 @@ sqlc generate                       # after editing internal/db/queries or migra
 
 ## Roadmap
 
-- [x] User accounts (JWT auth, bcrypt password hashing)
+- [x] Passwordless accounts (emailed one-time codes, JWT auth)
 - [x] Mark cards as owned and track completion per set
 - [x] Price tracking for missing cards
 - [ ] Price history and alerts for wishlisted cards

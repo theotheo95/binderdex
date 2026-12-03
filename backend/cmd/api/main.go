@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -24,6 +25,7 @@ import (
 	"github.com/theotheo95/binderdex/internal/catalog"
 	"github.com/theotheo95/binderdex/internal/db"
 	"github.com/theotheo95/binderdex/internal/httpapi"
+	"github.com/theotheo95/binderdex/internal/mail"
 	"github.com/theotheo95/binderdex/internal/store"
 	"github.com/theotheo95/binderdex/internal/tcgdex"
 )
@@ -55,11 +57,19 @@ func run(logger *slog.Logger, args []string) error {
 		return runSync(ctx, catalog.NewSyncer(pool, tcgdex.NewClient(os.Getenv("TCGDEX_URL")), logger), args[1:])
 	}
 
-	tokens, err := auth.NewTokens(tokenSecret(logger), 7*24*time.Hour)
+	secret := tokenSecret(logger)
+	tokens, err := auth.NewTokens(secret, 7*24*time.Hour)
 	if err != nil {
 		return err
 	}
-	api := httpapi.New(store.New(pool), tokens, pool.Ping, logger)
+	api := httpapi.New(httpapi.Deps{
+		Store:  store.New(pool),
+		Tokens: tokens,
+		Codes:  auth.NewCodes(secret),
+		Mail:   mailer(logger),
+		Ping:   pool.Ping,
+		Logger: logger,
+	})
 	origins := strings.Split(env("CORS_ORIGINS", "http://localhost:5173"), ",")
 	srv := &http.Server{
 		Addr:              ":" + env("PORT", "8080"),
@@ -106,8 +116,25 @@ func runSync(ctx context.Context, syncer *catalog.Syncer, args []string) error {
 	return nil
 }
 
-// tokenSecret reads JWT_SECRET. Without one, it makes a random secret so
-// local runs work, at the cost of signing everyone out on restart.
+// mailer sends through SMTP_HOST when set; otherwise emails (sign-in codes
+// included) go to the log, which is only fit for local development.
+func mailer(logger *slog.Logger) mail.Sender {
+	host := os.Getenv("SMTP_HOST")
+	if host == "" {
+		logger.Warn("SMTP_HOST not set; sign-in codes will be written to the log instead of emailed")
+		return mail.Log{Logger: logger}
+	}
+	return mail.SMTP{
+		Addr:     net.JoinHostPort(host, env("SMTP_PORT", "587")),
+		Username: os.Getenv("SMTP_USERNAME"),
+		Password: os.Getenv("SMTP_PASSWORD"),
+		From:     env("MAIL_FROM", "BinderDex <no-reply@binderdex.local>"),
+	}
+}
+
+// tokenSecret reads JWT_SECRET (it also keys sign-in codes). Without one,
+// it makes a random secret so local runs work, at the cost of signing
+// everyone out on restart.
 func tokenSecret(logger *slog.Logger) []byte {
 	if s := os.Getenv("JWT_SECRET"); s != "" {
 		return []byte(s)

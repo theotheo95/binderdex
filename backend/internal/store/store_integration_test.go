@@ -95,11 +95,7 @@ func TestCollectionQueriesIntegration(t *testing.T) {
 
 func createUser(t *testing.T, q *store.Queries, email string) pgtype.UUID {
 	t.Helper()
-	ctx := context.Background()
-	if u, err := q.GetUserByEmail(ctx, email); err == nil {
-		return u.ID // left over from an earlier run against the same database
-	}
-	u, err := q.CreateUser(ctx, store.CreateUserParams{Email: email, PasswordHash: "x"})
+	u, err := q.UpsertUser(context.Background(), email) // may be left from an earlier run
 	if err != nil {
 		t.Fatal(err)
 	}

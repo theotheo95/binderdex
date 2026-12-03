@@ -11,24 +11,37 @@ import (
 
 var testSecret = []byte(strings.Repeat("s", 32))
 
-func TestPasswordRoundTrip(t *testing.T) {
-	hash, err := HashPassword("correct horse")
-	if err != nil {
-		t.Fatal(err)
+func TestNewCode(t *testing.T) {
+	seen := map[string]bool{}
+	for range 200 {
+		code, err := NewCode()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(code) != CodeDigits || strings.Trim(code, "0123456789") != "" {
+			t.Fatalf("code %q is not %d digits", code, CodeDigits)
+		}
+		seen[code] = true
 	}
-	if err := CheckPassword(hash, "correct horse"); err != nil {
-		t.Errorf("correct password rejected: %v", err)
-	}
-	if err := CheckPassword(hash, "wrong horse"); !errors.Is(err, ErrInvalidPassword) {
-		t.Errorf("wrong password: err = %v, want ErrInvalidPassword", err)
+	if len(seen) < 190 {
+		t.Errorf("only %d distinct codes in 200", len(seen))
 	}
 }
 
-func TestHashPasswordLength(t *testing.T) {
-	for _, pw := range []string{"short", strings.Repeat("x", 73)} {
-		if _, err := HashPassword(pw); !errors.Is(err, ErrWeakPassword) {
-			t.Errorf("HashPassword(len %d) err = %v, want ErrWeakPassword", len(pw), err)
-		}
+func TestCodes(t *testing.T) {
+	codes := NewCodes(testSecret)
+	hash := codes.Hash("ash@example.com", "012345")
+	if !codes.Check("ash@example.com", "012345", hash) {
+		t.Error("right code rejected")
+	}
+	if codes.Check("ash@example.com", "012346", hash) {
+		t.Error("wrong code accepted")
+	}
+	if codes.Check("misty@example.com", "012345", hash) {
+		t.Error("code accepted for another email")
+	}
+	if NewCodes([]byte(strings.Repeat("t", 32))).Check("ash@example.com", "012345", hash) {
+		t.Error("code accepted under another secret")
 	}
 }
 

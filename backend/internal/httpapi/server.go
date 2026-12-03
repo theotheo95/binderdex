@@ -17,6 +17,7 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/theotheo95/binderdex/internal/auth"
+	"github.com/theotheo95/binderdex/internal/mail"
 	"github.com/theotheo95/binderdex/internal/store"
 )
 
@@ -26,9 +27,11 @@ type Querier interface {
 	GetSet(ctx context.Context, id string) (store.Set, error)
 	ListSetVariants(ctx context.Context, arg store.ListSetVariantsParams) ([]store.ListSetVariantsRow, error)
 
-	CreateUser(ctx context.Context, arg store.CreateUserParams) (store.CreateUserRow, error)
-	GetUserByEmail(ctx context.Context, email string) (store.User, error)
-	GetUserByID(ctx context.Context, id pgtype.UUID) (store.GetUserByIDRow, error)
+	UpsertUser(ctx context.Context, email string) (store.User, error)
+	GetUserByID(ctx context.Context, id pgtype.UUID) (store.User, error)
+	SaveLoginCode(ctx context.Context, arg store.SaveLoginCodeParams) (string, error)
+	UseLoginCodeAttempt(ctx context.Context, arg store.UseLoginCodeAttemptParams) ([]byte, error)
+	DeleteLoginCode(ctx context.Context, email string) error
 
 	UpsertCollectionItem(ctx context.Context, arg store.UpsertCollectionItemParams) (store.UpsertCollectionItemRow, error)
 	DeleteCollectionItem(ctx context.Context, arg store.DeleteCollectionItemParams) error
@@ -38,18 +41,32 @@ type Querier interface {
 type Server struct {
 	q      Querier
 	tokens *auth.Tokens
+	codes  *auth.Codes
+	mail   mail.Sender
 	logger *slog.Logger
 	ping   func(context.Context) error
-	// Login and registration attempts per client IP.
+	// Code requests and guesses per client IP.
 	authLimiter *ipRateLimiter
 }
 
-func New(q Querier, tokens *auth.Tokens, ping func(context.Context) error, logger *slog.Logger) *Server {
+// Deps are the Server's collaborators.
+type Deps struct {
+	Store  Querier
+	Tokens *auth.Tokens
+	Codes  *auth.Codes
+	Mail   mail.Sender
+	Ping   func(context.Context) error
+	Logger *slog.Logger
+}
+
+func New(d Deps) *Server {
 	return &Server{
-		q:           q,
-		tokens:      tokens,
-		ping:        ping,
-		logger:      logger,
+		q:           d.Store,
+		tokens:      d.Tokens,
+		codes:       d.Codes,
+		mail:        d.Mail,
+		ping:        d.Ping,
+		logger:      d.Logger,
 		authLimiter: newIPRateLimiter(10, time.Minute),
 	}
 }
@@ -68,8 +85,8 @@ func (s *Server) Routes(allowedOrigins []string) http.Handler {
 	r.Route("/api/v1", func(r chi.Router) {
 		r.Group(func(r chi.Router) {
 			r.Use(s.authLimiter.Middleware)
-			r.Post("/auth/register", s.register)
-			r.Post("/auth/login", s.login)
+			r.Post("/auth/code", s.requestCode)
+			r.Post("/auth/verify", s.verifyCode)
 		})
 
 		// Catalogue routes work signed out, and add collection data when signed in.

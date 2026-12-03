@@ -117,8 +117,12 @@ export const fetchLayout = (setId: string, pocket: number, currency: Currency) =
     `/api/v1/sets/${encodeURIComponent(setId)}/layout?pocket=${pocket}&currency=${currency.toLowerCase()}`,
   )
 
-export const signIn = (mode: 'login' | 'register', email: string, password: string) =>
-  request(`/api/v1/auth/${mode}`, { method: 'POST', body: JSON.stringify({ email, password }) }).then(
+/** Emails a one-time sign-in code. New addresses get an account when they verify. */
+export const requestCode = (email: string) =>
+  request('/api/v1/auth/code', { method: 'POST', body: JSON.stringify({ email }) }).then(() => undefined)
+
+export const verifyCode = (email: string, code: string) =>
+  request('/api/v1/auth/verify', { method: 'POST', body: JSON.stringify({ email, code }) }).then(
     (r) => r.json() as Promise<Session>,
   )
 

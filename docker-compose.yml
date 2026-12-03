@@ -25,11 +25,27 @@ services:
       JWT_SECRET: ${JWT_SECRET:-local-dev-only-secret-change-me-0123456789}
       # Only needed for the Vite dev server; the web service proxies /api itself.
       CORS_ORIGINS: http://localhost:5173
+      # Sign-in codes go to Mailpit locally; read them at http://localhost:8025.
+      # Point these at a real SMTP provider (port 587, STARTTLS) to send email.
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-BinderDex <no-reply@binderdex.local>}
     ports:
       - "8080:8080"
     depends_on:
       db:
         condition: service_healthy
+      mailpit:
+        condition: service_started
+    restart: unless-stopped
+
+  # Catches every email the api sends; nothing leaves your machine.
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "8025:8025"
     restart: unless-stopped
 
   web:

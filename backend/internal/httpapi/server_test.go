@@ -5,18 +5,20 @@ import (
 	"context"
 	"encoding/csv"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/theotheo95/binderdex/internal/auth"
@@ -29,11 +31,18 @@ type fakeStore struct {
 	mu         sync.Mutex
 	variants   []store.ListSetVariantsRow
 	users      map[string]store.User // by email
+	codes      map[string]*fakeCode  // by email
 	collection map[string]store.UpsertCollectionItemRow
 }
 
+type fakeCode struct {
+	hash             []byte
+	attempts         int16
+	expires, created time.Time
+}
+
 func newFakeStore(n int) *fakeStore {
-	f := &fakeStore{users: map[string]store.User{}, collection: map[string]store.UpsertCollectionItemRow{}}
+	f := &fakeStore{users: map[string]store.User{}, codes: map[string]*fakeCode{}, collection: map[string]store.UpsertCollectionItemRow{}}
 	for i := range n {
 		f.variants = append(f.variants, store.ListSetVariantsRow{
 			VariantID:        int64(i + 1),
@@ -77,35 +86,51 @@ func (f *fakeStore) ListSetVariants(_ context.Context, arg store.ListSetVariants
 	}
 	return rows, nil
 }
-func (f *fakeStore) CreateUser(_ context.Context, arg store.CreateUserParams) (store.CreateUserRow, error) {
+func (f *fakeStore) UpsertUser(_ context.Context, email string) (store.User, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	if _, ok := f.users[arg.Email]; ok {
-		return store.CreateUserRow{}, &pgconn.PgError{Code: "23505"}
+	if u, ok := f.users[email]; ok {
+		return u, nil
 	}
 	var id pgtype.UUID
 	_ = id.Scan(fmt.Sprintf("00000000-0000-0000-0000-%012d", len(f.users)+1))
-	f.users[arg.Email] = store.User{ID: id, Email: arg.Email, PasswordHash: arg.PasswordHash}
-	return store.CreateUserRow{ID: id, Email: arg.Email}, nil
+	f.users[email] = store.User{ID: id, Email: email}
+	return f.users[email], nil
 }
-func (f *fakeStore) GetUserByEmail(_ context.Context, email string) (store.User, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	u, ok := f.users[email]
-	if !ok {
-		return store.User{}, pgx.ErrNoRows
-	}
-	return u, nil
-}
-func (f *fakeStore) GetUserByID(_ context.Context, id pgtype.UUID) (store.GetUserByIDRow, error) {
+func (f *fakeStore) GetUserByID(_ context.Context, id pgtype.UUID) (store.User, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	for _, u := range f.users {
 		if u.ID == id {
-			return store.GetUserByIDRow{ID: u.ID, Email: u.Email}, nil
+			return u, nil
 		}
 	}
-	return store.GetUserByIDRow{}, pgx.ErrNoRows
+	return store.User{}, pgx.ErrNoRows
+}
+func (f *fakeStore) SaveLoginCode(_ context.Context, arg store.SaveLoginCodeParams) (string, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if c, ok := f.codes[arg.Email]; ok && time.Since(c.created) < time.Minute {
+		return "", pgx.ErrNoRows
+	}
+	f.codes[arg.Email] = &fakeCode{hash: arg.CodeHash, expires: arg.ExpiresAt.Time, created: time.Now()}
+	return arg.Email, nil
+}
+func (f *fakeStore) UseLoginCodeAttempt(_ context.Context, arg store.UseLoginCodeAttemptParams) ([]byte, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	c, ok := f.codes[arg.Email]
+	if !ok || time.Now().After(c.expires) || c.attempts >= arg.MaxAttempts {
+		return nil, pgx.ErrNoRows
+	}
+	c.attempts++
+	return c.hash, nil
+}
+func (f *fakeStore) DeleteLoginCode(_ context.Context, email string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	delete(f.codes, email)
+	return nil
 }
 func (f *fakeStore) UpsertCollectionItem(_ context.Context, arg store.UpsertCollectionItemParams) (store.UpsertCollectionItemRow, error) {
 	f.mu.Lock()
@@ -124,17 +149,56 @@ func (f *fakeStore) VariantExists(_ context.Context, id int64) (bool, error) {
 	return id >= 1 && id <= int64(len(f.variants)), nil
 }
 
-var testTokens, _ = auth.NewTokens([]byte(strings.Repeat("k", 32)), time.Hour)
+var testSecret = []byte(strings.Repeat("k", 32))
+var testTokens, _ = auth.NewTokens(testSecret, time.Hour)
 
-func newTestServer(q Querier) http.Handler {
-	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
-	ping := func(context.Context) error { return nil }
-	s := New(q, testTokens, ping, logger)
-	// Same 10-attempt budget, but refilling over an hour instead of a minute,
-	// so slow runs (bcrypt under -race) can't refill it mid-test.
-	s.authLimiter = newIPRateLimiter(10, time.Hour)
-	return s.Routes([]string{"*"})
+// fakeMail keeps the last code emailed to each address.
+type fakeMail struct {
+	mu    sync.Mutex
+	codes map[string]string
+	fail  bool
 }
+
+var codeInSubject = regexp.MustCompile(`\d{6}$`)
+
+func (m *fakeMail) Send(_ context.Context, to, subject, _ string) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.fail {
+		return errors.New("smtp: connection refused")
+	}
+	m.codes[to] = codeInSubject.FindString(subject)
+	return nil
+}
+
+func (m *fakeMail) code(to string) string {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.codes[to]
+}
+
+type testEnv struct {
+	h    http.Handler
+	mail *fakeMail
+}
+
+func newTestEnv(q Querier) testEnv {
+	m := &fakeMail{codes: map[string]string{}}
+	s := New(Deps{
+		Store:  q,
+		Tokens: testTokens,
+		Codes:  auth.NewCodes(testSecret),
+		Mail:   m,
+		Ping:   func(context.Context) error { return nil },
+		Logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
+	})
+	// Same 10-request budget, but refilling over an hour instead of a
+	// minute, so slow runs (-race) can't refill it mid-test.
+	s.authLimiter = newIPRateLimiter(10, time.Hour)
+	return testEnv{h: s.Routes([]string{"*"}), mail: m}
+}
+
+func newTestServer(q Querier) http.Handler { return newTestEnv(q).h }
 
 // do sends a request and decodes a JSON response into out (if non-nil).
 func do(t *testing.T, h http.Handler, method, path, token string, body, out any) *httptest.ResponseRecorder {
@@ -158,12 +222,17 @@ func do(t *testing.T, h http.Handler, method, path, token string, body, out any)
 	return rec
 }
 
-func register(t *testing.T, h http.Handler, email string) string {
+// signIn runs the emailed-code flow and returns a session token.
+func signIn(t *testing.T, env testEnv, email string) string {
 	t.Helper()
+	if rec := do(t, env.h, "POST", "/api/v1/auth/code", "", codeRequest{email}, nil); rec.Code != http.StatusNoContent {
+		t.Fatalf("request code: status %d, body %s", rec.Code, rec.Body)
+	}
+	normalized := strings.ToLower(email)
 	var s sessionResponse
-	rec := do(t, h, "POST", "/api/v1/auth/register", "", credentials{Email: email, Password: "pikachu-123"}, &s)
-	if rec.Code != http.StatusCreated {
-		t.Fatalf("register: status %d, body %s", rec.Code, rec.Body)
+	rec := do(t, env.h, "POST", "/api/v1/auth/verify", "", codeVerification{email, env.mail.code(normalized)}, &s)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("verify: status %d, body %s", rec.Code, rec.Body)
 	}
 	return s.Token
 }
@@ -241,8 +310,9 @@ func TestSetLayoutErrors(t *testing.T) {
 }
 
 func TestCollectionFlow(t *testing.T) {
-	h := newTestServer(newFakeStore(3))
-	token := register(t, h, "Ash@Example.com")
+	env := newTestEnv(newFakeStore(3))
+	h := env.h
+	token := signIn(t, env, "Ash@Example.com")
 
 	var me userResponse
 	if rec := do(t, h, "GET", "/api/v1/me", token, nil, &me); rec.Code != http.StatusOK || me.Email != "ash@example.com" {
@@ -263,7 +333,7 @@ func TestCollectionFlow(t *testing.T) {
 	}
 
 	// Another user sees none of it.
-	other := register(t, h, "misty@example.com")
+	other := signIn(t, env, "misty@example.com")
 	do(t, h, "GET", "/api/v1/sets/sv08/layout", other, nil, &layout)
 	if layout.Owned != 0 || layout.Wishlist != 0 {
 		t.Errorf("other user sees owned=%d wishlist=%d, want 0, 0", layout.Owned, layout.Wishlist)
@@ -288,8 +358,9 @@ func TestCollectionFlow(t *testing.T) {
 }
 
 func TestCollectionValidation(t *testing.T) {
-	h := newTestServer(newFakeStore(1))
-	token := register(t, h, "brock@example.com")
+	env := newTestEnv(newFakeStore(1))
+	h := env.h
+	token := signIn(t, env, "brock@example.com")
 	tests := []struct {
 		name  string
 		token string
@@ -315,8 +386,9 @@ func TestCollectionValidation(t *testing.T) {
 }
 
 func TestBadRequestMessages(t *testing.T) {
-	h := newTestServer(newFakeStore(1))
-	token := register(t, h, "erika@example.com")
+	env := newTestEnv(newFakeStore(1))
+	h := env.h
+	token := signIn(t, env, "erika@example.com")
 	send := func(body string) string {
 		req := httptest.NewRequest("PUT", "/api/v1/collection/1", strings.NewReader(body))
 		req.Header.Set("Authorization", "Bearer "+token)
@@ -346,37 +418,97 @@ func TestOptionalAuthRejectsBadToken(t *testing.T) {
 	}
 }
 
-func TestAuth(t *testing.T) {
-	h := newTestServer(newFakeStore(1))
-	register(t, h, "gary@example.com")
+func TestSignInWithCode(t *testing.T) {
+	f := newFakeStore(1)
+	env := newTestEnv(f)
+	token := signIn(t, env, "Gary@Example.com")
 
-	tests := []struct {
-		name, path string
-		body       credentials
-		want       int
-	}{
-		{"duplicate email", "/api/v1/auth/register", credentials{"GARY@example.com", "another-pass"}, http.StatusConflict},
-		{"invalid email", "/api/v1/auth/register", credentials{"not-an-email", "long-enough"}, http.StatusBadRequest},
-		{"display-name email", "/api/v1/auth/register", credentials{"Gary <g@example.com>", "long-enough"}, http.StatusBadRequest},
-		{"short password", "/api/v1/auth/register", credentials{"new@example.com", "short"}, http.StatusBadRequest},
-		{"login ok", "/api/v1/auth/login", credentials{"Gary@Example.com", "pikachu-123"}, http.StatusOK},
-		{"wrong password", "/api/v1/auth/login", credentials{"gary@example.com", "wrong-pass"}, http.StatusUnauthorized},
-		{"unknown email", "/api/v1/auth/login", credentials{"nobody@example.com", "pikachu-123"}, http.StatusUnauthorized},
+	var me userResponse
+	if rec := do(t, env.h, "GET", "/api/v1/me", token, nil, &me); rec.Code != http.StatusOK || me.Email != "gary@example.com" {
+		t.Fatalf("me: status %d, email %q", rec.Code, me.Email)
 	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			if rec := do(t, h, "POST", tt.path, "", tt.body, nil); rec.Code != tt.want {
-				t.Errorf("status = %d, want %d (body %s)", rec.Code, tt.want, rec.Body)
-			}
-		})
+	// The code is single-use.
+	rec := do(t, env.h, "POST", "/api/v1/auth/verify", "", codeVerification{"gary@example.com", env.mail.code("gary@example.com")}, nil)
+	if rec.Code != http.StatusUnauthorized {
+		t.Errorf("reused code: status = %d, want 401", rec.Code)
 	}
+	// Signing in again (after the cooldown) finds the same account.
+	f.codes = map[string]*fakeCode{}
+	again := signIn(t, env, "gary@example.com")
+	var me2 userResponse
+	do(t, env.h, "GET", "/api/v1/me", again, nil, &me2)
+	if me2.ID != me.ID {
+		t.Errorf("second sign-in made a new account: %s vs %s", me2.ID, me.ID)
+	}
+}
+
+func TestRequestCodeErrors(t *testing.T) {
+	env := newTestEnv(newFakeStore(1))
+	for _, email := range []string{"not-an-email", "Gary <g@example.com>"} {
+		if rec := do(t, env.h, "POST", "/api/v1/auth/code", "", codeRequest{email}, nil); rec.Code != http.StatusBadRequest {
+			t.Errorf("%q: status = %d, want 400", email, rec.Code)
+		}
+	}
+	do(t, env.h, "POST", "/api/v1/auth/code", "", codeRequest{"ash@example.com"}, nil)
+	if rec := do(t, env.h, "POST", "/api/v1/auth/code", "", codeRequest{"ash@example.com"}, nil); rec.Code != http.StatusTooManyRequests {
+		t.Errorf("second request within a minute: status = %d, want 429", rec.Code)
+	}
+
+	env.mail.fail = true
+	if rec := do(t, env.h, "POST", "/api/v1/auth/code", "", codeRequest{"misty@example.com"}, nil); rec.Code != http.StatusServiceUnavailable {
+		t.Errorf("mail down: status = %d, want 503", rec.Code)
+	}
+	env.mail.fail = false
+	// A failed send doesn't leave the address in its cooldown.
+	if rec := do(t, env.h, "POST", "/api/v1/auth/code", "", codeRequest{"misty@example.com"}, nil); rec.Code != http.StatusNoContent {
+		t.Errorf("retry after mail failure: status = %d, want 204", rec.Code)
+	}
+}
+
+func TestVerifyCodeErrors(t *testing.T) {
+	env := newTestEnv(newFakeStore(1))
+	verify := func(email, code string) int {
+		return do(t, env.h, "POST", "/api/v1/auth/verify", "", codeVerification{email, code}, nil).Code
+	}
+	if got := verify("brock@example.com", "123456"); got != http.StatusUnauthorized {
+		t.Errorf("no code sent: status = %d, want 401", got)
+	}
+	if got := verify("brock@example.com", "12ab56"); got != http.StatusBadRequest {
+		t.Errorf("malformed code: status = %d, want 400", got)
+	}
+
+	do(t, env.h, "POST", "/api/v1/auth/code", "", codeRequest{"brock@example.com"}, nil)
+	right := env.mail.code("brock@example.com")
+	wrong := fmt.Sprintf("%06d", (mustAtoi(t, right)+1)%1_000_000)
+	if got := verify("misty@example.com", right); got != http.StatusUnauthorized {
+		t.Errorf("code used for another email: status = %d, want 401", got)
+	}
+	for i := range maxCodeAttempts {
+		if got := verify("brock@example.com", wrong); got != http.StatusUnauthorized {
+			t.Fatalf("wrong guess %d: status = %d, want 401", i+1, got)
+		}
+	}
+	// Out of guesses: even the right code no longer works.
+	rec := do(t, env.h, "POST", "/api/v1/auth/verify", "", codeVerification{"brock@example.com", right}, nil)
+	if rec.Code != http.StatusUnauthorized || !strings.Contains(rec.Body.String(), "Ask for a new one") {
+		t.Errorf("right code after %d wrong guesses: status %d, body %s", maxCodeAttempts, rec.Code, rec.Body)
+	}
+}
+
+func mustAtoi(t *testing.T, s string) int {
+	t.Helper()
+	n, err := strconv.Atoi(s)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return n
 }
 
 func TestAuthRateLimit(t *testing.T) {
 	h := newTestServer(newFakeStore(1))
 	var last int
 	for range 11 {
-		last = do(t, h, "POST", "/api/v1/auth/login", "", credentials{"x@example.com", "whatever-1"}, nil).Code
+		last = do(t, h, "POST", "/api/v1/auth/verify", "", codeVerification{"x@example.com", "123456"}, nil).Code
 	}
 	if last != http.StatusTooManyRequests {
 		t.Errorf("11th attempt: status = %d, want 429", last)

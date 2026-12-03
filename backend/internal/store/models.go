@@ -45,6 +45,14 @@ type CollectionItem struct {
 	UpdatedAt pgtype.Timestamptz `json:"updatedAt"`
 }
 
+type LoginCode struct {
+	Email     string             `json:"email"`
+	CodeHash  []byte             `json:"codeHash"`
+	Attempts  int16              `json:"attempts"`
+	ExpiresAt pgtype.Timestamptz `json:"expiresAt"`
+	CreatedAt pgtype.Timestamptz `json:"createdAt"`
+}
+
 type Set struct {
 	ID           string             `json:"id"`
 	Name         string             `json:"name"`
@@ -58,8 +66,7 @@ type Set struct {
 }
 
 type User struct {
-	ID           pgtype.UUID        `json:"id"`
-	Email        string             `json:"email"`
-	PasswordHash string             `json:"passwordHash"`
-	CreatedAt    pgtype.Timestamptz `json:"createdAt"`
+	ID        pgtype.UUID        `json:"id"`
+	Email     string             `json:"email"`
+	CreatedAt pgtype.Timestamptz `json:"createdAt"`
 }

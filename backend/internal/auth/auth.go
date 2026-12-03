@@ -1,53 +1,14 @@
-// Package auth handles password hashing and access tokens.
+// Package auth handles one-time sign-in codes and access tokens.
 package auth
 
 import (
 	"errors"
-	"fmt"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"golang.org/x/crypto/bcrypt"
 )
 
-const (
-	MinPasswordLength = 8
-	// bcrypt ignores everything past 72 bytes, so refuse longer passwords
-	// rather than silently truncating them.
-	MaxPasswordLength = 72
-)
-
-var (
-	ErrInvalidToken    = errors.New("invalid or expired token")
-	ErrWeakPassword    = fmt.Errorf("password must be %d-%d characters", MinPasswordLength, MaxPasswordLength)
-	ErrInvalidPassword = errors.New("invalid email or password")
-)
-
-// HashPassword returns a bcrypt hash of password.
-func HashPassword(password string) (string, error) {
-	if len(password) < MinPasswordLength || len(password) > MaxPasswordLength {
-		return "", ErrWeakPassword
-	}
-	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
-	return string(hash), err
-}
-
-// CheckPassword reports whether password matches hash.
-func CheckPassword(hash, password string) error {
-	if err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(password)); err != nil {
-		return ErrInvalidPassword
-	}
-	return nil
-}
-
-// dummyHash lets Login spend the same time on unknown emails as on wrong
-// passwords, so response times don't reveal which emails are registered.
-var dummyHash, _ = bcrypt.GenerateFromPassword([]byte("binderdex-timing-equaliser"), bcrypt.DefaultCost)
-
-// SpendCheckTime runs a password check that always fails.
-func SpendCheckTime(password string) {
-	_ = bcrypt.CompareHashAndPassword(dummyHash, []byte(password))
-}
+var ErrInvalidToken = errors.New("invalid or expired token")
 
 // Tokens issues and verifies signed (HS256) access tokens.
 type Tokens struct {

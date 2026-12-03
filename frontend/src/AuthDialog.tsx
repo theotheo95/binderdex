@@ -1,26 +1,33 @@
 import { useMutation } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
-import { signIn, type Session } from './api'
+import { requestCode, verifyCode, type Session } from './api'
 
 type Props = { onClose: () => void; onSignedIn: (s: Session) => void }
 
+/** Passwordless sign-in: email → 6-digit code. The first sign-in creates the account. */
 export default function AuthDialog({ onClose, onSignedIn }: Props) {
-  const [mode, setMode] = useState<'login' | 'register'>('login')
+  const [step, setStep] = useState<'email' | 'code'>('email')
   const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const [code, setCode] = useState('')
+  const [resent, setResent] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
     dialog.current?.showModal()
   }, [])
 
-  const mutation = useMutation({
-    mutationFn: () => signIn(mode, email, password),
+  const send = useMutation({
+    mutationFn: () => requestCode(email),
+    onSuccess: () => setStep('code'),
+  })
+  const verify = useMutation({
+    mutationFn: () => verifyCode(email, code),
     onSuccess: (s) => {
       onSignedIn(s)
       onClose()
     },
   })
+  const error = step === 'email' ? send.error : (verify.error ?? send.error)
 
   return (
     <dialog
@@ -31,67 +38,112 @@ export default function AuthDialog({ onClose, onSignedIn }: Props) {
       <form
         onSubmit={(e) => {
           e.preventDefault()
-          mutation.mutate()
+          if (step === 'email') send.mutate()
+          else verify.mutate()
         }}
         className="flex flex-col gap-4"
       >
-        <h2 className="text-lg font-semibold">{mode === 'login' ? 'Sign in' : 'Create an account'}</h2>
-        <p className="text-sm text-slate-400">
-          {mode === 'login'
-            ? 'Welcome back. Sign in to see your collection.'
-            : 'Create a free account to track the cards you own and what each set will cost to finish.'}
-        </p>
+        <h2 className="text-lg font-semibold">{step === 'email' ? 'Sign in' : 'Check your email'}</h2>
 
-        <label className="flex flex-col gap-1 text-sm">
-          Email
-          <input
-            type="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="rounded bg-slate-800 px-3 py-2"
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          Password
-          <input
-            type="password"
-            required
-            minLength={8}
-            maxLength={72}
-            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="rounded bg-slate-800 px-3 py-2"
-          />
-          {mode === 'register' && <span className="text-xs text-slate-500">8 to 72 characters.</span>}
-        </label>
+        {step === 'email' ? (
+          <>
+            <p className="text-sm text-slate-400">
+              Enter your email and we'll send you a sign-in code. No password needed. New here? This creates your
+              free account.
+            </p>
+            <label className="flex flex-col gap-1 text-sm">
+              Email
+              <input
+                type="email"
+                required
+                autoFocus
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="rounded bg-slate-800 px-3 py-2"
+              />
+            </label>
+          </>
+        ) : (
+          <>
+            <p className="text-sm text-slate-400">
+              We sent a 6-digit code to <span className="text-slate-200">{email}</span>. It expires in 10 minutes.
+            </p>
+            <label className="flex flex-col gap-1 text-sm">
+              Code
+              <input
+                required
+                autoFocus
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9]{6}"
+                maxLength={6}
+                title="The 6-digit code from the email"
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+                className="rounded bg-slate-800 px-3 py-2 text-center font-mono text-2xl tracking-[0.5em]"
+              />
+            </label>
+          </>
+        )}
 
-        {mutation.isError && (
+        {error && (
           <p role="alert" className="text-sm text-red-400">
-            {mutation.error.message}
+            {error.message}
+          </p>
+        )}
+        {step === 'code' && resent && !error && (
+          <p role="status" className="text-sm text-emerald-400">
+            New code sent.
           </p>
         )}
 
         <button
           type="submit"
-          disabled={mutation.isPending}
+          disabled={send.isPending || verify.isPending}
           className="rounded bg-amber-500 px-4 py-2 font-medium text-slate-950 disabled:opacity-50"
         >
-          {mutation.isPending ? (mode === 'login' ? 'Signing in…' : 'Creating account…') : mode === 'login' ? 'Sign in' : 'Create account'}
+          {step === 'email'
+            ? send.isPending
+              ? 'Sending code…'
+              : 'Email me a code'
+            : verify.isPending
+              ? 'Signing in…'
+              : 'Sign in'}
         </button>
+
         <div className="flex justify-between text-sm">
-          <button
-            type="button"
-            className="text-amber-400 hover:underline"
-            onClick={() => {
-              setMode(mode === 'login' ? 'register' : 'login')
-              mutation.reset()
-            }}
-          >
-            {mode === 'login' ? 'New here? Create an account' : 'Already have an account? Sign in'}
-          </button>
+          {step === 'code' ? (
+            <span className="flex gap-3">
+              <button
+                type="button"
+                className="text-amber-400 hover:underline"
+                onClick={() => {
+                  setStep('email')
+                  setCode('')
+                  setResent(false)
+                  send.reset()
+                  verify.reset()
+                }}
+              >
+                Change email
+              </button>
+              <button
+                type="button"
+                disabled={send.isPending}
+                className="text-amber-400 hover:underline disabled:opacity-50"
+                onClick={() => {
+                  verify.reset()
+                  setResent(false)
+                  send.mutate(undefined, { onSuccess: () => setResent(true) })
+                }}
+              >
+                Send a new code
+              </button>
+            </span>
+          ) : (
+            <span />
+          )}
           <button type="button" className="text-slate-400 hover:underline" onClick={onClose}>
             Cancel
           </button>
