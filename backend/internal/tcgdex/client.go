@@ -57,20 +57,40 @@ type Card struct {
 		FirstEdition bool `json:"firstEdition"`
 		WPromo       bool `json:"wPromo"`
 	} `json:"variants"`
-	Pricing struct {
-		// TCGplayer prices in USD, keyed by finish: "normal", "holofoil",
-		// "reverse-holofoil", "1stEditionHolofoil", ...
-		TCGPlayer map[string]json.RawMessage `json:"tcgplayer"`
-		// Cardmarket prices in EUR: "trend", "avg30", ... for the card, and
-		// the same with a "-holo" suffix for its reverse holo.
-		Cardmarket map[string]json.RawMessage `json:"cardmarket"`
-	} `json:"pricing"`
+	// Every physical printing, including special foils (Poké Ball reverse,
+	// Cosmos holo...) and stamped promos, each with its own prices.
+	VariantsDetailed []Variant `json:"variants_detailed"`
+	Pricing          Pricing   `json:"pricing"`
+}
+
+// Variant is one printing of a card.
+type Variant struct {
+	Type   string   `json:"type"`  // normal, holo, reverse, metal, lenticular...
+	Size   string   `json:"size"`  // standard or jumbo
+	Foil   string   `json:"foil"`  // pokeball, masterball, cosmos, energy...; empty for the plain finish
+	Stamps []string `json:"stamp"` // e.g. player-rewards-program, staff, pre-release
+	// Marketplace product IDs; a special printing with its own IDs has its
+	// own prices, otherwise it shares the plain card's.
+	ThirdParty struct {
+		Cardmarket int `json:"cardmarket"`
+		TCGPlayer  int `json:"tcgplayer"`
+	} `json:"thirdParty"`
+	Pricing Pricing `json:"pricing"`
+}
+
+type Pricing struct {
+	// TCGplayer prices in USD, keyed by finish: "normal", "holofoil",
+	// "reverse-holofoil", "1stEditionHolofoil", ...
+	TCGPlayer map[string]json.RawMessage `json:"tcgplayer"`
+	// Cardmarket prices in EUR: "trend", "avg30", ... for the card, and
+	// the same with a "-holo" suffix for its reverse holo.
+	Cardmarket map[string]json.RawMessage `json:"cardmarket"`
 }
 
 // CardmarketPriceCents returns a Cardmarket price field (e.g. "trend" or
 // "trend-holo") in euro cents. Zero means "no price" on Cardmarket.
-func (c Card) CardmarketPriceCents(field string) (int32, bool) {
-	raw, ok := c.Pricing.Cardmarket[field]
+func (p Pricing) CardmarketPriceCents(field string) (int32, bool) {
+	raw, ok := p.Cardmarket[field]
 	if !ok {
 		return 0, false
 	}
@@ -86,16 +106,24 @@ type tcgplayerPrice struct {
 }
 
 // MarketPriceCents returns the TCGplayer market price for a finish, in cents.
-func (c Card) MarketPriceCents(finish string) (int32, bool) {
-	raw, ok := c.Pricing.TCGPlayer[finish]
+func (p Pricing) MarketPriceCents(finish string) (int32, bool) {
+	raw, ok := p.TCGPlayer[finish]
 	if !ok {
 		return 0, false
 	}
-	var p tcgplayerPrice
-	if err := json.Unmarshal(raw, &p); err != nil || p.MarketPrice == nil {
+	var tp tcgplayerPrice
+	if err := json.Unmarshal(raw, &tp); err != nil || tp.MarketPrice == nil {
 		return 0, false
 	}
-	return int32(*p.MarketPrice*100 + 0.5), true
+	return int32(*tp.MarketPrice*100 + 0.5), true
+}
+
+// Shorthands for the card-level prices.
+func (c Card) CardmarketPriceCents(field string) (int32, bool) {
+	return c.Pricing.CardmarketPriceCents(field)
+}
+func (c Card) MarketPriceCents(finish string) (int32, bool) {
+	return c.Pricing.MarketPriceCents(finish)
 }
 
 type Series struct {

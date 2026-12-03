@@ -101,7 +101,8 @@ func TestPricesFor(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			usd, eur, rejected := pricesFor(card(t, tt.pricing), tt.variant, tt.printings)
+			p := printing{key: tt.variant, v: tcgdex.Variant{Type: tt.variant}}
+			usd, eur, rejected := pricesFor(card(t, tt.pricing), p, len(tt.printings) == 1)
 			if usd.Int32 != tt.usd || usd.Valid != (tt.usd != 0) {
 				t.Errorf("usd = %+v, want %d", usd, tt.usd)
 			}

@@ -22,6 +22,45 @@ func (q *Queries) DeleteEmptySet(ctx context.Context, id string) error {
 	return err
 }
 
+const deleteStaleVariants = `-- name: DeleteStaleVariants :many
+WITH stale AS (
+    SELECT v.id, v.variant,
+           EXISTS (SELECT 1 FROM collection_items ci WHERE ci.variant_id = v.id) AS collected
+    FROM card_variants v
+    WHERE v.card_id = $1 AND NOT (v.variant = ANY ($2::text[]))
+), deleted AS (
+    DELETE FROM card_variants v USING stale s WHERE v.id = s.id AND NOT s.collected
+)
+SELECT variant FROM stale WHERE collected
+`
+
+type DeleteStaleVariantsParams struct {
+	CardID string   `json:"cardId"`
+	Keep   []string `json:"keep"`
+}
+
+// Removes a card's printings that TCGdex no longer lists, unless someone
+// has tracked them (those are kept, and returned so the sync can log them).
+func (q *Queries) DeleteStaleVariants(ctx context.Context, arg DeleteStaleVariantsParams) ([]string, error) {
+	rows, err := q.db.Query(ctx, deleteStaleVariants, arg.CardID, arg.Keep)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var variant string
+		if err := rows.Scan(&variant); err != nil {
+			return nil, err
+		}
+		items = append(items, variant)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getSet = `-- name: GetSet :one
 SELECT id, name, series, release_date, printed_total, total, logo_url, symbol_url, synced_at FROM sets WHERE id = $1
 `

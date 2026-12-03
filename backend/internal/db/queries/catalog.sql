@@ -43,6 +43,19 @@ ON CONFLICT (id) DO UPDATE SET
 DELETE FROM sets s
 WHERE s.id = $1 AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.set_id = s.id);
 
+-- name: DeleteStaleVariants :many
+-- Removes a card's printings that TCGdex no longer lists, unless someone
+-- has tracked them (those are kept, and returned so the sync can log them).
+WITH stale AS (
+    SELECT v.id, v.variant,
+           EXISTS (SELECT 1 FROM collection_items ci WHERE ci.variant_id = v.id) AS collected
+    FROM card_variants v
+    WHERE v.card_id = @card_id AND NOT (v.variant = ANY (@keep::text[]))
+), deleted AS (
+    DELETE FROM card_variants v USING stale s WHERE v.id = s.id AND NOT s.collected
+)
+SELECT variant FROM stale WHERE collected;
+
 -- name: UpsertCardVariant :exec
 -- market_price_cents: TCGplayer, US cents. cardmarket_price_cents: Cardmarket, euro cents.
 INSERT INTO card_variants (card_id, variant, sort_order, market_price_cents, cardmarket_price_cents, price_updated_at)

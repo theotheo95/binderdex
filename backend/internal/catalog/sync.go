@@ -19,11 +19,6 @@ import (
 	"github.com/theotheo95/binderdex/internal/tcgdex"
 )
 
-// Binder order of printings for the same card number.
-var variantOrder = map[string]int16{
-	"normal": 1, "holo": 2, "reverse": 3, "firstEdition": 4, "pokeball": 5, "masterball": 6, "promo": 7,
-}
-
 // subset is a TCGdex set that was printed as part of another set, like a
 // "Classic Collection" inside a celebration set. Its cards go in the
 // parent's binder, after the main set, numbered with prefix (e.g. "CC01")
@@ -92,9 +87,10 @@ func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 		return err
 	}
 
-	var rejected []string // printings whose Cardmarket price failed the cross-check
+	var rejected []string  // printings whose Cardmarket price failed the cross-check
+	var keptStale []string // printings TCGdex dropped that someone still tracks
 	err = pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
-		rejected = nil
+		rejected, keptStale = nil, nil
 		q := store.New(tx)
 		if err := q.UpsertSet(ctx, store.UpsertSetParams{
 			ID:           target.ID,
@@ -127,18 +123,27 @@ func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 			if err := q.UpsertCard(ctx, card); err != nil {
 				return fmt.Errorf("upsert card %s: %w", c.ID, err)
 			}
-			printings := variantsOf(c)
-			for _, v := range printings {
-				usd, eur, dropped := pricesFor(c, v, printings)
+			printings := printingsOf(c)
+			keys := make([]string, len(printings))
+			for i, p := range printings {
+				keys[i] = p.key
+				usd, eur, dropped := pricesFor(c, p, len(printings) == 1)
 				if dropped {
-					rejected = append(rejected, c.ID+"/"+v)
+					rejected = append(rejected, c.ID+"/"+p.key)
 				}
 				if err := q.UpsertCardVariant(ctx, store.UpsertCardVariantParams{
-					CardID: c.ID, Variant: v, SortOrder: variantOrder[v],
+					CardID: c.ID, Variant: p.key, SortOrder: p.sort,
 					MarketPriceCents: usd, CardmarketPriceCents: eur,
 				}); err != nil {
-					return fmt.Errorf("upsert variant %s/%s: %w", c.ID, v, err)
+					return fmt.Errorf("upsert variant %s/%s: %w", c.ID, p.key, err)
 				}
+			}
+			kept, err := q.DeleteStaleVariants(ctx, store.DeleteStaleVariantsParams{CardID: c.ID, Keep: keys})
+			if err != nil {
+				return fmt.Errorf("remove stale variants of %s: %w", c.ID, err)
+			}
+			for _, k := range kept {
+				keptStale = append(keptStale, c.ID+"/"+k)
 			}
 		}
 		if isSubset { // cards imported before subsets were merged have now moved
@@ -150,6 +155,10 @@ func (s *Syncer) SyncSet(ctx context.Context, setID string) error {
 	})
 	if err != nil {
 		return err
+	}
+	if len(keptStale) > 0 {
+		s.logger.Warn("kept printings TCGdex no longer lists because collections track them",
+			"set", set.ID, "count", len(keptStale), "printings", keptStale)
 	}
 	if len(rejected) > 0 {
 		s.logger.Warn("dropped Cardmarket prices that disagree with TCGplayer by more than 5x",
