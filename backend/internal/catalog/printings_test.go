@@ -103,3 +103,21 @@ func TestSpecialPrintingPrices(t *testing.T) {
 		}
 	}
 }
+
+func TestSameNumber(t *testing.T) {
+	for _, tt := range []struct {
+		a, b string
+		want bool
+	}{
+		{"25", "025", true}, // Sword & Shield sets aren't zero-padded in TCGdex
+		{"055", "055", true},
+		{"GG05", "GG5", true},
+		{"SWSH111", "swsh111", true},
+		{"TG05", "GG05", false},
+		{"025", "026", false},
+	} {
+		if got := sameNumber(tt.a, tt.b); got != tt.want {
+			t.Errorf("sameNumber(%q, %q) = %v, want %v", tt.a, tt.b, got, tt.want)
+		}
+	}
+}

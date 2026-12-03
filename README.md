@@ -13,6 +13,8 @@ Pick a set and a page format (4, 9 or 12 pockets), and BinderDex lays out every 
 - **Highlight** missing or wishlisted cards across the binder.
 - **Missing-cards checklist** with each card's page and pocket, printable, and exportable as CSV.
 - **Bulk import** of whole series from TCGdex.
+- **Every printing, like tcgcollector.com**: Poké Ball, Master Ball, Energy Symbol and Team Rocket reverse holos, Cosmos and Galaxy holos, gold cards and stamped promos, each with its own price.
+- **Play! Pokémon Prize Packs** (Series One to Nine) as sets, numbered by their original set ("JTG 055").
 
 ## Stack
 
@@ -55,6 +57,8 @@ docker compose up -d --build
 docker compose run --rm api sync sv08 sv07
 # ...or a whole series, e.g. all of Scarlet & Violet (takes about a minute)
 docker compose run --rm api sync --series sv
+# ...and the Play! Pokémon Prize Pack series
+docker compose run --rm api sync --prize-packs
 ```
 
 Then open **http://localhost:3000** and sign in with any email address: there are no passwords. The sign-in code lands in Mailpit at **http://localhost:8025**, which catches every email locally. The `web` container serves the built React app with nginx and forwards `/api` to the Go service. Imported data and accounts are kept in the `pgdata` volume between restarts. Stop everything with `docker compose down`.
@@ -95,6 +99,7 @@ cd backend
 go test ./...                       # unit tests
 TEST_DATABASE_URL=postgres://... go test ./...   # plus integration tests
 sqlc generate                       # after editing internal/db/queries or migrations
+go run ./cmd/prizepacks > internal/catalog/prizepacks.json   # refresh the prize pack card lists
 ```
 
 ## Roadmap
@@ -109,4 +114,4 @@ sqlc generate                       # after editing internal/db/queries or migra
 - [ ] OpenAPI spec and Swagger UI
 - [ ] Deploy (Fly.io + Neon)
 
-Card data and images come from [TCGdex](https://tcgdex.dev). Pokémon and its trademarks belong to Nintendo, Creatures and GAME FREAK. This is an unofficial fan project.
+Card data, images and prices come from [TCGdex](https://tcgdex.dev). The Play! Pokémon Prize Pack card lists are generated from [Bulbapedia](https://bulbapedia.bulbagarden.net) (text available under [CC BY-NC-SA 2.5](https://creativecommons.org/licenses/by-nc-sa/2.5/)). Pokémon and its trademarks belong to Nintendo, Creatures and GAME FREAK. This is an unofficial fan project.

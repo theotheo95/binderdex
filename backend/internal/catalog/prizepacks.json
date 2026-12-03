@@ -1,0 +1,7724 @@
+{
+  "source": "Bulbapedia, https://bulbapedia.bulbagarden.net (CC BY-NC-SA 2.5)",
+  "series": [
+    {
+      "id": "pp1",
+      "name": "Play! Pokémon Prize Pack Series One",
+      "releaseDate": "2022-11-09",
+      "cards": [
+        {
+          "set": "swshp",
+          "number": "SWSH111",
+          "name": "Galarian Rapidash V",
+          "foil": true
+        },
+        {
+          "set": "swshp",
+          "number": "SWSH149",
+          "name": "Flareon V",
+          "foil": true
+        },
+        {
+          "set": "swshp",
+          "number": "SWSH150",
+          "name": "Vaporeon V",
+          "foil": true
+        },
+        {
+          "set": "swshp",
+          "number": "SWSH151",
+          "name": "Jolteon V",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "014",
+          "name": "Rillaboom",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "025",
+          "name": "Victini V",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "034",
+          "name": "Cinderace",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "056",
+          "name": "Drizzile",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "056",
+          "name": "Drizzile",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "058",
+          "name": "Inteleon",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "058",
+          "name": "Inteleon",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "064",
+          "name": "Frosmoth",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "117",
+          "name": "Galarian Zigzagoon",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "138",
+          "name": "Zacian V",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "139",
+          "name": "Zamazenta V",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "147",
+          "name": "Cinccino",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "147",
+          "name": "Cinccino",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "148",
+          "name": "Oranguru",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "156",
+          "name": "Air Balloon",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "156",
+          "name": "Air Balloon",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "158",
+          "name": "Big Charm",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "159",
+          "name": "Crushing Hammer",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "159",
+          "name": "Crushing Hammer",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "162",
+          "name": "Energy Switch",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "163",
+          "name": "Evolution Incense",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "164",
+          "name": "Great Ball",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "169",
+          "name": "Marnie",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "169",
+          "name": "Marnie",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "170",
+          "name": "Metal Saucer",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "170",
+          "name": "Metal Saucer",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "171",
+          "name": "Ordinary Rod",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "171",
+          "name": "Ordinary Rod",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "179",
+          "name": "Quick Ball",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "179",
+          "name": "Quick Ball",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "180",
+          "name": "Rare Candy",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "180",
+          "name": "Rare Candy",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "183",
+          "name": "Switch",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "183",
+          "name": "Switch",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "186",
+          "name": "Aurora Energy",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "186",
+          "name": "Aurora Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh2",
+          "number": "019",
+          "name": "Eldegoss V",
+          "foil": true
+        },
+        {
+          "set": "swsh2",
+          "number": "109",
+          "name": "Falinks",
+          "foil": true
+        },
+        {
+          "set": "swsh2",
+          "number": "113",
+          "name": "Galarian Weezing",
+          "foil": false
+        },
+        {
+          "set": "swsh2",
+          "number": "156",
+          "name": "Capacious Bucket",
+          "foil": false
+        },
+        {
+          "set": "swsh2",
+          "number": "165",
+          "name": "Scoop Up Net",
+          "foil": true
+        },
+        {
+          "set": "swsh2",
+          "number": "165",
+          "name": "Scoop Up Net",
+          "foil": false
+        },
+        {
+          "set": "swsh2",
+          "number": "171",
+          "name": "Capture Energy",
+          "foil": true
+        },
+        {
+          "set": "swsh2",
+          "number": "171",
+          "name": "Capture Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh2",
+          "number": "174",
+          "name": "Twin Energy",
+          "foil": true
+        },
+        {
+          "set": "swsh2",
+          "number": "174",
+          "name": "Twin Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh3",
+          "number": "013",
+          "name": "Decidueye",
+          "foil": false
+        },
+        {
+          "set": "swsh3",
+          "number": "019",
+          "name": "Charizard V",
+          "foil": true
+        },
+        {
+          "set": "swsh3",
+          "number": "020",
+          "name": "Charizard VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh3",
+          "number": "036",
+          "name": "Galarian Mr. Rime",
+          "foil": true
+        },
+        {
+          "set": "swsh3",
+          "number": "078",
+          "name": "Dedenne",
+          "foil": true
+        },
+        {
+          "set": "swsh3",
+          "number": "083",
+          "name": "Polteageist",
+          "foil": true
+        },
+        {
+          "set": "swsh3",
+          "number": "104",
+          "name": "Crobat V",
+          "foil": true
+        },
+        {
+          "set": "swsh3",
+          "number": "111",
+          "name": "Hoopa",
+          "foil": false
+        },
+        {
+          "set": "swsh3",
+          "number": "116",
+          "name": "Eternatus V",
+          "foil": true
+        },
+        {
+          "set": "swsh3",
+          "number": "117",
+          "name": "Eternatus VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh3",
+          "number": "150",
+          "name": "Bunnelby",
+          "foil": true
+        },
+        {
+          "set": "swsh3",
+          "number": "157",
+          "name": "Big Parasol",
+          "foil": false
+        },
+        {
+          "set": "swsh3",
+          "number": "159",
+          "name": "Bird Keeper",
+          "foil": true
+        },
+        {
+          "set": "swsh3",
+          "number": "160",
+          "name": "Cape of Toughness",
+          "foil": true
+        },
+        {
+          "set": "swsh3",
+          "number": "172",
+          "name": "Turbo Patch",
+          "foil": false
+        },
+        {
+          "set": "swsh3.5",
+          "number": "022",
+          "name": "Alcremie V",
+          "foil": true
+        },
+        {
+          "set": "swsh3.5",
+          "number": "023",
+          "name": "Alcremie VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh3.5",
+          "number": "049",
+          "name": "Altaria",
+          "foil": false
+        },
+        {
+          "set": "swsh4",
+          "number": "025",
+          "name": "Charizard",
+          "foil": false
+        },
+        {
+          "set": "swsh4",
+          "number": "043",
+          "name": "Pikachu V",
+          "foil": true
+        },
+        {
+          "set": "swsh4",
+          "number": "044",
+          "name": "Pikachu VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh4",
+          "number": "076",
+          "name": "Whimsicott",
+          "foil": false
+        },
+        {
+          "set": "swsh4",
+          "number": "131",
+          "name": "Snorlax",
+          "foil": true
+        },
+        {
+          "set": "swsh4",
+          "number": "131",
+          "name": "Snorlax",
+          "foil": false
+        },
+        {
+          "set": "swsh4",
+          "number": "140",
+          "name": "Togekiss V",
+          "foil": true
+        },
+        {
+          "set": "swsh4",
+          "number": "141",
+          "name": "Togekiss VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh4",
+          "number": "157",
+          "name": "Nessa",
+          "foil": true
+        },
+        {
+          "set": "swsh4.5",
+          "number": "058",
+          "name": "Boss's Orders",
+          "foil": true
+        },
+        {
+          "set": "swsh4.5",
+          "number": "058",
+          "name": "Boss's Orders",
+          "foil": false
+        },
+        {
+          "set": "swsh4.5",
+          "number": "060",
+          "name": "Professor's Research",
+          "foil": true
+        },
+        {
+          "set": "swsh4.5",
+          "number": "060",
+          "name": "Professor's Research",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "006",
+          "name": "Kricketune V",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "008",
+          "name": "Cherrim",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "022",
+          "name": "Victini VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "037",
+          "name": "Octillery",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "040",
+          "name": "Empoleon V",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "065",
+          "name": "Orbeetle",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "085",
+          "name": "Single Strike Urshifu V",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "086",
+          "name": "Single Strike Urshifu VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "087",
+          "name": "Rapid Strike Urshifu V",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "088",
+          "name": "Rapid Strike Urshifu VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "091",
+          "name": "Crobat",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "096",
+          "name": "Houndoom",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "097",
+          "name": "Tyranitar V",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "102",
+          "name": "Bronzong",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "109",
+          "name": "Corviknight V",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "110",
+          "name": "Corviknight VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "121",
+          "name": "Bruno",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "123",
+          "name": "Cheryl",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "123",
+          "name": "Cheryl",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "125",
+          "name": "Escape Rope",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "125",
+          "name": "Escape Rope",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "126",
+          "name": "Exp. Share",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "127",
+          "name": "Fan of Waves",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "128",
+          "name": "Korrina's Focus",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "129",
+          "name": "Level Ball",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "129",
+          "name": "Level Ball",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "130",
+          "name": "Phoebe",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "136",
+          "name": "Tool Jammer",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "137",
+          "name": "Tower of Darkness",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "138",
+          "name": "Tower of Waters",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "139",
+          "name": "Urn of Vitality",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "140",
+          "name": "Rapid Strike Energy",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "140",
+          "name": "Rapid Strike Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "141",
+          "name": "Single Strike Energy",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "141",
+          "name": "Single Strike Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "020",
+          "name": "Blaziken V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "021",
+          "name": "Blaziken VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "036",
+          "name": "Froslass",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "043",
+          "name": "Inteleon",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "043",
+          "name": "Inteleon",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "045",
+          "name": "Ice Rider Calyrex V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "046",
+          "name": "Ice Rider Calyrex VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "053",
+          "name": "Zeraora V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "058",
+          "name": "Galarian Articuno V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "061",
+          "name": "Gardevoir",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "064",
+          "name": "Cresselia",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "070",
+          "name": "Malamar",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "070",
+          "name": "Malamar",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "074",
+          "name": "Shadow Rider Calyrex V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "075",
+          "name": "Shadow Rider Calyrex VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "080",
+          "name": "Galarian Zapdos V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "087",
+          "name": "Lycanroc",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "088",
+          "name": "Passimian",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "088",
+          "name": "Passimian",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "097",
+          "name": "Galarian Moltres V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "103",
+          "name": "Spiritomb",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "108",
+          "name": "Single Strike Urshifu",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "119",
+          "name": "Blissey V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "130",
+          "name": "Avery",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "136",
+          "name": "Echoing Horn",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "140",
+          "name": "Fog Crystal",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "140",
+          "name": "Fog Crystal",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "145",
+          "name": "Klara",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "146",
+          "name": "Melony",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "148",
+          "name": "Path to the Peak",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "148",
+          "name": "Path to the Peak",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "149",
+          "name": "Peonia",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "150",
+          "name": "Peony",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "157",
+          "name": "Impact Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "159",
+          "name": "Spiral Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "007",
+          "name": "Leafeon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "008",
+          "name": "Leafeon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "016",
+          "name": "Eldegoss",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "018",
+          "name": "Flareon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "030",
+          "name": "Vaporeon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "031",
+          "name": "Suicune V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "040",
+          "name": "Glaceon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "041",
+          "name": "Glaceon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "051",
+          "name": "Jolteon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "055",
+          "name": "Flaaffy",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "055",
+          "name": "Flaaffy",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "060",
+          "name": "Regieleki",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "063",
+          "name": "Galarian Articuno",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "064",
+          "name": "Espeon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "065",
+          "name": "Espeon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "074",
+          "name": "Sylveon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "075",
+          "name": "Sylveon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "076",
+          "name": "Pumpkaboo",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "082",
+          "name": "Galarian Zapdos",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "093",
+          "name": "Galarian Moltres",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "094",
+          "name": "Umbreon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "095",
+          "name": "Umbreon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "103",
+          "name": "Zoroark",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "106",
+          "name": "Altaria",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "110",
+          "name": "Rayquaza V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "111",
+          "name": "Rayquaza VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "112",
+          "name": "Dialga",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "116",
+          "name": "Kyurem",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "122",
+          "name": "Duraludon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "123",
+          "name": "Duraludon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "124",
+          "name": "Regidrago",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "128",
+          "name": "Smeargle",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "142",
+          "name": "Boost Shake",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "143",
+          "name": "Copycat",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "143",
+          "name": "Copycat",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "144",
+          "name": "Crystal Cave",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "146",
+          "name": "Dream Ball",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "152",
+          "name": "Raihan",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "152",
+          "name": "Raihan",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "154",
+          "name": "Rescue Carrier",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "161",
+          "name": "Stormy Mountains",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "161",
+          "name": "Stormy Mountains",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "164",
+          "name": "Zinnia's Resolve",
+          "foil": false
+        },
+        {
+          "name": "Basic Grass Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Grass Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Fire Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Fire Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Water Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Water Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Lightning Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Lightning Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Psychic Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Psychic Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Fighting Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Fighting Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Darkness Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Darkness Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Metal Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Metal Energy",
+          "foil": false
+        }
+      ]
+    },
+    {
+      "id": "pp2",
+      "name": "Play! Pokémon Prize Pack Series Two",
+      "releaseDate": "2023-01-19",
+      "cards": [
+        {
+          "set": "swshp",
+          "number": "SWSH111",
+          "name": "Galarian Rapidash V",
+          "foil": true
+        },
+        {
+          "set": "swshp",
+          "number": "SWSH149",
+          "name": "Flareon V",
+          "foil": true
+        },
+        {
+          "set": "swshp",
+          "number": "SWSH150",
+          "name": "Vaporeon V",
+          "foil": true
+        },
+        {
+          "set": "swshp",
+          "number": "SWSH151",
+          "name": "Jolteon V",
+          "foil": true
+        },
+        {
+          "set": "swshp",
+          "number": "SWSH195",
+          "name": "Leafeon VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swshp",
+          "number": "SWSH197",
+          "name": "Glaceon VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "159",
+          "name": "Crushing Hammer",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "159",
+          "name": "Crushing Hammer",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "162",
+          "name": "Energy Switch",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "164",
+          "name": "Great Ball",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "180",
+          "name": "Rare Candy",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "180",
+          "name": "Rare Candy",
+          "foil": false
+        },
+        {
+          "set": "swsh1",
+          "number": "183",
+          "name": "Switch",
+          "foil": true
+        },
+        {
+          "set": "swsh1",
+          "number": "183",
+          "name": "Switch",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "006",
+          "name": "Kricketune V",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "008",
+          "name": "Cherrim",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "037",
+          "name": "Octillery",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "037",
+          "name": "Octillery",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "085",
+          "name": "Single Strike Urshifu V",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "086",
+          "name": "Single Strike Urshifu VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "087",
+          "name": "Rapid Strike Urshifu V",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "088",
+          "name": "Rapid Strike Urshifu VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "096",
+          "name": "Houndoom",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "096",
+          "name": "Houndoom",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "102",
+          "name": "Bronzong",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "121",
+          "name": "Bruno",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "123",
+          "name": "Cheryl",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "123",
+          "name": "Cheryl",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "125",
+          "name": "Escape Rope",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "125",
+          "name": "Escape Rope",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "127",
+          "name": "Fan of Waves",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "128",
+          "name": "Korrina's Focus",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "129",
+          "name": "Level Ball",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "129",
+          "name": "Level Ball",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "130",
+          "name": "Phoebe",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "136",
+          "name": "Tool Jammer",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "137",
+          "name": "Tower of Darkness",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "138",
+          "name": "Tower of Waters",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "139",
+          "name": "Urn of Vitality",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "140",
+          "name": "Rapid Strike Energy",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "140",
+          "name": "Rapid Strike Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh5",
+          "number": "141",
+          "name": "Single Strike Energy",
+          "foil": true
+        },
+        {
+          "set": "swsh5",
+          "number": "141",
+          "name": "Single Strike Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "043",
+          "name": "Inteleon",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "043",
+          "name": "Inteleon",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "045",
+          "name": "Ice Rider Calyrex V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "046",
+          "name": "Ice Rider Calyrex VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "058",
+          "name": "Galarian Articuno V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "064",
+          "name": "Cresselia",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "070",
+          "name": "Malamar",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "070",
+          "name": "Malamar",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "074",
+          "name": "Shadow Rider Calyrex V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "075",
+          "name": "Shadow Rider Calyrex VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "080",
+          "name": "Galarian Zapdos V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "088",
+          "name": "Passimian",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "088",
+          "name": "Passimian",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "097",
+          "name": "Galarian Moltres V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "119",
+          "name": "Blissey V",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "136",
+          "name": "Echoing Horn",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "140",
+          "name": "Fog Crystal",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "140",
+          "name": "Fog Crystal",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "145",
+          "name": "Klara",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "146",
+          "name": "Melony",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "148",
+          "name": "Path to the Peak",
+          "foil": true
+        },
+        {
+          "set": "swsh6",
+          "number": "148",
+          "name": "Path to the Peak",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "149",
+          "name": "Peonia",
+          "foil": false
+        },
+        {
+          "set": "swsh6",
+          "number": "150",
+          "name": "Peony",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "007",
+          "name": "Leafeon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "008",
+          "name": "Leafeon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "018",
+          "name": "Flareon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "030",
+          "name": "Vaporeon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "031",
+          "name": "Suicune V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "034",
+          "name": "Ludicolo",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "040",
+          "name": "Glaceon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "041",
+          "name": "Glaceon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "051",
+          "name": "Jolteon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "055",
+          "name": "Flaaffy",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "063",
+          "name": "Galarian Articuno",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "064",
+          "name": "Espeon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "065",
+          "name": "Espeon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "074",
+          "name": "Sylveon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "075",
+          "name": "Sylveon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "082",
+          "name": "Galarian Zapdos",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "083",
+          "name": "Medicham V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "093",
+          "name": "Galarian Moltres",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "094",
+          "name": "Umbreon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "095",
+          "name": "Umbreon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "103",
+          "name": "Zoroark",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "106",
+          "name": "Altaria",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "110",
+          "name": "Rayquaza V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "111",
+          "name": "Rayquaza VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "122",
+          "name": "Duraludon V",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "123",
+          "name": "Duraludon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "142",
+          "name": "Boost Shake",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "143",
+          "name": "Copycat",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "144",
+          "name": "Crystal Cave",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "146",
+          "name": "Dream Ball",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "152",
+          "name": "Raihan",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "152",
+          "name": "Raihan",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "154",
+          "name": "Rescue Carrier",
+          "foil": false
+        },
+        {
+          "set": "swsh7",
+          "number": "161",
+          "name": "Stormy Mountains",
+          "foil": true
+        },
+        {
+          "set": "swsh7",
+          "number": "161",
+          "name": "Stormy Mountains",
+          "foil": false
+        },
+        {
+          "set": "swsh8",
+          "number": "042",
+          "name": "Oricorio",
+          "foil": false
+        },
+        {
+          "set": "swsh8",
+          "number": "078",
+          "name": "Inteleon V",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "079",
+          "name": "Inteleon VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "103",
+          "name": "Boltund V",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "104",
+          "name": "Boltund VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "113",
+          "name": "Mew V",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "114",
+          "name": "Mew VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "124",
+          "name": "Meloetta",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "124",
+          "name": "Meloetta",
+          "foil": false
+        },
+        {
+          "set": "swsh8",
+          "number": "156",
+          "name": "Gengar V",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "157",
+          "name": "Gengar VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "185",
+          "name": "Genesect V",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "193",
+          "name": "Latias",
+          "foil": false
+        },
+        {
+          "set": "swsh8",
+          "number": "194",
+          "name": "Latios",
+          "foil": false
+        },
+        {
+          "set": "swsh8",
+          "number": "207",
+          "name": "Dunsparce",
+          "foil": false
+        },
+        {
+          "set": "swsh8",
+          "number": "224",
+          "name": "Adventurer's Discovery",
+          "foil": false
+        },
+        {
+          "set": "swsh8",
+          "number": "225",
+          "name": "Battle VIP Pass",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "225",
+          "name": "Battle VIP Pass",
+          "foil": false
+        },
+        {
+          "set": "swsh8",
+          "number": "229",
+          "name": "Cram-o-matic",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "229",
+          "name": "Cram-o-matic",
+          "foil": false
+        },
+        {
+          "set": "swsh8",
+          "number": "233",
+          "name": "Elesa's Sparkle",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "233",
+          "name": "Elesa's Sparkle",
+          "foil": false
+        },
+        {
+          "set": "swsh8",
+          "number": "236",
+          "name": "Power Tablet",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "236",
+          "name": "Power Tablet",
+          "foil": false
+        },
+        {
+          "set": "swsh8",
+          "number": "244",
+          "name": "Fusion Strike Energy",
+          "foil": true
+        },
+        {
+          "set": "swsh8",
+          "number": "244",
+          "name": "Fusion Strike Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "007",
+          "name": "Grotle",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "008",
+          "name": "Torterra",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "008",
+          "name": "Torterra",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "010",
+          "name": "Wormadam",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "013",
+          "name": "Shaymin V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "014",
+          "name": "Shaymin VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "017",
+          "name": "Charizard V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "018",
+          "name": "Charizard VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "021",
+          "name": "Moltres",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "022",
+          "name": "Entei V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "040",
+          "name": "Lumineon V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "041",
+          "name": "Manaphy",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "041",
+          "name": "Manaphy",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "044",
+          "name": "Eiscue",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "048",
+          "name": "Raikou V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "052",
+          "name": "Pachirisu",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "062",
+          "name": "Dusknoir",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "064",
+          "name": "Whimsicott V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "065",
+          "name": "Whimsicott VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "077",
+          "name": "Wormadam",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "079",
+          "name": "Lucario",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "088",
+          "name": "Honchkrow V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "091",
+          "name": "Liepard",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "098",
+          "name": "Wormadam",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "105",
+          "name": "Zamazenta V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "109",
+          "name": "Garchomp",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "121",
+          "name": "Bibarel",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "121",
+          "name": "Bibarel",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "122",
+          "name": "Arceus V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "123",
+          "name": "Arceus VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "126",
+          "name": "Tornadus",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "132",
+          "name": "Boss's Orders",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "132",
+          "name": "Boss's Orders",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "134",
+          "name": "Cheren's Care",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "135",
+          "name": "Choice Belt",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "135",
+          "name": "Choice Belt",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "137",
+          "name": "Collapsed Stadium",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "138",
+          "name": "Cynthia's Ambition",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "141",
+          "name": "Gloria",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "141",
+          "name": "Gloria",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "143",
+          "name": "Kindler",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "144",
+          "name": "Magma Basin",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "144",
+          "name": "Magma Basin",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "147",
+          "name": "Professor's Research",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "147",
+          "name": "Professor's Research",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "148",
+          "name": "Roseanne's Backup",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "149",
+          "name": "Team Yell's Cheer",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "150",
+          "name": "Ultra Ball",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "150",
+          "name": "Ultra Ball",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "151",
+          "name": "Double Turbo Energy",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "151",
+          "name": "Double Turbo Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Grass Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Grass Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Fire Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Fire Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Water Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Water Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Lightning Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Lightning Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Psychic Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Psychic Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Fighting Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Fighting Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Darkness Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Darkness Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Metal Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Metal Energy",
+          "foil": false
+        }
+      ]
+    },
+    {
+      "id": "pp3",
+      "name": "Play! Pokémon Prize Pack Series Three",
+      "releaseDate": "2023-08-14",
+      "cards": [
+        {
+          "set": "swsh9",
+          "number": "007",
+          "name": "Grotle",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "021",
+          "name": "Moltres",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "022",
+          "name": "Entei V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "040",
+          "name": "Lumineon V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "041",
+          "name": "Manaphy",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "041",
+          "name": "Manaphy",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "045",
+          "name": "Raichu V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "048",
+          "name": "Raikou V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "091",
+          "name": "Liepard",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "121",
+          "name": "Bibarel",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "121",
+          "name": "Bibarel",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "122",
+          "name": "Arceus V",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "123",
+          "name": "Arceus VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "126",
+          "name": "Tornadus",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "132",
+          "name": "Boss's Orders",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "132",
+          "name": "Boss's Orders",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "134",
+          "name": "Cheren's Care",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "137",
+          "name": "Collapsed Stadium",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "138",
+          "name": "Cynthia's Ambition",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "144",
+          "name": "Magma Basin",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "144",
+          "name": "Magma Basin",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "146",
+          "name": "Pot Helmet",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "148",
+          "name": "Roseanne's Backup",
+          "foil": false
+        },
+        {
+          "set": "swsh9",
+          "number": "151",
+          "name": "Double Turbo Energy",
+          "foil": true
+        },
+        {
+          "set": "swsh9",
+          "number": "151",
+          "name": "Double Turbo Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "027",
+          "name": "Radiant Heatran",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "030",
+          "name": "Starmie V",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "037",
+          "name": "Regice",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "039",
+          "name": "Origin Forme Palkia V",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "040",
+          "name": "Origin Forme Palkia VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "043",
+          "name": "Hisuian Basculin",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "046",
+          "name": "Radiant Greninja",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "051",
+          "name": "Regieleki",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "062",
+          "name": "Gallade",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "068",
+          "name": "Diancie",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "075",
+          "name": "Regirock",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "081",
+          "name": "Radiant Hawlucha",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "108",
+          "name": "Registeel",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "113",
+          "name": "Origin Forme Dialga V",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "114",
+          "name": "Origin Forme Dialga VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "118",
+          "name": "Regidrago",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "130",
+          "name": "Regigigas",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "136",
+          "name": "Canceling Cologne",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "136",
+          "name": "Canceling Cologne",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "138",
+          "name": "Cyllene",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "139",
+          "name": "Dark Patch",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "141",
+          "name": "Feather Ball",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "141",
+          "name": "Feather Ball",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "142",
+          "name": "Gapejaw Bog",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "143",
+          "name": "Gardenia's Vigor",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "144",
+          "name": "Grant",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "145",
+          "name": "Gutsy Pickaxe",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "145",
+          "name": "Gutsy Pickaxe",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "146",
+          "name": "Hisuian Heavy Ball",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "146",
+          "name": "Hisuian Heavy Ball",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "147",
+          "name": "Irida",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "150",
+          "name": "Roxanne",
+          "foil": false
+        },
+        {
+          "set": "swsh10",
+          "number": "154",
+          "name": "Switch Cart",
+          "foil": true
+        },
+        {
+          "set": "swsh10",
+          "number": "155",
+          "name": "Temple of Sinnoh",
+          "foil": false
+        },
+        {
+          "set": "swsh10.5",
+          "number": "030",
+          "name": "Mewtwo V",
+          "foil": true
+        },
+        {
+          "set": "swsh10.5",
+          "number": "031",
+          "name": "Mewtwo VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "048",
+          "name": "Kyurem V",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "049",
+          "name": "Kyurem VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "050",
+          "name": "Cramorant",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "062",
+          "name": "Clefairy",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "066",
+          "name": "Gengar",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "069",
+          "name": "Radiant Gardevoir",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "070",
+          "name": "Sableye",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "070",
+          "name": "Sableye",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "073",
+          "name": "Banette",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "079",
+          "name": "Comfey",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "084",
+          "name": "Hisuian Arcanine",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "118",
+          "name": "Drapion V",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "119",
+          "name": "Drapion VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "123",
+          "name": "Radiant Hisuian Sneasler",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "124",
+          "name": "Radiant Steelix",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "130",
+          "name": "Giratina V",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "131",
+          "name": "Giratina VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "135",
+          "name": "Hisuian Goodra V",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "136",
+          "name": "Hisuian Goodra VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "143",
+          "name": "Snorlax",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "146",
+          "name": "Hisuian Zoroark V",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "147",
+          "name": "Hisuian Zoroark VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "153",
+          "name": "Arezu",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "155",
+          "name": "Colress's Experiment",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "156",
+          "name": "Damage Pump",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "156",
+          "name": "Damage Pump",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "160",
+          "name": "Lake Acuity",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "161",
+          "name": "Lost City",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "163",
+          "name": "Mirage Gate",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "163",
+          "name": "Mirage Gate",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "167",
+          "name": "Thorton",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "168",
+          "name": "Tool Box",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "016",
+          "name": "Radiant Tsareena",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "033",
+          "name": "Alolan Vulpix V",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "034",
+          "name": "Alolan Vulpix VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "038",
+          "name": "Wailord",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "057",
+          "name": "Regieleki V",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "058",
+          "name": "Regieleki VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "059",
+          "name": "Radiant Alakazam",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "068",
+          "name": "Kirlia",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "068",
+          "name": "Kirlia",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "090",
+          "name": "Hisuian Arcanine V",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "120",
+          "name": "Radiant Jirachi",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "131",
+          "name": "Dragonite",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "135",
+          "name": "Regidrago V",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "136",
+          "name": "Regidrago VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "138",
+          "name": "Lugia V",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "139",
+          "name": "Lugia VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "140",
+          "name": "Ho-Oh V",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "147",
+          "name": "Archeops",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "154",
+          "name": "Earthen Seal Stone",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "156",
+          "name": "Forest Seal Stone",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "159",
+          "name": "Lance",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "160",
+          "name": "Leafy Camo Poncho",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "164",
+          "name": "Serena",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "169",
+          "name": "V Guard Energy",
+          "foil": false
+        },
+        {
+          "set": "swsh12.5",
+          "number": "020",
+          "name": "Radiant Charizard",
+          "foil": true
+        },
+        {
+          "set": "swsh12.5",
+          "number": "051",
+          "name": "Radiant Charjabug",
+          "foil": true
+        },
+        {
+          "set": "swsh12.5",
+          "number": "062",
+          "name": "Lunatone",
+          "foil": false
+        },
+        {
+          "set": "swsh12.5",
+          "number": "069",
+          "name": "Solrock",
+          "foil": false
+        },
+        {
+          "set": "swsh12.5",
+          "number": "105",
+          "name": "Radiant Eternatus",
+          "foil": true
+        },
+        {
+          "set": "swsh12.5",
+          "number": "107",
+          "name": "Ditto",
+          "foil": false
+        },
+        {
+          "set": "swsh12.5",
+          "number": "135",
+          "name": "Lost Vacuum",
+          "foil": true
+        },
+        {
+          "set": "swsh12.5",
+          "number": "135",
+          "name": "Lost Vacuum",
+          "foil": false
+        },
+        {
+          "set": "swsh12.5",
+          "number": "143",
+          "name": "Sky Seal Stone",
+          "foil": false
+        },
+        {
+          "set": "swsh12.5",
+          "number": "145",
+          "name": "Trekking Shoes",
+          "foil": true
+        },
+        {
+          "set": "swsh12.5",
+          "number": "145",
+          "name": "Trekking Shoes",
+          "foil": false
+        },
+        {
+          "set": "swsh12.5",
+          "number": "146",
+          "name": "Ultra Ball",
+          "foil": true
+        },
+        {
+          "set": "svp",
+          "number": "004",
+          "name": "Mimikyu ex",
+          "foil": true
+        },
+        {
+          "set": "svp",
+          "number": "016",
+          "name": "Ampharos ex",
+          "foil": true
+        },
+        {
+          "set": "svp",
+          "number": "017",
+          "name": "Lucario ex",
+          "foil": true
+        },
+        {
+          "set": "svp",
+          "number": "018",
+          "name": "Cyclizar ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "019",
+          "name": "Spidops ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "041",
+          "name": "Armarouge",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "043",
+          "name": "Slowbro",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "061",
+          "name": "Dondozo",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "061",
+          "name": "Dondozo",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "062",
+          "name": "Tatsugiri",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "062",
+          "name": "Tatsugiri",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "065",
+          "name": "Magnezone ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "076",
+          "name": "Pawmot",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "081",
+          "name": "Miraidon ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "086",
+          "name": "Gardevoir ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "088",
+          "name": "Banette ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "109",
+          "name": "Annihilape",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "114",
+          "name": "Lucario",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "118",
+          "name": "Hawlucha",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "123",
+          "name": "Great Tusk ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "125",
+          "name": "Koraidon ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "127",
+          "name": "Muk",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "131",
+          "name": "Toxicroak ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "134",
+          "name": "Kingambit",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "142",
+          "name": "Revavroom",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "143",
+          "name": "Iron Treads ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "151",
+          "name": "Skwovet",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "158",
+          "name": "Oinkologne ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "166",
+          "name": "Arven",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "166",
+          "name": "Arven",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "167",
+          "name": "Beach Court",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "167",
+          "name": "Beach Court",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "169",
+          "name": "Defiance Band",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "170",
+          "name": "Electric Generator",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "170",
+          "name": "Electric Generator",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "175",
+          "name": "Jacq",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "175",
+          "name": "Jacq",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "179",
+          "name": "Miriam",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "181",
+          "name": "Nest Ball",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "181",
+          "name": "Nest Ball",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "183",
+          "name": "Penny",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "186",
+          "name": "Pokégear 3.0",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "189",
+          "name": "Professor's Research",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "189",
+          "name": "Professor's Research",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "190",
+          "name": "Professor's Research",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "190",
+          "name": "Professor's Research",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "191",
+          "name": "Rare Candy",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "191",
+          "name": "Rare Candy",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "194",
+          "name": "Switch",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "194",
+          "name": "Switch",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "195",
+          "name": "Team Star Grunt",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "196",
+          "name": "Ultra Ball",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "196",
+          "name": "Ultra Ball",
+          "foil": false
+        },
+        {
+          "name": "Basic Grass Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Grass Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Fire Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Fire Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Water Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Water Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Lightning Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Lightning Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Psychic Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Psychic Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Fighting Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Fighting Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Darkness Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Darkness Energy",
+          "foil": false
+        },
+        {
+          "name": "Basic Metal Energy",
+          "foil": true
+        },
+        {
+          "name": "Basic Metal Energy",
+          "foil": false
+        }
+      ]
+    },
+    {
+      "id": "pp4",
+      "name": "Play! Pokémon Prize Pack Series Four",
+      "releaseDate": "2024-02-14",
+      "cards": [
+        {
+          "set": "swsh11",
+          "number": "130",
+          "name": "Giratina V",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "131",
+          "name": "Giratina VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "135",
+          "name": "Hisuian Goodra V",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "136",
+          "name": "Hisuian Goodra VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh11",
+          "number": "153",
+          "name": "Arezu",
+          "foil": false
+        },
+        {
+          "set": "swsh11",
+          "number": "161",
+          "name": "Lost City",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "038",
+          "name": "Wailord",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "057",
+          "name": "Regieleki V",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "058",
+          "name": "Regieleki VMAX",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "068",
+          "name": "Kirlia",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "068",
+          "name": "Kirlia",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "131",
+          "name": "Dragonite",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "135",
+          "name": "Regidrago V",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "136",
+          "name": "Regidrago VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "138",
+          "name": "Lugia V",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "139",
+          "name": "Lugia VSTAR",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "147",
+          "name": "Archeops",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "153",
+          "name": "Capturing Aroma",
+          "foil": true
+        },
+        {
+          "set": "swsh12",
+          "number": "153",
+          "name": "Capturing Aroma",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "155",
+          "name": "Emergency Jelly",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "156",
+          "name": "Forest Seal Stone",
+          "foil": false
+        },
+        {
+          "set": "swsh12",
+          "number": "167",
+          "name": "Worker",
+          "foil": true
+        },
+        {
+          "set": "swsh12.5",
+          "number": "036",
+          "name": "Kyogre",
+          "foil": true
+        },
+        {
+          "set": "swsh12.5",
+          "number": "135",
+          "name": "Lost Vacuum",
+          "foil": true
+        },
+        {
+          "set": "swsh12.5",
+          "number": "135",
+          "name": "Lost Vacuum",
+          "foil": false
+        },
+        {
+          "set": "swsh12.5",
+          "number": "143",
+          "name": "Sky Seal Stone",
+          "foil": false
+        },
+        {
+          "set": "swsh12.5",
+          "number": "145",
+          "name": "Trekking Shoes",
+          "foil": true
+        },
+        {
+          "set": "swsh12.5",
+          "number": "145",
+          "name": "Trekking Shoes",
+          "foil": false
+        },
+        {
+          "set": "swsh12.5",
+          "number": "146",
+          "name": "Ultra Ball",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "041",
+          "name": "Armarouge",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "054",
+          "name": "Quaquaval",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "081",
+          "name": "Miraidon ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "086",
+          "name": "Gardevoir ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "089",
+          "name": "Drifloon",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "096",
+          "name": "Klefki",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "096",
+          "name": "Klefki",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "125",
+          "name": "Koraidon ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "142",
+          "name": "Revavroom",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "166",
+          "name": "Arven",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "166",
+          "name": "Arven",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "167",
+          "name": "Beach Court",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "167",
+          "name": "Beach Court",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "169",
+          "name": "Defiance Band",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "170",
+          "name": "Electric Generator",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "170",
+          "name": "Electric Generator",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "175",
+          "name": "Jacq",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "176",
+          "name": "Judge",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "181",
+          "name": "Nest Ball",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "181",
+          "name": "Nest Ball",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "182",
+          "name": "Pal Pad",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "183",
+          "name": "Penny",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "189",
+          "name": "Professor's Research",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "190",
+          "name": "Professor's Research",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "191",
+          "name": "Rare Candy",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "194",
+          "name": "Switch",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "196",
+          "name": "Ultra Ball",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "196",
+          "name": "Ultra Ball",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "005",
+          "name": "Forretress ex",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "015",
+          "name": "Meowscarada ex",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "037",
+          "name": "Skeledirge ex",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "060",
+          "name": "Baxcalibur",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "061",
+          "name": "Chien-Pao ex",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "071",
+          "name": "Luxray",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "089",
+          "name": "Spiritomb",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "093",
+          "name": "Dedenne ex",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "097",
+          "name": "Mimikyu",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "127",
+          "name": "Ting-Lu ex",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "153",
+          "name": "Noivern ex",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "159",
+          "name": "Pelipper",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "169",
+          "name": "Squawkabilly ex",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "171",
+          "name": "Artazon",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "171",
+          "name": "Artazon",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "172",
+          "name": "Boss's Orders",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "172",
+          "name": "Boss's Orders",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "173",
+          "name": "Bravery Charm",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "173",
+          "name": "Bravery Charm",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "177",
+          "name": "Clavell",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "181",
+          "name": "Fighting Au Lait",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "185",
+          "name": "Iono",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "185",
+          "name": "Iono",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "188",
+          "name": "Super Rod",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "188",
+          "name": "Super Rod",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "189",
+          "name": "Superior Energy Retrieval",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "189",
+          "name": "Superior Energy Retrieval",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "190",
+          "name": "Jet Energy",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "190",
+          "name": "Jet Energy",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "191",
+          "name": "Luminous Energy",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "191",
+          "name": "Luminous Energy",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "192",
+          "name": "Reversal Energy",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "192",
+          "name": "Reversal Energy",
+          "foil": false
+        },
+        {
+          "set": "sv03",
+          "number": "022",
+          "name": "Toedscruel ex",
+          "foil": true
+        },
+        {
+          "set": "sv03",
+          "number": "066",
+          "name": "Tyranitar ex",
+          "foil": true
+        },
+        {
+          "set": "sv03",
+          "number": "092",
+          "name": "Lunatone",
+          "foil": false
+        },
+        {
+          "set": "sv03",
+          "number": "095",
+          "name": "Claydol",
+          "foil": false
+        },
+        {
+          "set": "sv03",
+          "number": "125",
+          "name": "Charizard ex",
+          "foil": true
+        },
+        {
+          "set": "sv03",
+          "number": "164",
+          "name": "Pidgeot ex",
+          "foil": true
+        },
+        {
+          "set": "sv03",
+          "number": "189",
+          "name": "Letter of Encouragement",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "001",
+          "name": "Basic Grass Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "001",
+          "name": "Basic Grass Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "002",
+          "name": "Basic Fire Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "002",
+          "name": "Basic Fire Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "003",
+          "name": "Basic Water Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "003",
+          "name": "Basic Water Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "004",
+          "name": "Basic Lightning Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "004",
+          "name": "Basic Lightning Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "005",
+          "name": "Basic Psychic Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "005",
+          "name": "Basic Psychic Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "006",
+          "name": "Basic Fighting Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "006",
+          "name": "Basic Fighting Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "007",
+          "name": "Basic Darkness Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "007",
+          "name": "Basic Darkness Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "008",
+          "name": "Basic Metal Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "008",
+          "name": "Basic Metal Energy",
+          "foil": false
+        }
+      ]
+    },
+    {
+      "id": "pp5",
+      "name": "Play! Pokémon Prize Pack Series Five",
+      "releaseDate": "2024-08-14",
+      "cards": [
+        {
+          "set": "sv01",
+          "number": "081",
+          "name": "Miraidon ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "086",
+          "name": "Gardevoir ex",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "166",
+          "name": "Arven",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "176",
+          "name": "Judge",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "181",
+          "name": "Nest Ball",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "181",
+          "name": "Nest Ball",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "189",
+          "name": "Professor's Research",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "190",
+          "name": "Professor's Research",
+          "foil": false
+        },
+        {
+          "set": "sv01",
+          "number": "191",
+          "name": "Rare Candy",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "194",
+          "name": "Switch",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "196",
+          "name": "Ultra Ball",
+          "foil": true
+        },
+        {
+          "set": "sv01",
+          "number": "196",
+          "name": "Ultra Ball",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "005",
+          "name": "Forretress ex",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "060",
+          "name": "Baxcalibur",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "061",
+          "name": "Chien-Pao ex",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "169",
+          "name": "Squawkabilly ex",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "172",
+          "name": "Boss's Orders",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "172",
+          "name": "Boss's Orders",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "185",
+          "name": "Iono",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "185",
+          "name": "Iono",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "188",
+          "name": "Super Rod",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "188",
+          "name": "Super Rod",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "190",
+          "name": "Jet Energy",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "190",
+          "name": "Jet Energy",
+          "foil": false
+        },
+        {
+          "set": "sv02",
+          "number": "192",
+          "name": "Reversal Energy",
+          "foil": true
+        },
+        {
+          "set": "sv02",
+          "number": "192",
+          "name": "Reversal Energy",
+          "foil": false
+        },
+        {
+          "set": "sv03",
+          "number": "125",
+          "name": "Charizard ex",
+          "foil": true
+        },
+        {
+          "set": "sv03",
+          "number": "164",
+          "name": "Pidgeot ex",
+          "foil": true
+        },
+        {
+          "set": "sv03.5",
+          "number": "085",
+          "name": "Dodrio",
+          "foil": true
+        },
+        {
+          "set": "sv03.5",
+          "number": "151",
+          "name": "Mew ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "038",
+          "name": "Garchomp ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "058",
+          "name": "Mewtwo ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "070",
+          "name": "Iron Hands ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "072",
+          "name": "Xatu",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "089",
+          "name": "Iron Valiant ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "093",
+          "name": "Groudon",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "104",
+          "name": "Garganacl",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "108",
+          "name": "Sandy Shocks ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "121",
+          "name": "Morpeko",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "121",
+          "name": "Morpeko",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "123",
+          "name": "Brute Bonnet",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "124",
+          "name": "Roaring Moon ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "126",
+          "name": "Jirachi",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "137",
+          "name": "Skeledirge ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "139",
+          "name": "Gholdengo ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "159",
+          "name": "Ancient Booster Energy Capsule",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "159",
+          "name": "Ancient Booster Energy Capsule",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "160",
+          "name": "Counter Catcher",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "160",
+          "name": "Counter Catcher",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "163",
+          "name": "Earthen Vessel",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "163",
+          "name": "Earthen Vessel",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "164",
+          "name": "Future Booster Energy Capsule",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "164",
+          "name": "Future Booster Energy Capsule",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "166",
+          "name": "Luxurious Cape",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "167",
+          "name": "Mela",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "170",
+          "name": "Professor Sada's Vitality",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "170",
+          "name": "Professor Sada's Vitality",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "171",
+          "name": "Professor Turo's Scenario",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "171",
+          "name": "Professor Turo's Scenario",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "177",
+          "name": "Technical Machine: Devolution",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "178",
+          "name": "Technical Machine: Evolution",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "180",
+          "name": "Techno Radar",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "180",
+          "name": "Techno Radar",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "181",
+          "name": "Tulip",
+          "foil": false
+        },
+        {
+          "set": "sv04.5",
+          "number": "077",
+          "name": "Atticus",
+          "foil": false
+        },
+        {
+          "set": "sv04.5",
+          "number": "081",
+          "name": "Moonlit Hill",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "012",
+          "name": "Torterra ex",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "021",
+          "name": "Brambleghast",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "024",
+          "name": "Rabsca",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "041",
+          "name": "Feraligatr",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "078",
+          "name": "Flutter Mane",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "081",
+          "name": "Iron Crown ex",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "108",
+          "name": "Farigiraf ex",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "109",
+          "name": "Roaring Moon",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "109",
+          "name": "Roaring Moon",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "119",
+          "name": "Koraidon",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "121",
+          "name": "Miraidon",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "123",
+          "name": "Raging Bolt ex",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "141",
+          "name": "Awakening Drum",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "144",
+          "name": "Buddy-Buddy Poffin",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "144",
+          "name": "Buddy-Buddy Poffin",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "145",
+          "name": "Ciphermaniac's Codebreaking",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "145",
+          "name": "Ciphermaniac's Codebreaking",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "147",
+          "name": "Explorer's Guidance",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "148",
+          "name": "Full Metal Lab",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "151",
+          "name": "Heavy Baton",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "152",
+          "name": "Hero's Cape",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "154",
+          "name": "Maximum Belt",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "155",
+          "name": "Morty's Conviction",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "156",
+          "name": "Perilous Jungle",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "157",
+          "name": "Prime Catcher",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "158",
+          "name": "Reboot Pod",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "159",
+          "name": "Rescue Board",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "159",
+          "name": "Rescue Board",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "160",
+          "name": "Salvatore",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "161",
+          "name": "Mist Energy",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "161",
+          "name": "Mist Energy",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "162",
+          "name": "Neo Upper Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "001",
+          "name": "Basic Grass Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "001",
+          "name": "Basic Grass Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "002",
+          "name": "Basic Fire Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "002",
+          "name": "Basic Fire Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "003",
+          "name": "Basic Water Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "003",
+          "name": "Basic Water Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "004",
+          "name": "Basic Lightning Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "004",
+          "name": "Basic Lightning Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "005",
+          "name": "Basic Psychic Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "005",
+          "name": "Basic Psychic Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "006",
+          "name": "Basic Fighting Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "006",
+          "name": "Basic Fighting Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "007",
+          "name": "Basic Darkness Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "007",
+          "name": "Basic Darkness Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "008",
+          "name": "Basic Metal Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "008",
+          "name": "Basic Metal Energy",
+          "foil": false
+        }
+      ]
+    },
+    {
+      "id": "pp6",
+      "name": "Play! Pokémon Prize Pack Series Six",
+      "releaseDate": "2025-02-14",
+      "cards": [
+        {
+          "set": "sv03",
+          "number": "125",
+          "name": "Charizard ex",
+          "foil": true
+        },
+        {
+          "set": "sv03",
+          "number": "164",
+          "name": "Pidgeot ex",
+          "foil": true
+        },
+        {
+          "set": "sv03",
+          "number": "196",
+          "name": "Town Store",
+          "foil": true
+        },
+        {
+          "set": "sv03.5",
+          "number": "132",
+          "name": "Ditto",
+          "foil": true
+        },
+        {
+          "set": "sv03.5",
+          "number": "151",
+          "name": "Mew ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "070",
+          "name": "Iron Hands ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "121",
+          "name": "Morpeko",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "124",
+          "name": "Roaring Moon ex",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "160",
+          "name": "Counter Catcher",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "160",
+          "name": "Counter Catcher",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "163",
+          "name": "Earthen Vessel",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "163",
+          "name": "Earthen Vessel",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "170",
+          "name": "Professor Sada's Vitality",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "171",
+          "name": "Professor Turo's Scenario",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "171",
+          "name": "Professor Turo's Scenario",
+          "foil": false
+        },
+        {
+          "set": "sv04",
+          "number": "176",
+          "name": "Technical Machine: Blindside",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "177",
+          "name": "Technical Machine: Devolution",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "178",
+          "name": "Technical Machine: Evolution",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "179",
+          "name": "Technical Machine: Turbo Energize",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "180",
+          "name": "Techno Radar",
+          "foil": true
+        },
+        {
+          "set": "sv04",
+          "number": "180",
+          "name": "Techno Radar",
+          "foil": false
+        },
+        {
+          "set": "sv04.5",
+          "number": "090",
+          "name": "Technical Machine: Crisis Punch",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "081",
+          "name": "Iron Crown ex",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "097",
+          "name": "Great Tusk",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "109",
+          "name": "Roaring Moon",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "114",
+          "name": "Metang",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "119",
+          "name": "Koraidon",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "121",
+          "name": "Miraidon",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "123",
+          "name": "Raging Bolt ex",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "144",
+          "name": "Buddy-Buddy Poffin",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "144",
+          "name": "Buddy-Buddy Poffin",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "145",
+          "name": "Ciphermaniac's Codebreaking",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "145",
+          "name": "Ciphermaniac's Codebreaking",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "147",
+          "name": "Explorer's Guidance",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "154",
+          "name": "Maximum Belt",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "155",
+          "name": "Morty's Conviction",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "157",
+          "name": "Prime Catcher",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "159",
+          "name": "Rescue Board",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "159",
+          "name": "Rescue Board",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "025",
+          "name": "Teal Mask Ogerpon ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "033",
+          "name": "Infernape",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "040",
+          "name": "Hearthflame Mask Ogerpon ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "053",
+          "name": "Froslass",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "064",
+          "name": "Wellspring Mask Ogerpon ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "072",
+          "name": "Morpeko",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "077",
+          "name": "Iron Thorns ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "084",
+          "name": "Farigiraf",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "095",
+          "name": "Munkidori",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "096",
+          "name": "Fezandipiti",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "111",
+          "name": "Okidogi",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "112",
+          "name": "Cornerstone Mask Ogerpon ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "123",
+          "name": "Heatran",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "129",
+          "name": "Drakloak",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "130",
+          "name": "Dragapult ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "131",
+          "name": "Tatsugiri",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "141",
+          "name": "Bloodmoon Ursaluna ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "143",
+          "name": "Bug Catching Set",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "145",
+          "name": "Carmine",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "148",
+          "name": "Enhanced Hammer",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "152",
+          "name": "Hyper Aroma",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "153",
+          "name": "Jamming Tower",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "159",
+          "name": "Ogre's Mask",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "162",
+          "name": "Scoop Up Cyclone",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "164",
+          "name": "Survival Brace",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "165",
+          "name": "Unfair Stamp",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "167",
+          "name": "Legacy Energy",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "002",
+          "name": "Galvantula",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "036",
+          "name": "Okidogi ex",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "037",
+          "name": "Munkidori ex",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "038",
+          "name": "Fezandipiti ex",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "039",
+          "name": "Pecharunt ex",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "040",
+          "name": "Genesect",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "042",
+          "name": "Copperajah",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "055",
+          "name": "Binding Mochi",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "055",
+          "name": "Binding Mochi",
+          "foil": false
+        },
+        {
+          "set": "sv06.5",
+          "number": "057",
+          "name": "Colress's Tenacity",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "057",
+          "name": "Colress's Tenacity",
+          "foil": false
+        },
+        {
+          "set": "sv06.5",
+          "number": "059",
+          "name": "Janine's Secret Art",
+          "foil": false
+        },
+        {
+          "set": "sv06.5",
+          "number": "060",
+          "name": "Neutralization Zone",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "061",
+          "name": "Night Stretcher",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "061",
+          "name": "Night Stretcher",
+          "foil": false
+        },
+        {
+          "set": "sv06.5",
+          "number": "063",
+          "name": "Powerglass",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "003",
+          "name": "Ledian",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "051",
+          "name": "Galvantula ex",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "071",
+          "name": "Iron Boulder",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "071",
+          "name": "Iron Boulder",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "107",
+          "name": "Archaludon",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "107",
+          "name": "Archaludon",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "111",
+          "name": "Raging Bolt",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "115",
+          "name": "Noctowl",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "115",
+          "name": "Noctowl",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "118",
+          "name": "Fan Rotom",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "119",
+          "name": "Bouffalant",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "119",
+          "name": "Bouffalant",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "128",
+          "name": "Terapagos ex",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "131",
+          "name": "Area Zero Underdepths",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "131",
+          "name": "Area Zero Underdepths",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "133",
+          "name": "Crispin",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "135",
+          "name": "Glass Trumpet",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "135",
+          "name": "Glass Trumpet",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "136",
+          "name": "Grand Tree",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "142",
+          "name": "Sparkling Crystal",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "009",
+          "name": "Basic Grass Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "009",
+          "name": "Basic Grass Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "010",
+          "name": "Basic Fire Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "010",
+          "name": "Basic Fire Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "011",
+          "name": "Basic Water Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "011",
+          "name": "Basic Water Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "012",
+          "name": "Basic Lightning Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "012",
+          "name": "Basic Lightning Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "013",
+          "name": "Basic Psychic Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "013",
+          "name": "Basic Psychic Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "014",
+          "name": "Basic Fighting Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "014",
+          "name": "Basic Fighting Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "015",
+          "name": "Basic Darkness Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "015",
+          "name": "Basic Darkness Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "016",
+          "name": "Basic Metal Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "016",
+          "name": "Basic Metal Energy",
+          "foil": false
+        }
+      ]
+    },
+    {
+      "id": "pp7",
+      "name": "Play! Pokémon Prize Pack Series Seven",
+      "releaseDate": "2025-08-14",
+      "cards": [
+        {
+          "set": "sv05",
+          "number": "024",
+          "name": "Rabsca",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "085",
+          "name": "Drilbur",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "114",
+          "name": "Metang",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "129",
+          "name": "Dudunsparce",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "142",
+          "name": "Bianca's Devotion",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "144",
+          "name": "Buddy-Buddy Poffin",
+          "foil": true
+        },
+        {
+          "set": "sv05",
+          "number": "144",
+          "name": "Buddy-Buddy Poffin",
+          "foil": false
+        },
+        {
+          "set": "sv05",
+          "number": "157",
+          "name": "Prime Catcher",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "025",
+          "name": "Teal Mask Ogerpon ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "053",
+          "name": "Froslass",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "077",
+          "name": "Iron Thorns ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "095",
+          "name": "Munkidori",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "105",
+          "name": "Conkeldurr",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "106",
+          "name": "Greninja ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "131",
+          "name": "Tatsugiri",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "134",
+          "name": "Blissey ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "141",
+          "name": "Bloodmoon Ursaluna ex",
+          "foil": true
+        },
+        {
+          "set": "sv06",
+          "number": "143",
+          "name": "Bug Catching Set",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "145",
+          "name": "Carmine",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "148",
+          "name": "Enhanced Hammer",
+          "foil": false
+        },
+        {
+          "set": "sv06",
+          "number": "153",
+          "name": "Jamming Tower",
+          "foil": false
+        },
+        {
+          "set": "sv06.5",
+          "number": "002",
+          "name": "Galvantula",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "019",
+          "name": "Dusclops",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "019",
+          "name": "Dusclops",
+          "foil": false
+        },
+        {
+          "set": "sv06.5",
+          "number": "020",
+          "name": "Dusknoir",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "020",
+          "name": "Dusknoir",
+          "foil": false
+        },
+        {
+          "set": "sv06.5",
+          "number": "038",
+          "name": "Fezandipiti ex",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "057",
+          "name": "Colress's Tenacity",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "057",
+          "name": "Colress's Tenacity",
+          "foil": false
+        },
+        {
+          "set": "sv06.5",
+          "number": "061",
+          "name": "Night Stretcher",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "061",
+          "name": "Night Stretcher",
+          "foil": false
+        },
+        {
+          "set": "sv06.5",
+          "number": "063",
+          "name": "Powerglass",
+          "foil": true
+        },
+        {
+          "set": "sv06.5",
+          "number": "063",
+          "name": "Powerglass",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "050",
+          "name": "Joltik",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "107",
+          "name": "Archaludon",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "115",
+          "name": "Noctowl",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "115",
+          "name": "Noctowl",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "118",
+          "name": "Fan Rotom",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "119",
+          "name": "Bouffalant",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "128",
+          "name": "Terapagos ex",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "131",
+          "name": "Area Zero Underdepths",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "131",
+          "name": "Area Zero Underdepths",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "132",
+          "name": "Briar",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "133",
+          "name": "Crispin",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "133",
+          "name": "Crispin",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "135",
+          "name": "Glass Trumpet",
+          "foil": true
+        },
+        {
+          "set": "sv07",
+          "number": "135",
+          "name": "Glass Trumpet",
+          "foil": false
+        },
+        {
+          "set": "sv07",
+          "number": "142",
+          "name": "Sparkling Crystal",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "019",
+          "name": "Ho-Oh",
+          "foil": false
+        },
+        {
+          "set": "sv08",
+          "number": "036",
+          "name": "Ceruledge ex",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "057",
+          "name": "Pikachu ex",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "059",
+          "name": "Magneton",
+          "foil": false
+        },
+        {
+          "set": "sv08",
+          "number": "065",
+          "name": "Tapu Koko",
+          "foil": false
+        },
+        {
+          "set": "sv08",
+          "number": "074",
+          "name": "Azumarill",
+          "foil": false
+        },
+        {
+          "set": "sv08",
+          "number": "076",
+          "name": "Latias ex",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "086",
+          "name": "Sylveon ex",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "107",
+          "name": "Gastrodon",
+          "foil": false
+        },
+        {
+          "set": "sv08",
+          "number": "130",
+          "name": "Archaludon ex",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "143",
+          "name": "Eevee",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "161",
+          "name": "Terapagos",
+          "foil": false
+        },
+        {
+          "set": "sv08",
+          "number": "164",
+          "name": "Brilliant Blender",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "169",
+          "name": "Counter Gain",
+          "foil": false
+        },
+        {
+          "set": "sv08",
+          "number": "177",
+          "name": "Gravity Mountain",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "186",
+          "name": "Scramble Switch",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "189",
+          "name": "Tera Orb",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "004",
+          "name": "Budew",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "004",
+          "name": "Budew",
+          "foil": false
+        },
+        {
+          "set": "sv08.5",
+          "number": "006",
+          "name": "Leafeon ex",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "014",
+          "name": "Flareon ex",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "023",
+          "name": "Vaporeon ex",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "026",
+          "name": "Glaceon ex",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "030",
+          "name": "Jolteon ex",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "034",
+          "name": "Espeon ex",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "060",
+          "name": "Umbreon ex",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "075",
+          "name": "Eevee ex",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "086",
+          "name": "Regigigas",
+          "foil": false
+        },
+        {
+          "set": "sv08.5",
+          "number": "116",
+          "name": "Max Rod",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "027",
+          "name": "N's Darmanitan",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "047",
+          "name": "Iono's Voltorb",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "053",
+          "name": "Iono's Bellibolt ex",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "055",
+          "name": "Iono's Kilowattrel",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "056",
+          "name": "Lillie's Clefairy ex",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "067",
+          "name": "Lillie's Ribombee",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "067",
+          "name": "Lillie's Ribombee",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "079",
+          "name": "Mamoswine ex",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "095",
+          "name": "Tyranitar",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "098",
+          "name": "N's Zoroark ex",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "111",
+          "name": "Hop's Zacian ex",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "116",
+          "name": "N's Reshiram",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "117",
+          "name": "Hop's Snorlax",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "136",
+          "name": "Hop's Dubwool",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "146",
+          "name": "Brock's Scouting",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "147",
+          "name": "Hop's Bag",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "148",
+          "name": "Hop's Choice Band",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "149",
+          "name": "Iris's Fighting Spirit",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "150",
+          "name": "Levincia",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "150",
+          "name": "Levincia",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "151",
+          "name": "Lillie's Pearl",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "152",
+          "name": "N's Castle",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "153",
+          "name": "N's PP Up",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "153",
+          "name": "N's PP Up",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "154",
+          "name": "Postwick",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "009",
+          "name": "Basic Grass Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "009",
+          "name": "Basic Grass Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "010",
+          "name": "Basic Fire Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "010",
+          "name": "Basic Fire Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "011",
+          "name": "Basic Water Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "011",
+          "name": "Basic Water Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "012",
+          "name": "Basic Lightning Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "012",
+          "name": "Basic Lightning Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "013",
+          "name": "Basic Psychic Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "013",
+          "name": "Basic Psychic Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "014",
+          "name": "Basic Fighting Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "014",
+          "name": "Basic Fighting Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "015",
+          "name": "Basic Darkness Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "015",
+          "name": "Basic Darkness Energy",
+          "foil": false
+        },
+        {
+          "set": "sve",
+          "number": "016",
+          "name": "Basic Metal Energy",
+          "foil": true
+        },
+        {
+          "set": "sve",
+          "number": "016",
+          "name": "Basic Metal Energy",
+          "foil": false
+        }
+      ]
+    },
+    {
+      "id": "pp8",
+      "name": "Play! Pokémon Prize Pack Series Eight",
+      "releaseDate": "2026-01-01",
+      "cards": [
+        {
+          "set": "sv07",
+          "number": "107",
+          "name": "Archaludon",
+          "foil": false
+        },
+        {
+          "set": "sv08",
+          "number": "164",
+          "name": "Brilliant Blender",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "176",
+          "name": "Energy Search Pro",
+          "foil": true
+        },
+        {
+          "set": "sv08",
+          "number": "185",
+          "name": "Precious Trolley",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "004",
+          "name": "Budew",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "116",
+          "name": "Max Rod",
+          "foil": true
+        },
+        {
+          "set": "sv08.5",
+          "number": "129",
+          "name": "Sparkling Crystal",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "027",
+          "name": "N's Darmanitan",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "047",
+          "name": "Iono's Voltorb",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "053",
+          "name": "Iono's Bellibolt ex",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "055",
+          "name": "Iono's Kilowattrel",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "056",
+          "name": "Lillie's Clefairy ex",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "067",
+          "name": "Lillie's Ribombee",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "067",
+          "name": "Lillie's Ribombee",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "098",
+          "name": "N's Zoroark ex",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "111",
+          "name": "Hop's Zacian ex",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "116",
+          "name": "N's Reshiram",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "116",
+          "name": "N's Reshiram",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "117",
+          "name": "Hop's Snorlax",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "117",
+          "name": "Hop's Snorlax",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "136",
+          "name": "Hop's Dubwool",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "136",
+          "name": "Hop's Dubwool",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "148",
+          "name": "Hop's Choice Band",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "150",
+          "name": "Levincia",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "150",
+          "name": "Levincia",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "151",
+          "name": "Lillie's Pearl",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "153",
+          "name": "N's PP Up",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "153",
+          "name": "N's PP Up",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "154",
+          "name": "Postwick",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "003",
+          "name": "Yanmega ex",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "008",
+          "name": "Cynthia's Roserade",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "008",
+          "name": "Cynthia's Roserade",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "010",
+          "name": "Shaymin",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "020",
+          "name": "Team Rocket's Spidops",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "020",
+          "name": "Team Rocket's Spidops",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "033",
+          "name": "Ethan's Quilava",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "034",
+          "name": "Ethan's Typhlosion",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "036",
+          "name": "Ethan's Magcargo",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "039",
+          "name": "Ethan's Ho-Oh ex",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "081",
+          "name": "Team Rocket's Mewtwo ex",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "103",
+          "name": "Cynthia's Gabite",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "104",
+          "name": "Cynthia's Garchomp ex",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "119",
+          "name": "Team Rocket's Nidoking ex",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "122",
+          "name": "Team Rocket's Crobat ex",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "139",
+          "name": "Arven's Mabosstiff ex",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "162",
+          "name": "Cynthia's Power Weight",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "165",
+          "name": "Ethan's Adventure",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "165",
+          "name": "Ethan's Adventure",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "170",
+          "name": "Team Rocket's Archer",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "171",
+          "name": "Team Rocket's Ariana",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "173",
+          "name": "Team Rocket's Factory",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "174",
+          "name": "Team Rocket's Giovanni",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "176",
+          "name": "Team Rocket's Petrel",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "177",
+          "name": "Team Rocket's Proton",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "178",
+          "name": "Team Rocket's Transceiver",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "182",
+          "name": "Team Rocket's Energy",
+          "foil": false
+        },
+        {
+          "set": "sv10.5b",
+          "number": "028",
+          "name": "Kyurem ex",
+          "foil": true
+        },
+        {
+          "set": "sv10.5b",
+          "number": "031",
+          "name": "Eelektrik",
+          "foil": true
+        },
+        {
+          "set": "sv10.5b",
+          "number": "034",
+          "name": "Zekrom ex",
+          "foil": true
+        },
+        {
+          "set": "sv10.5b",
+          "number": "049",
+          "name": "Conkeldurr",
+          "foil": false
+        },
+        {
+          "set": "sv10.5b",
+          "number": "067",
+          "name": "Genesect ex",
+          "foil": true
+        },
+        {
+          "set": "sv10.5b",
+          "number": "079",
+          "name": "Air Balloon",
+          "foil": true
+        },
+        {
+          "set": "sv10.5w",
+          "number": "013",
+          "name": "Emboar",
+          "foil": false
+        },
+        {
+          "set": "sv10.5w",
+          "number": "013",
+          "name": "Emboar",
+          "foil": true
+        },
+        {
+          "set": "sv10.5w",
+          "number": "020",
+          "name": "Reshiram ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "003",
+          "name": "Mega Venusaur ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "022",
+          "name": "Mega Camerupt ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "028",
+          "name": "Cinderace",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "028",
+          "name": "Cinderace",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "036",
+          "name": "Mega Abomasnow ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "050",
+          "name": "Mega Manectric ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "060",
+          "name": "Mega Gardevoir ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "073",
+          "name": "Hariyama",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "074",
+          "name": "Lunatone",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "074",
+          "name": "Lunatone",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "075",
+          "name": "Solrock",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "075",
+          "name": "Solrock",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "077",
+          "name": "Mega Lucario ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "086",
+          "name": "Mega Absol ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "094",
+          "name": "Mega Mawile ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "100",
+          "name": "Mega Latias ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "101",
+          "name": "Latios",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "104",
+          "name": "Mega Kangaskhan ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "114",
+          "name": "Boss's Orders",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "116",
+          "name": "Fighting Gong",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "116",
+          "name": "Fighting Gong",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "117",
+          "name": "Forest of Vitality",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "117",
+          "name": "Forest of Vitality",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "118",
+          "name": "Iron Defender",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "118",
+          "name": "Iron Defender",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "119",
+          "name": "Lillie's Determination",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "119",
+          "name": "Lillie's Determination",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "121",
+          "name": "Mega Signal",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "121",
+          "name": "Mega Signal",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "122",
+          "name": "Mystery Garden",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "122",
+          "name": "Mystery Garden",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "124",
+          "name": "Premium Power Pro",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "124",
+          "name": "Premium Power Pro",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "127",
+          "name": "Risky Ruins",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "128",
+          "name": "Strange Timepiece",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "129",
+          "name": "Surfing Beach",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "132",
+          "name": "Wally's Compassion",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "001",
+          "name": "Basic Grass Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "001",
+          "name": "Basic Grass Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "002",
+          "name": "Basic Fire Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "002",
+          "name": "Basic Fire Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "003",
+          "name": "Basic Water Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "003",
+          "name": "Basic Water Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "004",
+          "name": "Basic Lightning Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "004",
+          "name": "Basic Lightning Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "005",
+          "name": "Basic Psychic Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "005",
+          "name": "Basic Psychic Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "006",
+          "name": "Basic Fighting Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "006",
+          "name": "Basic Fighting Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "007",
+          "name": "Basic Darkness Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "007",
+          "name": "Basic Darkness Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "008",
+          "name": "Basic Metal Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "008",
+          "name": "Basic Metal Energy",
+          "foil": true
+        }
+      ]
+    },
+    {
+      "id": "pp9",
+      "name": "Play! Pokémon Prize Pack Series Nine",
+      "releaseDate": "2026-07-01",
+      "cards": [
+        {
+          "set": "sv09",
+          "number": "055",
+          "name": "Iono's Kilowattrel",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "097",
+          "name": "N's Zorua",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "098",
+          "name": "N's Zoroark ex",
+          "foil": true
+        },
+        {
+          "set": "sv09",
+          "number": "146",
+          "name": "Brock's Scouting",
+          "foil": false
+        },
+        {
+          "set": "sv09",
+          "number": "150",
+          "name": "Levincia",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "012",
+          "name": "Crustle",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "033",
+          "name": "Ethan's Quilava",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "034",
+          "name": "Ethan's Typhlosion",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "034",
+          "name": "Ethan's Typhlosion",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "078",
+          "name": "Zeraora",
+          "foil": false
+        },
+        {
+          "set": "sv10",
+          "number": "078",
+          "name": "Zeraora",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "136",
+          "name": "Marnie's Grimmsnarl ex",
+          "foil": true
+        },
+        {
+          "set": "sv10",
+          "number": "165",
+          "name": "Ethan's Adventure",
+          "foil": false
+        },
+        {
+          "set": "sv10.5b",
+          "number": "030",
+          "name": "Tynamo",
+          "foil": true
+        },
+        {
+          "set": "sv10.5b",
+          "number": "034",
+          "name": "Zekrom ex",
+          "foil": true
+        },
+        {
+          "set": "sv10.5w",
+          "number": "020",
+          "name": "Reshiram ex",
+          "foil": true
+        },
+        {
+          "set": "sv10.5w",
+          "number": "045",
+          "name": "Jellicent ex",
+          "foil": true
+        },
+        {
+          "set": "sv10.5w",
+          "number": "080",
+          "name": "Brave Bangle",
+          "foil": true
+        },
+        {
+          "set": "sv10.5w",
+          "number": "084",
+          "name": "Hilda",
+          "foil": false
+        },
+        {
+          "set": "sv10.5w",
+          "number": "084",
+          "name": "Hilda",
+          "foil": true
+        },
+        {
+          "set": "sv10.5w",
+          "number": "085",
+          "name": "Tool Scrapper",
+          "foil": true
+        },
+        {
+          "set": "sv10.5w",
+          "number": "086",
+          "name": "Ignition Energy",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "010",
+          "name": "Meganium",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "010",
+          "name": "Meganium",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "058",
+          "name": "Ralts",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "059",
+          "name": "Kirlia",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "076",
+          "name": "Riolu",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "077",
+          "name": "Mega Lucario ex",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "113",
+          "name": "Acerola's Mischief",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "119",
+          "name": "Lillie's Determination",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "119",
+          "name": "Lillie's Determination",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "122",
+          "name": "Mystery Garden",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "124",
+          "name": "Premium Power Pro",
+          "foil": true
+        },
+        {
+          "set": "me01",
+          "number": "131",
+          "name": "Ultra Ball",
+          "foil": false
+        },
+        {
+          "set": "me01",
+          "number": "131",
+          "name": "Ultra Ball",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "011",
+          "name": "Charmander",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "011",
+          "name": "Charmander",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "012",
+          "name": "Charmeleon",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "012",
+          "name": "Charmeleon",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "013",
+          "name": "Mega Charizard X ex",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "014",
+          "name": "Moltres",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "014",
+          "name": "Moltres",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "017",
+          "name": "Reshiram",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "018",
+          "name": "Oricorio ex",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "036",
+          "name": "Mismagius ex",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "056",
+          "name": "Mega Gengar ex",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "061",
+          "name": "Mega Sharpedo ex",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "068",
+          "name": "Toxtricity",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "068",
+          "name": "Toxtricity",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "085",
+          "name": "Battle Cage",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "086",
+          "name": "Blowtorch",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "087",
+          "name": "Dawn",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "087",
+          "name": "Dawn",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "089",
+          "name": "Firebreather",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "089",
+          "name": "Firebreather",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "090",
+          "name": "Grimsley's Move",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "090",
+          "name": "Grimsley's Move",
+          "foil": true
+        },
+        {
+          "set": "me02",
+          "number": "092",
+          "name": "Punk Helmet",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "094",
+          "name": "Wondrous Patch",
+          "foil": false
+        },
+        {
+          "set": "me02",
+          "number": "094",
+          "name": "Wondrous Patch",
+          "foil": true
+        },
+        {
+          "set": "me02.5",
+          "number": "022",
+          "name": "Mega Charizard Y ex",
+          "foil": true
+        },
+        {
+          "set": "me02.5",
+          "number": "039",
+          "name": "Psyduck",
+          "foil": false
+        },
+        {
+          "set": "me02.5",
+          "number": "039",
+          "name": "Psyduck",
+          "foil": true
+        },
+        {
+          "set": "me02.5",
+          "number": "061",
+          "name": "Mega Eelektross ex",
+          "foil": true
+        },
+        {
+          "set": "me02.5",
+          "number": "086",
+          "name": "Mismagius",
+          "foil": false
+        },
+        {
+          "set": "me02.5",
+          "number": "150",
+          "name": "Dratini",
+          "foil": false
+        },
+        {
+          "set": "me02.5",
+          "number": "151",
+          "name": "Dragonair",
+          "foil": false
+        },
+        {
+          "set": "me02.5",
+          "number": "152",
+          "name": "Mega Dragonite ex",
+          "foil": true
+        },
+        {
+          "set": "me02.5",
+          "number": "155",
+          "name": "N's Zekrom",
+          "foil": false
+        },
+        {
+          "set": "me02.5",
+          "number": "155",
+          "name": "N's Zekrom",
+          "foil": true
+        },
+        {
+          "set": "me02.5",
+          "number": "183",
+          "name": "Boss's Orders",
+          "foil": false
+        },
+        {
+          "set": "me02.5",
+          "number": "183",
+          "name": "Boss's Orders",
+          "foil": true
+        },
+        {
+          "set": "me02.5",
+          "number": "185",
+          "name": "Canari",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "012",
+          "name": "Decidueye ex",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "019",
+          "name": "Dewgong",
+          "foil": false
+        },
+        {
+          "set": "me03",
+          "number": "021",
+          "name": "Mega Starmie ex",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "047",
+          "name": "Mega Zygarde ex",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "048",
+          "name": "Gastly",
+          "foil": false
+        },
+        {
+          "set": "me03",
+          "number": "049",
+          "name": "Haunter",
+          "foil": false
+        },
+        {
+          "set": "me03",
+          "number": "050",
+          "name": "Gengar",
+          "foil": false
+        },
+        {
+          "set": "me03",
+          "number": "053",
+          "name": "Yveltal ex",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "055",
+          "name": "Mega Skarmory ex",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "062",
+          "name": "Meowth ex",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "070",
+          "name": "Core Memory",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "081",
+          "name": "Poké Pad",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "084",
+          "name": "Rosa's Encouragement",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "086",
+          "name": "Growing G Energy",
+          "foil": false
+        },
+        {
+          "set": "me03",
+          "number": "086",
+          "name": "Growing G Energy",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "087",
+          "name": "Rocky F Energy",
+          "foil": false
+        },
+        {
+          "set": "me03",
+          "number": "087",
+          "name": "Rocky F Energy",
+          "foil": true
+        },
+        {
+          "set": "me03",
+          "number": "088",
+          "name": "Telepathic P Energy",
+          "foil": false
+        },
+        {
+          "set": "me03",
+          "number": "088",
+          "name": "Telepathic P Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "001",
+          "name": "Basic Grass Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "001",
+          "name": "Basic Grass Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "002",
+          "name": "Basic Fire Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "002",
+          "name": "Basic Fire Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "003",
+          "name": "Basic Water Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "003",
+          "name": "Basic Water Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "004",
+          "name": "Basic Lightning Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "004",
+          "name": "Basic Lightning Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "005",
+          "name": "Basic Psychic Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "005",
+          "name": "Basic Psychic Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "006",
+          "name": "Basic Fighting Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "006",
+          "name": "Basic Fighting Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "007",
+          "name": "Basic Darkness Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "007",
+          "name": "Basic Darkness Energy",
+          "foil": true
+        },
+        {
+          "set": "mee",
+          "number": "008",
+          "name": "Basic Metal Energy",
+          "foil": false
+        },
+        {
+          "set": "mee",
+          "number": "008",
+          "name": "Basic Metal Energy",
+          "foil": true
+        }
+      ]
+    }
+  ]
+}

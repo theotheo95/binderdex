@@ -3,6 +3,7 @@
 //	api                 start the server
 //	api sync <set>...   import sets from TCGdex (e.g. `api sync sv08 sv07`)
 //	api sync --series <id>   import every set in a series (e.g. `api sync --series sv`)
+//	api sync --prize-packs   import the Play! Pokémon Prize Pack series as sets
 package main
 
 import (
@@ -97,10 +98,14 @@ func run(logger *slog.Logger, args []string) error {
 	return srv.Shutdown(shutdownCtx)
 }
 
-// runSync imports sets: `sync sv08 sv07` or a whole series with `sync --series sv`.
+// runSync imports sets: `sync sv08 sv07`, a whole series with
+// `sync --series sv`, or the prize packs with `sync --prize-packs`.
 func runSync(ctx context.Context, syncer *catalog.Syncer, args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: api sync <set-id>... | api sync --series <series-id>")
+		return errors.New("usage: api sync <set-id>... | api sync --series <series-id> | api sync --prize-packs")
+	}
+	if args[0] == "--prize-packs" {
+		return syncer.SyncPrizePacks(ctx)
 	}
 	if args[0] == "--series" {
 		if len(args) != 2 {

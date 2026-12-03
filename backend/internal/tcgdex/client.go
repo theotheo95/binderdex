@@ -30,7 +30,11 @@ type Set struct {
 	ReleaseDate string `json:"releaseDate"`
 	Logo        string `json:"logo"`
 	Symbol      string `json:"symbol"`
-	CardCount   struct {
+	// Abbreviation.Official is the set code printed on cards, e.g. "JTG".
+	Abbreviation struct {
+		Official string `json:"official"`
+	} `json:"abbreviation"`
+	CardCount struct {
 		Official int `json:"official"`
 		Total    int `json:"total"`
 	} `json:"cardCount"`
